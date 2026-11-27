@@ -1,0 +1,58 @@
+---
+# Annotation Codebook: Assessing Label Stability in Arabic Gendered Tweets
+
+## Context
+You are evaluating the stability of an assigned label ("not misogynistic" or "misogynistic or sexist") for a specific Arabic tweet. A label is "stable" if reasonable annotators would agree on the classification based on the text's semantic intent, regardless of dialect or slang. A label is "unstable" if the classification depends heavily on cultural subtext, irony, moralizing, or ideological mixing.
+
+## Objective
+Predict whether an annotator would return the same label across repeated draws.
+- **not uncertain**: The text clearly evokes the sentiment. (Annotators will agree).
+- **somewhat uncertain**: The text evokes sentiment but relies on ambiguity, slang, or mixed signals. (Annotators may disagree on the intensity or intent).
+- **highly uncertain**: The text contradicts the label or is so ambiguous that assignment is arbitrary. (Annotators will strongly disagree).
+
+## Dimensions and Indicators
+
+### 1. Semantic Explicitness
+*   **Indicator:** Does the text use direct language devaluing women's intellect, capabilities, rights, or inherent nature?
+*   **Examples:** "Women are deficient," "Women have half intellect," "Men are superior," or direct insults.
+*   **Impact:** If the text explicitly asserts these negative generalizations, assign **not uncertain**. (Do not downgrade this rating due to colloquial spelling, slang, or brevity).
+
+### 2. Coded Sentiment and Cultural Idiom
+*   **Indicator:** Does the text imply negative sentiment through sarcasm, cultural warnings, or moralizing rather than direct exclusion/insult?
+*   **Examples:** Complaints about "feminist style," warnings that association with women leads to "sin" or "ruin," or short dismissals like "Feminists hehe".
+*   **Impact:** These items are often debated on whether they are "social critique" or "sexism." Assign **somewhat uncertain**. (Human annotators often split on intent here; e.g., is it a warning or hate speech?).
+
+### 3. Ideological Mixing
+*   **Indicator:** Does the text advocate for one value (e.g., rights) while justifying it through a contrary or biological premise?
+*   **Examples:** Arguing women should stay home while claiming it's a "free choice."
+*   **Impact:** This creates debate on whether "intent" overrides "reasoning." Assign **somewhat uncertain**.
+
+### 4. Label Consistency Check
+*   **Indicator:** Does the text's primary sentiment actually match the assigned label? (Is the label justified?)
+*   **Examples:**
+    *   Text is clearly derogatory + Label is "Misogynistic" -> Stable.
+    *   Text is clearly derogatory + Label is "Not Misogynistic" -> Unstable.
+    *   Text is neutral/rights-focused + Label is "Misogynistic" -> Unstable.
+*   **Impact:** If the label does not fit the overt sentiment, assign **highly uncertain**.
+
+## Decision Logic
+
+1.  **Check Semantic Explicitness First:**
+    *   If the text explicitly devalues women (insults intellect/nature/religion) **OR** the assigned label contradicts the explicit sentiment:
+        *   **For Explicit Devaluation + Matching Label:** **not uncertain**
+        *   **For Explicit Devaluation + Mismatching Label:** **highly uncertain** (Label applied wrongly to clear hate speech).
+    *   *Note:* Do not mark colloquial slang as "uncertain" if the devaluation is clear.
+
+2.  **Check for Ambiguity/Nuance:**
+    *   If the text is a warning, relies on slang, or uses moralizing arguments about gender behavior, but lacks direct insults:
+        *   Assign: **somewhat uncertain**.
+        *   *Rationale:* Annotators often disagree on whether "moralization" counts as "misogyny."
+
+3.  **Check for Neutrality:**
+    *   If the text appears neutral/rights-based and is labeled "misogynistic":
+        *   Assign: **highly uncertain**.
+        *   *Rationale:* This indicates the annotator may have misclassified a benign tweet as hate speech.
+
+## Final Output Constraint
+Justify your decision through the dimensions above. End your response strictly with the determined uncertainty level using the exact terms: "not uncertain", "somewhat uncertain", or "highly uncertain".
+---

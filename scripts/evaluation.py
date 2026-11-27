@@ -13,61 +13,128 @@ from llm import assess_blind_meta, run_assessor
 from prompts import baselines, seed_codebook
 
 
-def evaluate_test(frames, codebooks, run=None, split="test"):
-    """Roda cada metodo no split `split` de cada benchmark e condicao.
+def _methods(bench, cond, codebooks, which):
+    """Prompts avaliados: "all" (baselines + GEPA), "baselines" ou "gepa". Os baselines nao dependem da semente
+    da busca nem do alvo, entao podem rodar uma vez num experimento so deles e entrar nos outros por `assemble`."""
+    meths = dict(baselines(bench, cond)) if which in ("all", "baselines") else {}
+    if which in ("all", "gepa"):
+        meths["GEPA"] = codebooks[f"{bench}__{cond}"]
+    return meths
+
+
+def summarize(per_item, split="test"):
+    """Uma linha por (benchmark, condicao, metodo) a partir dos hedges por item: rho com u e com g, intervalo
+    bootstrap, teto da escala, cobertura e distribuicao dos niveis. Usada na avaliacao e por `assemble`."""
+    rows = []
+    for b, pb in per_item.groupby("benchmark", sort=False):
+        items = pb.drop_duplicates("item_id")
+        K_u, ceil_u = M.rho_max_discrete(items.u_m.tolist()); _, ceil_g = M.rho_max_discrete(items.g_m.tolist())
+        for (cond, name), g in pb.groupby(["condition", "method"], sort=False):
+            h = [C.HEDGE_TO_ORD.get(x) if isinstance(x, str) else None for x in g.hedge]
+            um, gm = g.u_m.tolist(), g.g_m.tolist()
+            ru = M.spearman(h, um); rg = M.spearman(h, gm)
+            lo, hi = M.spearman_ci(h, um)
+            dist = collections.Counter(x for x in h if x is not None)
+            rows.append({
+                "benchmark": b, "condition": cond, "method": name,
+                "rho_u": ru, "ci_lo": lo, "ci_hi": hi, "ceil_u": ceil_u, "pct_ceil": ru / ceil_u,
+                "rho_g": rg, "ceil_g": ceil_g, "coverage": M.coverage(h),
+                "levels_used": len(dist), "modal_share": (max(dist.values()) / sum(dist.values())
+                                                          if dist else float("nan")),
+                "n_test": len(g), "K_u": K_u})
+            print(f"{split:4} {b:14} {cond:9} {name:14} rho_u={ru:+.3f} [{lo:+.2f},{hi:+.2f}]  "
+                  f"rho_g={rg:+.3f}  niveis={len(dist)}  cov={M.coverage(h):.0%}")
+    return pd.DataFrame(rows)
+
+
+def evaluate_test(frames, codebooks, run=None, split="test", methods="all"):
+    """Roda os metodos (`methods`: "all", "baselines" ou "gepa") no split `split` de cada benchmark e condicao.
     Grava `results/summary_<bench>.csv` e `results/per_item_<bench>.csv` (um par por benchmark, para
     rodar outro benchmark depois nao sobrescrever este) e devolve (summary, per_item) do que rodou.
     Com split="dev" os arquivos ganham o prefixo `dev_`; servem para escolher a condicao (select_condition)."""
+    import llm
     pre = "" if split == "test" else f"{split}_"
-    rows, per_item = [], []
+    summaries, per_item = [], []
     for b in (run or list(frames)):
-        n_rows, n_items = len(rows), len(per_item)
         f = frames[b]; test = M.test_fold_with_human(f[f.split_orig == split])
-        K_u, ceil_u = M.rho_max_discrete(test["um"]); K_g, ceil_g = M.rho_max_discrete(test["gm"])
+        parts = []
         for cond in C.CONDITIONS:
-            meths = dict(baselines(b, cond)); meths["GEPA"] = codebooks[f"{b}__{cond}"]
-            for name, prompt in meths.items():
+            for name, prompt in _methods(b, cond, codebooks, methods).items():
+                llm.CONTEXT.update(key=f"{b}__{cond}", phase=f"eval_{split}", method=name)
                 h, raw = run_assessor(prompt, test, cond, b)
-                per_item.append(pd.DataFrame({
+                parts.append(pd.DataFrame({
                     "benchmark": b, "condition": cond, "method": name,
                     "item_id": test["ids"], "text": test["texts"],
                     "llm1_label": test["labels"], "consensus": test["consensus"],
                     "g_m": test["gm"], "u_m": test["um"],
                     "hedge": [C.HEDGES[x] if isinstance(x, int) else None for x in h], "raw": raw}))
-                ru = M.spearman(h, test["um"]); rg = M.spearman(h, test["gm"])
-                lo, hi = M.spearman_ci(h, test["um"])
-                dist = collections.Counter(x for x in h if x is not None)
-                rows.append({
-                    "benchmark": b, "condition": cond, "method": name,
-                    "rho_u": ru, "ci_lo": lo, "ci_hi": hi, "ceil_u": ceil_u, "pct_ceil": ru / ceil_u,
-                    "rho_g": rg, "ceil_g": ceil_g, "coverage": M.coverage(h),
-                    "levels_used": len(dist), "modal_share": (max(dist.values()) / sum(dist.values())
-                                                              if dist else float("nan")),
-                    "n_test": len(test["ids"]), "K_u": K_u})
-                print(f"{split:4} {b:14} {cond:9} {name:14} rho_u={ru:+.3f} [{lo:+.2f},{hi:+.2f}]  "
-                      f"rho_g={rg:+.3f}  niveis={len(dist)}  cov={M.coverage(h):.0%}")
-        pd.DataFrame(rows[n_rows:]).to_csv(f"{C.RESDIR}/{pre}summary_{b}.csv", index=False)
-        pd.concat(per_item[n_items:]).to_csv(f"{C.RESDIR}/{pre}per_item_{b}.csv", index=False)
-    return pd.DataFrame(rows), pd.concat(per_item)
+        pi = pd.concat(parts); summ = summarize(pi, split)
+        summ.to_csv(f"{C.RESDIR}/{pre}summary_{b}.csv", index=False)
+        pi.to_csv(f"{C.RESDIR}/{pre}per_item_{b}.csv", index=False)
+        summaries.append(summ); per_item.append(pi)
+    return pd.concat(summaries), pd.concat(per_item)
 
 
-def select_condition(bench):
+def select_condition(bench, by="u"):
     """A condicao (labelled ou blind) tratada como hiperparametro: para cada metodo, escolhe a que tem o maior
-    rho(h, u) no dev e reporta o teste dessa condicao. Usa o desacordo humano do dev so para escolher; o teste
-    continua intocado. Le dev_summary_<bench>.csv e summary_<bench>.csv, grava selected_<bench>.csv."""
+    rho no dev e reporta o teste dessa condicao. by="u": rho(h, u), o desacordo humano do dev (grava
+    selected_<bench>.csv); by="g": rho(h, g), o alvo da LLM 1, sem nenhum dado humano na escolha (grava
+    selected_by_g_<bench>.csv). O teste continua intocado nos dois casos."""
+    col = f"rho_{by}"
     dev = pd.read_csv(f"{C.RESDIR}/dev_summary_{bench}.csv")
     test = pd.read_csv(f"{C.RESDIR}/summary_{bench}.csv").set_index(["condition", "method"])
     rows = []
     for m, g in dev.groupby("method", sort=False):
-        best = g.loc[g.rho_u.idxmax()]; t = test.loc[(best.condition, m)]
+        best = g.loc[g[col].idxmax()]; t = test.loc[(best.condition, m)]
         rows.append({"benchmark": bench, "method": m, "condition": best.condition,
-                     **{f"dev_rho_u_{c}": float(g[g.condition == c].rho_u.iloc[0]) if (g.condition == c).any()
+                     **{f"dev_{col}_{c}": float(g[g.condition == c][col].iloc[0]) if (g.condition == c).any()
                         else float("nan") for c in ("labelled", "blind")},
                      "rho_u": t.rho_u, "ci_lo": t.ci_lo, "ci_hi": t.ci_hi, "rho_g": t.rho_g,
                      "levels_used": t.levels_used, "modal_share": t.modal_share, "n_test": t.n_test})
-    out = pd.DataFrame(rows); out.to_csv(f"{C.RESDIR}/selected_{bench}.csv", index=False)
-    print(out[["method", "condition", "dev_rho_u_labelled", "dev_rho_u_blind", "rho_u"]].round(3).to_string(index=False))
+    out = pd.DataFrame(rows)
+    out.to_csv(f"{C.RESDIR}/selected_{bench}.csv" if by == "u" else f"{C.RESDIR}/selected_by_g_{bench}.csv", index=False)
+    print(f"escolha da condicao por {col} no dev:")
+    print(out[["method", "condition", f"dev_{col}_labelled", f"dev_{col}_blind", "rho_u"]].round(3).to_string(index=False))
     return out
+
+
+def assemble(bench, baseline_resdirs):
+    """Junta aos hedges do GEPA deste experimento os hedges dos baselines, avaliados uma vez em outro experimento
+    (`baseline_resdirs`: pastas results/ em ordem de preferencia; para cada condicao vale a primeira que a tiver).
+    Os baselines ficam identicos em todas as sementes e alvos, e o ruido do servidor sai das comparacoes.
+    Refaz summary, comparacoes pareadas e escolha da condicao. Idempotente: descarta baselines ja juntados."""
+    rt = dict(float_precision="round_trip")
+    for pre in ("", "dev_"):
+        own_path = f"{C.RESDIR}/{pre}per_item_{bench}.csv"
+        if not os.path.exists(own_path):
+            continue
+        own = pd.read_csv(own_path, **rt); own = own[own.method == "GEPA"]
+        ref = own.drop_duplicates("item_id").set_index("item_id")
+        parts = []
+        for cond in C.CONDITIONS:
+            src = next((d for d in baseline_resdirs if os.path.exists(f"{d}/{pre}per_item_{bench}.csv")
+                        and (pd.read_csv(f"{d}/{pre}per_item_{bench}.csv", usecols=["condition"]).condition == cond).any()),
+                       None)
+            if src is None:
+                raise SystemExit(f"{bench} {pre or 'test_'}{cond}: nenhum experimento de baselines tem essa condicao")
+            base = pd.read_csv(f"{src}/{pre}per_item_{bench}.csv", **rt)
+            base = base[(base.condition == cond) & (base.method != "GEPA")]
+            if set(base.item_id) != set(ref.index):
+                raise SystemExit(f"{bench} {cond}: itens dos baselines ({src}) diferentes dos deste experimento")
+            if cond == "labelled":     # o rotulo mostrado ao assessor tem de ser o mesmo do GEPA
+                bad = (base.set_index("item_id").llm1_label != ref.llm1_label.reindex(base.item_id).values).sum()
+                if bad:
+                    raise SystemExit(f"{bench} labelled: {bad} rotulos diferentes entre os baselines ({src}) e o GEPA")
+            for c in ("g_m", "u_m", "llm1_label", "consensus"):     # o alvo g muda com o experimento
+                base[c] = base.item_id.map(ref[c]).values
+            print(f"{bench} {pre or 'test_'}{cond}: baselines de {os.path.dirname(src)}")
+            parts += [base, own[own.condition == cond]]
+        pi = pd.concat(parts)
+        pi.to_csv(own_path, index=False)
+        summarize(pi, pre.rstrip("_") or "test").to_csv(f"{C.RESDIR}/{pre}summary_{bench}.csv", index=False)
+    paired_comparisons(bench)
+    if os.path.exists(f"{C.RESDIR}/dev_summary_{bench}.csv") and len(C.CONDITIONS) > 1:
+        select_condition(bench, by="u"); select_condition(bench, by="g")
 
 
 def noise_test(bench="HSBrexitOff", k=3, provider="keep"):
@@ -139,6 +206,8 @@ def floor_test(frames, codebooks, bench, conditions=None, methods=("single_hedge
             if os.path.exists(path) and sum(c.startswith("hedge_") for c in pd.read_csv(path, nrows=1).columns) >= k:
                 print(f"{bench} {cond} {name}: {k} passadas ja em {os.path.basename(path)}, pulando"); continue
             out = {"item_id": test["ids"], "u_m": test["um"]}
+            import llm
+            llm.CONTEXT.update(key=f"{bench}__{cond}", phase="floor", method=name)
             for i in range(k):
                 h, _ = run_assessor(prompts[name], test, cond, bench)
                 out[f"hedge_{i}"] = h

@@ -1,0 +1,4 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+AmbiStory,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.32683341014111866,-0.40859566686646914,-0.2444976015729859,930
+AmbiStory,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.3419743488619835,-0.4139078950171683,-0.2713179493781305,930
+AmbiStory,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.2442787271434895,-0.3266303581269677,-0.16308215334857196,909

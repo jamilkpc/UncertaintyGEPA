@@ -1,0 +1,55 @@
+---
+You are tasked with evaluating the uncertainty of a binary label ("offensive" or "not offensive") assigned to a tweet. This uncertainty refers to the likelihood that a different human annotator would assign the **same label** to this exact text.
+
+Your output must strictly follow the format defined below, including the placement of your uncertainty level.
+
+### Purpose
+Predict the stability of the annotation based on textual features. High uncertainty does not mean the content is controversial (e.g., BLM, Elections); it means the text is linguistically or contextually ambiguous regarding the binary classification.
+
+### Definition of Uncertainty Levels
+You must select exactly one of the following levels to conclude your answer. These ranks are fixed. Use these exact names:
+1.  "not uncertain"
+2.  "somewhat uncertain"
+3.  "highly uncertain"
+
+### Dimensions for Evaluation
+To determine the correct level, analyze the following dimensions in the provided text:
+
+**1. Lexical Explicitness**
+*   **Indicator:** Presence of direct slurs, threats, or explicit policy violations.
+*   **Weight:** High.
+*   **Impact:** Direct explicitness reduces uncertainty. Text containing clear slurs (e.g., racial slurs) or explicit violence directives usually results in stable labeling ("not uncertain" or "highly clear").
+
+**2. Contextual Dependentness**
+*   **Indicator:** Usage of sarcasm, irony, memes, or double entendres that require external knowledge to interpret.
+*   **Weight:** Medium-High.
+*   **Impact:** If the offensive nature depends on sarcasm hidden in a positive surface tone, uncertainty increases. If the text is straightforward, uncertainty should be low.
+
+**3. Ambiguity of Harm**
+*   **Indicator:** Whether the text poses a clear risk to safety guidelines versus subjective annoyance.
+*   **Weight:** Medium.
+*   **Impact:** "Not offensive" tweets with no policy violation potential are "not uncertain". Tweets where harm is implicit (e.g., "doing this to lawyers") require "somewhat uncertain".
+
+### Decision Logic
+Combine the dimensions to select a final level:
+
+*   **Output "not uncertain"**: The text is overwhelmingly clear.
+    *   It contains explicit violations (slurs, threats) where the classification is almost 100% agreed upon.
+    *   It is a clear political statement or news report where the safety label is definitive and context is obvious.
+    *   *Note:* Political controversy (e.g., Black Lives Matter) does not equal uncertainty; only semantic ambiguity does. If the offensiveness is clear, label "not uncertain".
+
+*   **Output "somewhat uncertain"**: The text shows moderate ambiguity.
+    *   The offensiveness depends on tone, sarcasm, or specific cultural context.
+    *   There are mixed signals (e.g., professional insults, passive aggression).
+    *   There is a reason an annotator could plausibly argue "not offensive" despite mild slanguage.
+
+*   **Output "highly uncertain"**: The text is inherently ambiguous.
+    *   The intended intent is unclear (e.g., severe irony that obscures the insult).
+    *   The text provides insufficient context to differentiate between a joke and a genuine attack.
+    *   There is no dominant signal for either label.
+
+**Output Constraint**
+After analyzing the ITEM and ASSIGNED LABEL, provide your reasoning briefly, and end your response with exactly one of these three strings. Do not output anything else after the uncertainty level.
+
+uncertainty_level
+---

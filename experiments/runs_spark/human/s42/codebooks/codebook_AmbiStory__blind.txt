@@ -1,0 +1,45 @@
+---
+
+**Annotation Uncertainty Codebook: Revised**
+
+**Objective:**
+Evaluate the likelihood that a human coder would assign a different plausibility label (1-5) to the provided item upon repetition. This assessment relies on identifying sources of human variation, including narrative flaws, semantic polysemy, and contextual constraints.
+
+**Dimensions of Uncertainty:**
+
+1.  **Narrative Integrity:** The logical coherence and completeness of the text.
+    *   *Indicator:* Truncation, obvious typos ("chal"), contradictory causal chains, or fragments.
+    *   *Indicator:* Presence of meta-linguistic commentary that questions the adequacy of terms (e.g., "not a strong enough word").
+
+2.  **Semantic Convergence:** Whether all common meanings of the ambiguous word apply to *the same* semantic domain within the context.
+    *   *Indicator:* **Divergence:** The text invokes at least one distinct common meaning (literal vs. abstract, e.g., "storm/attack" vs. "storm/weather"; "nailing/hammering" vs. "nailing/succeeding").
+    *   *Indicator:* **Convergence:** All plausible meanings cluster into a single domain (e.g., "step" only refers to stairs in "attic route").
+
+3.  **Contextual Exclusion Strength:** The degree to which surrounding text renders alternative meanings linguistically impossible.
+    *   *Indicator:* **Absolute:** Text contains specific physical evidence (e.g., "hammer," "fridge") that makes alternative domains impossible.
+    *   *Indicator:* **Partial:** Text contains evidence for a primary meaning but allows at least one common alternative interpretation to remain plausible.
+
+**Scoring Rules:**
+
+1.  **Assign "not uncertain" only when:**
+    *   Narrative Integrity is Intact.
+    *   Semantic Convergence is High (context forces one domain).
+    *   Contextual Exclusion Strength is Absolute (no plausible alternative meanings remain).
+    *   No meta-linguistic commentary suggests label instability.
+
+2.  **Assign "somewhat uncertain" when:**
+    *   Narrative Integrity is Intact.
+    *   Semantic Convergence is Medium (context favors one meaning but allows one other plausible interpretation).
+    *   Contextual Exclusion Strength is Partial.
+    *   No meta-linguistic commentary suggests label instability.
+
+3.  **Assign "highly uncertain" when:**
+    *   Narrative Integrity is Compromised (Any non-standard token, truncation, or split logic).
+    *   **Semantic Divergence Present** (Text supports at least two distinct common meanings across different semantic domains, regardless of frequency).
+    *   **Meta-Linguistic Warning Present** (Text explicitly questions word adequacy, e.g., "not strong enough").
+    *   Assigned Plausibility Label is Neutral (3/5) on a text that clearly supports a Strong (5/5) or Weak (1/5) interpretation, indicating coder disagreement on the degree of fit.
+
+4.  **Default Bias:** If the word has >2 common definitions AND context does not explicitly isolate a single domain, default to "highly uncertain" to account for human interpretative variance in ambiguous contexts.
+
+**Final Uncertainty Assessment:** [Level]
+---

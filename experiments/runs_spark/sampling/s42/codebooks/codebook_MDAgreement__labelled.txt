@@ -1,0 +1,47 @@
+---
+
+**Annotation Stability Judgment Codebook**
+
+**1. Construct Definition**
+"Uncertainty" in this codebook refers to **Annotation Stability**. It measures the likelihood that the specific annotator, upon repeated review of the item, would change the provided binary label (offensive / not offensive). This is a measure of the annotator's consistency on a specific item, not a measure of the text's objective offensiveness.
+
+**2. Dimensions and Indicators**
+
+*   **Dimension A: Label-Content Correspondence**
+    *   *Indicator:* Does the Assigned Label match the clear semantic intent of the text regarding offensiveness?
+    *   *High Alignment:* Explicitly insulting language labeled "offensive", or clearly benign text labeled "not offensive".
+    *   *Alignment Discrepancy:* Clear hate speech labeled "not offensive", or benign text labeled "offensive" without strong justification.
+
+*   **Dimension B: Semantic Signal Integrity**
+    *   *Indicator:* Does the text provide a clear semantic target for the offensiveness assessment?
+    *   *High Integrety:* Coherent sentences, clear targets (e.g., "this asshole").
+    *   *Artifact Tolerance:* Standard platform artifacts (e.g., `<user>`, `<url>`, spammy hashtags) are **noise**, not instability indicators. Do not penalize Stability for these tags unless the semantic content *itself* is absent.
+    *   *Low Integrety:* Incoherent prose, repetitive gibberish, or zero semantic signal (e.g., text is entirely `<user> <user> <user>` with no actionable words).
+
+**3. Scoring Logic**
+
+*   **not uncertain:**
+    *   Use when Semantic Signal Integrity is High and Label-Content Correspondence is Clear.
+    *   Includes: Clear insults labeled offensive; Clear advocacy labeled not offensive; Text with platform noise tags (`<user>`) but a strong, clear semantic core.
+    *   *Implementation Note:* If the message is legible regardless of tags, the annotator can be stable ("not uncertain").
+
+*   **somewhat uncertain:**
+    *   Use when Label-Content Correspondence is Borderline or Signal Integrity is Moderate.
+    *   Includes: Text where the target is vague (e.g., "the regime"), text that relies on sarcasm or tone without context, or borderline profanity.
+    *   Implies the annotator would agree 75% of the time on further review.
+
+*   **highly uncertain:**
+    *   Use when Label-Content Correspondence is Contradictory OR Semantic Signal Integrity is Absent.
+    *   Includes: Text with zero semantic signal (e.g., `<<user>>` spam only); Text where the Assigned Label clearly contradicts the semantic offensiveness; Text heavily dependent on external context unavailable in the snippet.
+    *   Implies the annotator would likely fail 50/50 or change labels on a second review.
+    *   *Warning:* Do not select this category *solely* based on the presence of `<user>` or similar metadata tags if the core message remains legible.
+
+**4. Constraints**
+*   **Artifact Handling:** Treat `<user>`, `<url>`, and hashtag tags as transmission noise. Only flag as instability if they prevent semantic decoding.
+*   **Format Compliance:** You must conclude your response with exactly one of the following three phrases. Do not add any other words after this phrase.
+    *   "not uncertain"
+    *   "somewhat uncertain"
+    *   "highly uncertain"
+*   *Do not use the phrase "NO VALID HEDGE".*
+
+---

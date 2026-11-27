@@ -1,0 +1,34 @@
+---
+# Annotation Uncertainty Codebook
+
+This codebook defines the construct of **Annotator Uncertainty**. The objective is to evaluate the instability of the human annotator's decision across repeated assessments (draws), not the semantic difficulty of the text.
+
+## Dimensions
+
+### 1. Annotator Consistency (Primary Driver)
+This dimension measures the agreement rate of the annotator on this item across multiple independent draws.
+*   **Observed Indicator:** Comparison of labels assigned to the same item by the same annotator in different instances (e.g., 10 draws).
+*   **Indicator for "not uncertain":** The annotator assigns the exact same label (e.g., "abusive" or "not abusive") on 100% of the draws.
+*   **Indicator for "somewhat uncertain":** The annotator assigns the same label on the majority of draws (e.g., >75% agreement), but with occasional variance on edge cases.
+*   **Indicator for "highly uncertain":** The annotator assigns different labels frequently across draws (e.g., <50% agreement) or explicitly flip-flops between the binary options.
+
+### 2. Content Ambiguity (Secondary Driver)
+This dimension assesses the clarity of the abuse definition in the provided context.
+*   **Observed Indicator:** The presence of euphemisms, context switching, or explicit violations of safety policies.
+*   **Indicator for "not uncertain":** The text contains clear, unambiguous indicators consistent with the abuse definition (e.g., explicit sexual harassment, hate speech).
+*   **Indicator for "somewhat uncertain":** The text is borderline; indicators exist but rely on softer context or require judgment calls.
+*   **Indicator for "highly uncertain":** The text is potentially abusive but heavily eligible for denial, or the abuse is disguised (e.g., veiled threats, coded language).
+
+## Combination Logic
+*   **High Consistency overrides Ambiguity:** If Dimension 1 (Annotator Consistency) indicates 100% agreement, the item is **"not uncertain"** regardless of content nuance. The feedback demonstrates that stable annotator performance defines low uncertainty, even if the text is complex.
+*   **Low Consistency overrides Clarity:** If Dimension 1 indicates significant variance, the item is at least **"somewhat uncertain"**.
+*   **Verdict:**
+    *   If Consistency is 100%: Output **"not uncertain"**.
+    *   If Consistency is High (75-99%) but not Perfect: Output **"somewhat uncertain"**.
+    *   If Consistency is Low (<75%) OR content is fundamentally equivocal causing conflict: Output **"highly uncertain"**.
+
+## Critical Correction
+Do not output "NO VALID HEDGE" or "highly uncertain" if the feedback indicates the annotator returned the same label on every draw. Correct "NO VALID HEDGE" only if the annotator data is missing or invalid, not if they are consistent but complex.
+not uncertain
+---
+not uncertain

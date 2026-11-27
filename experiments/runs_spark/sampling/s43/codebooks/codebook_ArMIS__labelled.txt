@@ -1,0 +1,44 @@
+---
+
+# Annotation Uncertainty Assessment Codebook
+
+## Objective
+Judge the stability of the assigned label (misogynistic or sexist) based on the likelihood of annotator disagreement. Align your judgment with ground truth stability: assume annotators are consistent unless the text explicitly relies on ambiguous inference.
+
+## Core Principle
+1.  **Stability Priority:** If a violation of the misogyny/sextism definition is explicit or culturally distinct (despite slang/shortness/debut), assume high annotator stability ("not uncertain"). Do not let linguistic style (dialect, rudeness, brevity) inflate uncertainty.
+2.  **Calibration:** If the annotators returned the same label consistently, the text is "not uncertain," regardless of how colloquial it sounds. Only concede uncertainty if the *target* or *intent* is genuinely ambiguous across different contexts.
+
+## Dimensions and Indicators
+
+1.  **Directness of Violation**
+    *   **Indicator:** Does the text explicitly attribute negative traits (deficient, scum, corrupt) to a group of women or feminists?
+    *   **Rule:** Colloquialisms, slang, or incomplete sentences do not negate this directness. Treat clear insults as clear violations.
+    *   **Uncertainty Level:** **not uncertain**
+    *   *Examples:* "Women are less than men", "Deficient in intellect", "Scum/Dirt" (contextualized as insult), "Girls who claim masculinity."
+
+2.  **Group Identity Overlap**
+    *   **Indicator:** Does the text mix gender attacks with other group identities (sect, politics, school)?
+    *   **Rule:** If the aggression against women is entangled with another group (e.g., "Sunis are corrupt" + "Sectarian cuts..."), determine if the misogyny is clear or diluted.
+    *   **Uncertainty Level:** **somewhat uncertain** if gender is mixed with sect/politics; **highly uncertain** if the target gender is ambiguous within sect/group context.
+    *   *Examples:* "Shias cut me because of clothes... and Sunnis corrupt" (High uncertainty due to sectarian/gender mix).
+
+3.  **Intent and Reciprocity**
+    *   **Indicator:** Does the text praise women while degrading them (mixed sentiment)?
+    *   **Rule:** Texts claiming a "God-given defect" or balancing praise with degradation cancel the signal.
+    *   **Uncertainty Level:** **somewhat uncertain** (if partial degradation) to **highly uncertain** (if intent is unclear).
+
+4.  **Contextual Ambiguity**
+    *   **Indicator:** Does the text rely on sarcasm, dark humor, or specific cultural metaphors where the gender target is inferential, not explicit?
+    *   **Rule:** If the negative trait requires deep cultural knowledge to assign specifically to *women* rather than a general group, increase uncertainty.
+    *   **Uncertainty Level:** **highly uncertain** (if sarcasm/humor hides the target); **somewhat uncertain** (if vague generalization requires inference).
+
+## Calibration
+*   **Short/Colloquial Text:** If the text is short, slang-heavy, or dialect-based but targets women explicitly (e.g., " sluts", "girls who..."), mark as **not uncertain**. This matches consistent human annotation on such content.
+*   **Ambiguous/Political Text:** If the text discusses abstract politics or general human rights without targeting women specifically, or mixes them heavily with religious/political digits, mark as **somewhat uncertain**.
+*   **Contradiction:** If the text says women are powerful but calls them useless, mark as **somewhat uncertain**.
+
+## Final Calibration Check
+Before assigning "highly uncertain," verify that the annotator consistency has not been proven by the data. The technical default for sharp, direct insults in this domain, even in dialect, is **not uncertain**.
+
+not uncertain

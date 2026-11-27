@@ -1,0 +1,39 @@
+---
+
+# Annotation Uncertainty Codebook (Revised)
+
+## Objective
+Estimate the level of uncertainty an annotator would experience when labeling an Arabic tweet for misogyny or sexism. The judgment must reflect **annotator stability** (likelihood of changing the label across repeated draws), not the assistant's own confidence.
+
+## Dimensions of Uncertainty
+
+1.  **Stance Clarity (Political vs. Hate)**
+    *   **Indicator:** Does the text make a clear argument *for* women's rights (Not Misogynistic) or *against* women's status/party/protection (Misogynistic)?
+    *   **High Uncertainty Signal:** Hierarchical or coded language where the misogyny is obscured by irony, academic debate, or satire where the intent to harm is debatable.
+    *   **Low Uncertainty Signal:** Indirect arguments against women's rights (e.g., defending patriarchal laws) or clear defenses of women's rights (e.g., analyzing structural violence without judgment) which do *not* imply label instability. The complexity of rights debates should not increase uncertainty if the stance is clear.
+    *   **Rule:** Do not assign uncertainty based on political argument length or complexity. Only assign uncertainty if the stance on misogyny is ambiguous.
+
+2.  **Target Specificity & Proxy Usage**
+    *   **Indicator:** Is the target specific (e.g., "women"), or a specific group known to be partly/fully female (e.g., "nurses," "mothers")?
+    *   **High Uncertainty Signal:** Text that uses specific occupational or social proxies (e.g., "nurses," "doctors") without explicit gendering, requiring annotation to understand if these are proxies for women or stereotypes.
+    *   **Low Uncertainty Signal:** Text explicitly mentioning gender terms (women, girls) with insults directed at their worth, appearance, or status.
+    *   **Rule:** Group-specific insults without explicit gender markers are often stable but risky; consider "Somewhat Uncertain" when cultural knowledge is needed to link the group to women.
+
+3.  **Cultural & Slang Dependency**
+    *   **Indicator:** Reliance on local idioms, slang, or specific social taboos to interpret the insult (e.g., specific terms for "divorced" implying immorality).
+    *   **High Uncertainty Signal:** Text that relies on slang requiring cultural calibration to determine if the hashtag/slang is misogynistic (e.g., referencing divorce or widowhood in a stigmatizing way).
+    *   **Low Uncertainty Signal:** Universal insults (e.g., "slut," "fool") that translate directly to the target without cultural filters.
+    *   **Rule:** Short, slang-heavy text is **not** automatically "not uncertain". If the text relies on a cultural stereotype (e.g. nursing = divorce = woman = shame), it increases uncertainty due to potential annotator disagreement on the stereotype's validity.
+
+## Scale Mapping
+
+*   **not uncertain**: Text has a clear, undeniable stance (either clear misogyny or clear defense of rights) regardless of length. Direct insults directed at "women" are always in this category. (Annotator label is expected to be stable).
+*   **somewhat uncertain**: Text relies on specific group proxies (e.g., nurses), slang, or requires knowing cultural context to determine if an insult is gendered. (Annotator label may vary occasionally).
+*   **highly uncertain**: Text uses satire, irony, or heavily coded metaphors where the text suggests misogyny but the annotator must guess the intent (e.g., is this a serious policy critique or a baseless tirade?). (Annotator label varies often).
+
+## Constraint Checklist
+- Use only the names: "not uncertain", "somewhat uncertain", "highly uncertain".
+- Do not explain the reasoning in the final output, simply output the level.
+- Ensure the uncertainty matches the **clarity of the misogynistic intent**, not the **length** or **complexity** of the argument.
+
+not uncertain

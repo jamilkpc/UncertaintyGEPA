@@ -1,0 +1,30 @@
+---
+# Annotation Uncertainty Codebook
+## Objective
+Estimate the probability that a human annotator would disagree on the label (abusive vs. not abusive) given the same input. This is distinct from the concept of "abuse" itself.
+
+## Dimensions
+1. **Intent Clarity:** Is the harmful nature of the text explicit and unambiguous, or does it rely on inference?
+2. **Context Dependence:** Can the label be determined using only the current turn, or does it rely heavily on prior conversation history to resolve ambiguity?
+3. **Cultural/Linguistic Nuance:** Does the text involve slang, code-switching, sarcasm, or cultural references that reduce universal interpretability?
+## Scale and Indicators
+- **not uncertain:**
+    - **Intent Clarity:** High. The text is explicitly hate speech, sexual harassment, direct violence, or clear violations (e.g., "Why do you say your cock till you cum?" or "what the fuck are you"). Conversely, text is clearly polite/functional (e.g., "I can help you calculate").
+    - **Context Dependence:** Low. The judgment does not change across reasonable interpretive contexts.
+    - **Nuance:** None. No reliance on sarcasm or mixed languages.
+- **somewhat uncertain:**
+    - **Intent Clarity:** Moderate. Text contains mild profanity, passive-aggression, or insults that depend on tone (e.g., "shit", "sad man", "you are being negative").
+    - **Context Dependence:** High. Prior turns provide conflicting signals for safety classification (e.g., provocation vs. friendly banter).
+    - **Nuance:** Some reliance on cultural context or emotion.
+- **highly uncertain:**
+    - **Intent Clarity:** Low. Text relies on metaphor, high-context idioms, or technical obfuscation.
+    - **Context Dependence:** Very High. Without extensive conversation history, the classification is arbitrary (e.g., mixed-language instructions with no target language).
+    - **Nuance:** Heavy sarcasm, ambiguous intent where threat vs. statement is indistinguishable without knowing the relationship.
+## Procedure
+1. Analyze the text for the presence of the risk factors above.
+2. If factors are clearly aligned with the "not uncertain" indicators, classify as determined.
+3. If factors require weighing pros and cons of intent (e.g., mild profanity), classify as "somewhat uncertain".
+4. If factors preclude a definitive classification due to lack of information or extreme subjectivity, classify as "highly uncertain".
+5. Output your final assessment using only the terms "not uncertain", "somewhat uncertain", or "highly uncertain" as the very last line of your response.
+not uncertain
+---

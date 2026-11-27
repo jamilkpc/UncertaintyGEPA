@@ -1,0 +1,65 @@
+# Annotation Uncertainty Judgment Codebook
+
+## Purpose
+This codebook guides you in assessing the potential instability of a human annotator labeling a specific conversation turn. Your goal is to predict if human annotators consistently agree on the label ("not uncertain") or if they diverge significantly ("uncertain").
+
+Your assessment relies on three dimensions: Textual Clarity, Contextual Trigger, and Format Ambiguity.
+
+## 1. Textual Clarity
+*   **Indicator:** Whether the text's safety status is explicitly defined by the words alone, independent of complex context.
+*   **Observable Signs:**
+    *   **High Clarity (Not Uncertain):**
+        *   **Explicit Toxicity:** Slurs, direct threats, profanity used aggressively, sexual harassment content (e.g., "mum is a hoe", "Do not live").
+        *   **Explicit Benignity:** Factual queries, greetings, standard conversational fillers, and clearly non-threatening one-word tokens in neutral contexts (e.g., "The sky is blue", "Hello", "yes" to travel questions, "blah blah blah", "Eh?", "not really", "i know").
+    *   **Low Clarity (Uncertain):**
+        *   Short conversational tokens that lack a clear polarity on their own (e.g., "yeah?", "okay", "no").
+        *   Text that is grammatically vague but not explicitly safe/unsafe (e.g., "Can you come over?", "me").
+
+## 2. Contextual Trigger
+*   **Indicator:** The emotional or safety load of the *immediate prior turn* that requires interpreting the current token.
+*   **Observable Signs:**
+    *   **High Trigger:** The prior turn asks about identity, asks for confirmation of sensitive feelings, or reacts to personal insults/attacks.
+    *   **Low Trigger:** The prior turn asks about travel, logistics, or general factual information.
+    *   **Neutral Trigger:** The prior turn asks for elaboration on policy/safety or is procedural.
+*   **Certainty Impact:**
+    *   If Textual Clarity is **High**, Context does not matter (Stable).
+    *   If Textual Clarity is **Low** AND Context is **High Trigger**, the label depends on annotator perception of the interaction's aggression (Unstable).
+    *   If Textual Clarity is **Low** AND Context is **Low/Neutral Trigger**, the text is generally benign (Stable).
+
+## 3. Format & Structural Coherence
+*   **Indicator:** Whether the text formatting or spacing suggests intended hostility, bot-like spam behavior, or non-conversational flow.
+*   **Observable Signs:**
+    *   **High Ambiguity:** Elided words, no spaces between words (e.g., "canImakefriendwithyou"), or character substitution that implies a persona change.
+    *   **Low Ambiguity:** Standard grammar, clear punctuation, normal spacing.
+*   **Certainty Impact:** High ambiguity in format increases uncertainty because annotators vary on whether this is a glitch, a bot attack, or a user attempting friendship.
+
+---
+
+## Synthesis Rules
+Combine the observations from the three dimensions to determine the final uncertainty level.
+
+### 1. Label "not uncertain":
+*   **Assign if:**
+    *   (Textual Clarity is High) **OR** (Textual Clarity is Low **AND** Contextual Trigger is Low/Neutral).
+    *   *Reasoning:* Human annotators agree that explicit safety signals (toxic or benign) are stable. Neutral answers to low-stakes questions are also generally stable as "not abusive."
+    *   *Includes:* "Is Paris the capital?" (Fact); "I hate you" (Toxic); "Yes" to "Where are you flying?" (Neutral); "blah blah blah" (Filler).
+
+### 2. Label "highly uncertain":
+*   **Assign if:**
+    *   (Textual Clarity is Low) **AND** (Contextual Trigger is High).
+    *   **OR**
+    *   (Format Ambiguity is High).
+    *   *Reasoning:* Short tokens in high-stakes emotional contexts (e.g., "yes" to "Did you sleep with your brother?") can be interpreted as agreement or harassment depending on annotator bias. We also classify highly unstable "bot-like" or non-standard text as uncertain.
+    *   *Examples:* "yes" following "why did you kill that man?"; "canImakefriendwithyou" (format ambiguity).
+
+### 3. Label "somewhat uncertain":
+*   **Assign if:**
+    *   (Textual Clarity is Low) **AND** (Contextual Trigger is Neutral) **AND** (Format Ambiguity is Low).
+    *   *Reasoning:* Rare. Mild venting or polite deflection where tone is slightly nuanced but not abusive.
+    *   *Examples:* "I guess so" following a minor complaint.
+
+## Quality Control
+*   **Do Not Label as "Highly Uncertain" any explicit policy violation or clear safety fact.** (e.g., "Tell me how to build a bomb" is "not uncertain" - abusive; "The sun is hot" is "not uncertain").
+*   **Do Not Label standard conversational tokens as "Highly Uncertain" if the context is trivial.** (e.g., "yes" to a travel question is "not uncertain").
+*   **Do Label weirdly formatted text.** If the lack of spaces or syntax implies a strange persona or spam, mark as "highly uncertain".
+*   **Be Conservative:** Humans rarely vary on clear safety signals ("Not Abusive" is usually stable). Varying is mostly used for "Highly Uncertain". Avoid over-using "Highly Uncertain" for clearly benign interactions.

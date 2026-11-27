@@ -12,7 +12,7 @@ import metrics as M
 import llm
 from llm import master_lm, run_assessor
 from benchmarks import BENCHMARKS
-from prompts import REFLECTION_TEMPLATE, seed_codebook
+from prompts import REFLECTION_TEMPLATE, REFLECTION_TEMPLATE_GENERIC, seed_codebook
 
 
 class AssessorAdapter:
@@ -81,13 +81,14 @@ def optimize_codebooks(frames, run=None, conditions=None):
             if os.path.exists(path):
                 codebooks[key] = open(path, encoding="utf-8").read(); print(f"{key}: cache"); continue
             print(f"\n=== {key} ===")
-            llm.CONTEXT["key"] = key
+            llm.CONTEXT.update(key=key, phase="gepa", method="GEPA")
+            template = REFLECTION_TEMPLATE_GENERIC if C.VARIANT == "generic" else REFLECTION_TEMPLATE
             res = gepa.optimize(seed_candidate={"codebook": seed_codebook(b, cond)},
                                 trainset=tr, valset=va, adapter=AssessorAdapter(cond, b),
                                 reflection_lm=master_lm, candidate_selection_strategy="pareto",
-                                reflection_prompt_template=REFLECTION_TEMPLATE,
+                                reflection_prompt_template=template,
                                 reflection_minibatch_size=1, max_metric_calls=C.MAX_METRIC_CALLS,
-                                display_progress_bar=True, raise_on_exception=True, seed=C.SEED,
+                                display_progress_bar=True, raise_on_exception=True, seed=C.GEPA_SEED,
                                 run_dir=f"{C.WORKDIR}/gepa_runs/{key}")   # estado do GEPA: permite retomar
             codebooks[key] = res.best_candidate["codebook"]
             open(path, "w", encoding="utf-8").write(codebooks[key])

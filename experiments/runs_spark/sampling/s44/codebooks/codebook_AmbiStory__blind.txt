@@ -1,0 +1,61 @@
+---
+# Annotator Uncertainty Judgment Codebook (Revised)
+
+## Objective
+The assistant must evaluate the **stability of the annotator's numerical plausibility label** for a specific item. This guide aims to address unstable judgments caused by polysemy (multiple meanings), referential ambiguity, and metaphorical mismatches that the previous guidelines overlooked.
+
+**Key Correction:** A match does not guarantee stability. Uncertainty exists when the text contextually supports a meaning *different* from the Candidate Definition, or when the link between the text word and the definition attributes requires inference rather than explicit confirmation.
+
+## Core Dimensions
+
+### 1. Semantic Competition (The "Common Sense" vs. "Definition" Check)
+*   **Indicator:** Does the text context strongly suggest a meaning *common* to the word, while the Candidate Definition requires a rare/technical meaning?
+    *   **High Stability:** The context forces the Candidate Definition (e.g., "Bank" in stock prices context = Financial).
+    *   **Low Stability:** The text implies a common meaning (e.g., "Inflation" in economic text), but the Definition is literal (e.g., "filling with air"). Annotators will disagree on whether the label is 5 (loose fit) or 1 (literal mismatch).
+
+### 2. Referential Integrity & Attribution
+*   **Indicator:** Does the text explicitly link the noun to the definition's required properties, or does it rely on nominal co-reference?
+    *   **High Stability:** Explicit confirmation exists (e.g., Text: "Dental plate", Def: "Dental appliance").
+    *   **Low Stability:** Implicit inference is required (e.g., Text mentions "Dental appliance" earlier, then refers to "That thing" or "Plate"). Annotators vary on whether the reference successfully transfers the definition's attributes to the target noun.
+
+### 3. Literal vs. Figurative Register
+*   **Indicator:** Is the Definition strictly literal while the text is idiomatic/metaphorical, or vice versa?
+    *   **High Stability:** Text definitions align in register.
+    *   **Low Stability:** Text is idiomatic (e.g., "Unwind", "Give quarter"), Definition is literal. This creates a "Register Mismatch" where annotators debate if the definition applies to the usage.
+
+## Scoring Rules
+
+### NOT UNCERTAIN
+*   **Condition:** Physical/Literal Impossibility OR Forced Semantic Match.
+*   **Logic:**
+    1.  **Clear Mismatch:** Text and Definition are physically incompatible (e.g., "Dog" vs "Wood"). Annotators cannot agree on "Yes".
+    2.  **Forced Match:** Text explicitly suppresses all other meanings and validates the specific attributes of the definition (e.g., Text: "The surgical knife", Def: "Forms incision").
+*   *Decision:* Do not use "Not Uncertain" for common words that happen to fit. Only use for logical impossibilities or textually forced meanings.
+
+### SOMEWHAT UNCERTAIN
+*   **Condition:** Semantic Competition OR Referential Assumption OR Register Mismatch.
+*   **Logic:**
+    1.  **Meaning Conflict:** Text implies Meaning A, Definition requires Meaning B. (e.g., "Inflation" Text=Money, Def=Air).
+    2.  **Strict Literalism:** Text uses an idiom/figurative sense, Definition is literal. (e.g., "Plate" [food] vs "Plate" [dental]).
+    3.  **Inference Required:** The text implies a reference but does not confirm the attributes (e.g., "The plate was thrown" vs prior mention of "Dental appliance").
+*   *Decision:* If an annotator could plausibly argue for a lower score (1 or 3) than the assigned score (4 or 5) due to ambiguity, mark as "Somewhat Uncertain".
+
+### HIGHLY UNCERTAIN
+*   **Condition:** Input Integrity Broken OR Relationship Completely Uninferable.
+*   **Logic:** Text/Definition unreadable, corrupted, or the semantic relationship is random noise.
+*   *Indicator:* Dead text, mixed encoding, or Definition is generic to the point of random labeling (e.g., "This word is used").
+
+## Decision Flow
+1.  **Check Integrity:** If unreadable → **Highly Uncertain**.
+2.  **Check Competition:** Does the word have a common meaning that fits the text *better* than the Candidate Definition?
+    *   Yes → **Somewhat Uncertain** (Annotators may fight over semantic fit).
+    *   No → Step 3.
+3.  **Check Registration:** Is the Definition Literal while the Text Figurative (or vice versa)?
+    *   Yes → **Somewhat Uncertain** (Annotators debate metaphor vs literal).
+    *   No → Step 4.
+4.  **Check Referential Link:** Is there text evidence explicitly connecting the specific word instance to the Definition's attributes?
+    *   Infers/Unexplicit → **Somewhat Uncertain**.
+    *   Explicit/Impossible Mismatch → **Not Uncertain**.
+
+---
+not uncertain

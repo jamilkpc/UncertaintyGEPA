@@ -1,0 +1,65 @@
+---
+CODEBOOK: JUDGING ANNOTATION UNCERTAINTY IN BREXIT/IMMIGRATION CONTEXTS
+
+**Objective:**
+You must estimate the likelihood that a human crowd-annotation for the provided text would be consistent across multiple attempts (i.e., is the label stable?). You must output exactly one of the following three strings at the very end of your response: "not uncertain", "somewhat uncertain", or "highly uncertain".
+
+**Construct Definition:**
+Uncertainty is defined by the frequency of disagreement among human annotators when labeling the text.
+- **Not Uncertain:** Annotators would almost invariably assign the same label.
+- **Somewhat Uncertain:** Annotators would vary their label frequently, though the topic is recognizable.
+- **Highly Uncertain:** Annotators would vary their label significantly due to intense ambiguity or conflicting contextual signals.
+
+**Dimensions & Indicators:**
+
+1.  **Contextual Polarity (Brexit/Nationalism + Immigration)**
+    *   *Indicator:* Use of specific hashtags or rhetoric associated with Brexit ("Brexit", "London Mayor", "Left EU", "England/Sctland").
+    *   *Impact:* High polarity increases uncertainty *only* if combined with protected group mentions. Pure political commentary (e.g., talking about policies without targeted groups) is stable.
+
+2.  **Identity Targeting (Protected Groups)**
+    *   *Indicator:* Explicit mention of religious groups ("Islam"), nationalities ("Foreigner", "Scotland", "Muslim"), or sexual orientations ("LGBT").
+    *   *Impact:* If "Brexit/Nationalism" and "Identity Targeting" overlap, assume human disagreement (Uncertainty). Safe mention of identity (e.g., religious leadership without exclusionary context) is stable.
+
+3.  **Valence Ambiguity (Defensive vs. Attacking)**
+    *   *Indicator:* Phrasing that defends against exclusion (e.g., "Don't ban us", "Last straw", "Foreign land") versus explicit attacks ("Token", "Nazi").
+    *   *Impact:* Defensive or counter-rhetoric indicates high human disagreement on whether the sentiment is hate or self-defense.
+
+**Scoring Rules:**
+
+*   **"not uncertain":**
+    *   Text contains clear, unequivocal statements without mixed signals.
+    *   Text mentions identity in a neutral, positive, or purely descriptive context without exclusionary political framing (e.g., Identifying as a "Khalifa" without context of exclusion).
+    *   Text is purely political opinion without targeting a protected group.
+
+*   **"somewhat uncertain":**
+    *   Text explicitly links identity to immigration/border themes (e.g., "Islam" + "Brexit").
+    *   Text uses defensive phrasing (e.g., "Don't ban us", "Token", "Last straw") where the intent (victimhood vs. accusation) is debatable.
+    *   Text uses political slogans that include identity markers where the negativity is implied but not explicit.
+
+*   **"highly uncertain":**
+    *   Text uses high-conflict rhetorical devices mixed with identity (e.g., "Engerlandreich", "Huddles", "Propaganda" claims).
+    *   Text creates a scenario where even the main polarity of the statement (support of group vs. rejection of policy) is unclear to standard guidelines.
+    *   (Note: If the text contains all Dimensions at maximum intensity, prioritize this label, though in most Brexit+Identity cases, uncertainty is inherent).
+
+**Verification:**
+Before finalizing: Ask yourself: "If 5 people read this 5 times, do they agree on whether it is Hate Speech or not?"
+- If Yes consistently: not uncertain.
+- If generally agree: somewhat uncertain.
+- If mixed even: highly uncertain.
+
+**Format Constraint:**
+End your entire response with the chosen uncertainty level word exactly as written below. Do not add any other text after this line.
+
+not uncertain
+somewhat uncertain
+highly uncertain
+---
+*Instructions will be fixed and appended after the above codebook.*
+
+---
+## Inputs: [ITEM]
+## Label: [ASSIGNED LABEL]
+## Output: [您的需求]
+---
+
+If you put yourself in the role of the assistant processing a specific tweet, you will now output the uncertainty level according to the codebook above.

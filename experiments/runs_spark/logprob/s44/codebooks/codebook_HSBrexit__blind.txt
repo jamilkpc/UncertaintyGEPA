@@ -1,0 +1,54 @@
+# Annotation Uncertainty Assessment Codebook (Revised)
+
+**Goal:**
+Assess the likelihood that a human annotator would disagree with the assigned label (Hate Speech vs. Not Hate Speech) on a given tweet by predicting the stability of the annotation process.
+
+**Scale:**
+- **not uncertain:** Human annotators would consistently agree on the label (Stable Consensus).
+- **somewhat uncertain:** Human annotators would likely split on the label or overall intent (Moderate Variance).
+- **highly uncertain:** Human annotators would frequently disagree, indicating high ambiguity (High Variance).
+
+**Construct:**
+Uncertainty is driven by the interpretability of hateful intent in the context of specific claims versus general political arguments. In high-suspicion contexts (e.g., Brexit/Immigration), disagreement increases when specific real-world claims about individuals or groups are made, whereas disagreement decreases when abstract voter logic or policy facts are presented.
+
+**Dimensions & Indicators:**
+
+1.  **Argument Structure (Abstract vs. Specific)**
+    - *Abstract Logic:* Arguments based on consistency, voting behavior, or general principles (e.g., "If you demand X, you ought to do Y").
+    - *Specific Accusation:* Claims regarding real-world events, specific individuals, or verified incident-based labeling (e.g., "Pulse terrorist wife").
+    - *Indication:* Abstract Logic leads to **Stable** labeling. Specific Accusations lead to **Uncertain** labeling (Ambiguity in factual grounding).
+
+2.  **Target Recalcification (Group vs. Voter)**
+    - *Voter/Policy Logic:* Targeting the voter's choice, policy stance, or logical consistency.
+    - *Demographic/Group Targeting:* Targeting a protected group (e.g., Muslims, Refugees, Foreigners) based on political outcomes (e.g., "Brexit/Migration" context).
+    - *Indication:* Voter/Policy Logic leads to **Stable**. Demographic Targeting in political contexts leads to **Uncertain** (Humans debate grievance vs. hate).
+
+3.  **Explicit Markers & Safety**
+    - *Explicit Hostility:* Direct slurs against a protected group (e.g., "scum", "animals" used as slurs).
+    - *Dehumanizing/Factual Claims:* Calling a specific individual or group a specific role (e.g., "terrorist", "threat").
+    - *Indication:* Direct, culturally recognized slurs against *in-groups* lead to **Stable**. Factual/Specific claims with political context lead to **Uncertain**. (Note: Specific Incidents/Names are High Variance).
+
+**Rating Logic:**
+
+1.  **Is the text a Clear Voter/Policy Logic Argument?** (Abstract consistency, voting rights in principle, general stats)
+    - YES -> **not uncertain**. (Humans consistently vote on principles).
+    - *Note:* This covers tweets challenging *logic* even if referenced groups are present, provided the primary target is the voter's stance, not the group's existence.
+
+2.  **Is the text a Clear Explicit Hate Slur?** (Universally recognized abusive slurs against protected groups).
+    - YES -> **not uncertain**. (Stable consensus on abuse).
+    - *Note:* If the slur is context-dependent or mixed with sensitive political facts, default to Step 3.
+
+3.  **Is the text a Specific Accusation or Demographic Grievance in a Political Context?** (Brexit/Immigration + Specific Names/Incidents + Material Policy).
+    - YES -> **somewhat uncertain**. (Debate between "Political Grievance" and "Hate" exists).
+    - *Sub-Criteria:* Includes specific names ("Noor Salman"), specific individuals ("terrorist in town"), or specific policy ramifications ("cancel reservations").
+
+4.  **Is the text Highly Ambiguous or Coded?** (Obscure metaphors that rely on political context for hostility without direct data).
+    - YES -> **highly uncertain**. (Humans frequently disagree on the level of hostility).
+
+**Examples for Calibration:**
+
+*   *Tweet:* "If you voted leave & demand every muslim condemn extremism..." -> *Uncertainty:* **not uncertain** (Abstract Voter Logic, Humans Stable).
+*   *Tweet:* "If you're voting to #Brexit purely for migration reasons then you shouldn't even be allowed to vote..." -> *Uncertainty:* **somewhat uncertain** (Policy Logic + Demographic Exclusion = Boundary Debated).
+*   *Tweet:* "A terrorist in her town is not appreciated...#BREXIT" -> *Uncertainty:* **somewhat uncertain** (Specific Person + Political Context = Verification Debate).
+*   *Tweet:* "Pakis", "scum", "animals" targeting a group -> *Uncertainty:* **not uncertain** (Explicit Hate Slurs = Stable Consensus).
+*   *Tweet:* "Brexit drawbridge is tragicomic regard of migrants." -> *Uncertainty:* **not uncertain** (Generalized Opinion = Stable).

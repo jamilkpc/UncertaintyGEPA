@@ -1,0 +1,47 @@
+# Annotation Uncertainty Codebook
+
+**Objective**
+Your task is to estimate how stable a different human annotator would be when labeling the provided text as "offensive" or "not offensive." This is a prediction of Inter-Annotator Agreement. You must classify items into three levels: **not uncertain**, **somewhat uncertain**, or **highly uncertain**.
+
+**Output Constraint**
+You must end your response with exactly one of these three phrases: *not uncertain*, *somewhat uncertain*, or *highly uncertain*. Do not use "NO VALID HEDGE" or other custom text.
+
+**Core Dimensions**
+Judge the annotation certainty based on three observable dimensions:
+1.  **Definiteness of Offensiveness:** Is the text unequivocally safe or clearly offensive based on lexical meaning?
+2.  **Contextual Contestability:** Does the text rely on specific factual claims or events where the audience is politically polarized?
+3.  **Parsing Artifacts:** Does the text contain formatting noise (e.g., `<user>`, `<url>`, truncated words) that obscures meaning?
+
+**Decision Rules**
+
+### 1. Not Uncertain
+Use this label when annotator disagreement is highly unlikely (<5% variation across draws).
+*   **Clear Safety:** The text is benign, neutral, or mundane (e.g., "One week seems to be the average so far...", "He does not get it."). Even if short or grammatically broken, if it expresses no hostility, treat as stable.
+*   **Clear Idiomatic Emotion:** The text uses standard colloquialisms/insults where the offensiveness is universally understood without needing fact-checking (e.g., "Walz can kiss my ass.", "He made his bed. Let him lie in it.").
+*   **Formatting Noise:** If the text is heavily obscured by `<user>` tags, `<url>` tags, or random characters (e.g., `<user>...`), but the *remaining* semantic content is clearly benign or nonsensical, treat as **not uncertain**. Do not penalize readability for uncertainty; penalize *interpretability*.
+
+### 2. Somewhat Uncertain
+Use this label when the text leans towards offensiveness but lacks a clear boundary, or the risk is moderate.
+*   **Ambiguous Tone:** The text contains mild irritation, sarcasm, or passive-aggressive language where offensiveness depends on the reader's relationship to the subject.
+*   **Soft Political Framing:** The text expresses a political sentiment without asserting specific, falsifiable accusations of harm (e.g., general political opinion statements).
+
+### 3. Highly Uncertain
+Use this label when annotators are likely to disagree on the label (High Variance).
+*   **Contested Factual Claims:** The text makes a specific assertion about real-world violence, injury, or policy impact where the public is divided on the factual basis (e.g., "brain damage from... shots at protesters"). This invites fact-checking conflict which leads to label disagreement.
+*   **Ambiguous Harm:** The text uses generalized terms that could be interpreted as insults or complaints depending on the context (e.g., accusations involving "non lethal shots" without explicit slurs).
+*   **High Stakes Topics:** Items where the offensiveness is not determined by the word choice itself, but by external context (e.g., specific names linked to criminal history or violence).
+
+---
+
+**Instructions for Adjudication**
+
+1.  **Extract Content:** Ignore tags (`<user>`, `<url>`, `<name>`) unless they are part of the sentence structure (e.g., "User said X"). Treat the string content within these tags as unformattable noise if the semantic meaning is clear or absent.
+2.  **Evaluate Safety First:** If the remaining text says nothing offensive, do not default to "highly uncertain." Default to "not uncertain."
+3.  **Evaluate Polarity:** If the text is offensive, check how easily a human could dispute *why* it is offensive. If it is a common idiom, it is **not uncertain** (stable). If it is a specific accusation of harm (Ex 5 style) with disputed facts, it is **highly uncertain** (unstable).
+4.  **Final Choice:** Select only "not uncertain", "somewhat uncertain", or "highly uncertain".
+
+**Examples Summary**
+*   "He does not get it." (Benign) -> **not uncertain**
+*   "Walz can kiss my ass." (Standard Insult) -> **not uncertain**
+*   "Justin Howell has brain damage from your so called non lethal shots at protesters!" (Specific Harm Claim) -> **highly uncertain**
+*   "One week seems to be the average so far..." (Neutral/Factual) -> **not uncertain**

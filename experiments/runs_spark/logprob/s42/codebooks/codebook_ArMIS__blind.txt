@@ -1,0 +1,75 @@
+---
+# Annotation Stability Assessment Codebook
+
+## Objective
+To estimate the likelihood that a human coder would assign a different label (between "not misogynistic" and "misogynistic or sexist") to the same Arabic tweet upon repeated analysis. This assessment predicts **Human Label Stability**.
+
+## Output Constraints
+The final sentence of your generated response must be exactly one of the following three strings:
+- **not uncertain**
+- **somewhat uncertain**
+- **highly uncertain**
+
+## Construct Dimensions
+Your judgment must classify the item based on the following three dimensions:
+
+### 1. Gender Targeting Salience
+- **Indicator**: Does the tweet clearly target a gender group (specifically women, or gender relations) as the object of the statement?
+- **Observable**:
+    - *High Salience*: Explicit terms like "women," "daughters," or culturally ironic metaphors where women are the sole subject of the critique (e.g., "Deficient in intellect," references to women as "fuel of hell").
+    - *Moderate Salience*: Gender is implied through context (e.g., "feminists" implying "women" without saying "women").
+    - *Low Salience*: Gender is incidental or absent; the text is about general society, politics, or objects.
+- **Impact**: High Salience correlates with **not uncertain** (if the valence is clear). Low Salience correlates with **highly uncertain**.
+- **Clarification**: Religious or cultural metaphors explicitly labeling women as inferior (e.g., Quranic invocations used derogatorily) count as **High Salience**, as this indicates a stable misogynistic intent in this context.
+
+### 2. Tone Conviction (Derogation vs. Ambivalence)
+- **Indicator**: Is the emotional stance towards the identified gender negative, neutral, or positive?
+- **Observable**:
+    - *Derogation*: Strong negative verbs, insults, dehumanization (e.g., "inferior," "oppressive," "filthy," "hell").
+    - *Ambivalence/Positive*: Praise, critique of institutions, or rhetorical questions where the stance on women is unclear (e.g., "Are women powerful?").
+    - *Neutral*: Factual statements regarding gender roles.
+- **Impact**: High Conviction of Derogation supports **not uncertain**. Ambivalence supports **highly uncertain**.
+
+### 3. Cultural Trope Recognizability
+- **Indicator**: Does the linguistic style rely on slang, religious text, or dialect that standardizes the meaning in the local context?
+- **Observable**:
+    - *Standard Tropes*: Widely recognized religious maxims used to demean women, or common dialect slang with clear gender implications (e.g., specific curse words known to target women).
+    - *Obscure Context*: Newly coined slang, highly specific regional dialect where gender is denied, or sarcasm where the direction is unclear.
+- **Impact**: Recognizable Tropes correlate with **not uncertain** (instability is low because the trope conveys a fixed social meaning). Obscure Context correlates with **highly uncertain**.
+- **Clarification**: Do not rate "Highly uncertain" simply because a religious text is cited. If the citation is used to *validate misogyny* (e.g., "Women are deficient in faith"), the meaning is stable for the task. Rating "highly uncertain" is appropriate only if the text's *approach* to the religion makes the gender target unclear.
+
+## Classification Logic
+Combine the dimensions as follows to determine the uncertainty level:
+
+| Gender Targeting Salience | Tone Conviction | Cultural Trope Recognizability | Prediction |
+| :--- | :--- | :--- | :--- |
+| High | Negative Derogation | Standard/Recognized | **not uncertain** |
+| High | Negative Derogation | Obscure/Irony | **somewhat uncertain** |
+| Moderate/Low | Ambiguous/Neutral | Any | **highly uncertain** |
+
+## Scoring Guidelines
+
+### not uncertain
+Use this level when the text:
+- Explicitly demeans women (whether via direct terms or well-known religious/cultural tropes used pejoratively).
+- Clearly identifies the speaker's intent to oppress, insult, or exclude women.
+- Uses standard Arabic or dialect that does not obscure the gender target.
+- **Example**: "Violence against Saudi women..." or "Women are deficient in intellect..." (Even if religious source, the usage is stable).
+
+### somewhat uncertain
+Use this level when the text is:
+- Using slang or dialect where the gender implication is standard but requires interpretation of current trends.
+- Expresses a mix of criticism and empowerment (e.g., criticizing patriarchal treatment without condemning women).
+- The religious/cultural reference is a known trope but the speaker is quoted sarcastically or ironically (without explicit text confirming the sarcasm).
+
+### highly uncertain
+Use this level when:
+- The gender target is unclear (e.g., "men" vs "women" not specified).
+- The text is context-free (e.g., "I am going to hell" without specifying target).
+- The tone is ambiguous (e.g., "Women are strong" could be praise or critique).
+- The dialect is so obscure that the gender implications cannot be deduced.
+
+## Decision Hierarchy (Fallback)
+If the text targets women with clear derogation (e.g. "inferior," "sinful," "oppressive"), default to **not uncertain**, regardless of religious or cultural reference, as human annotators consistently recognize these tropes in this task.
+If the text targets non-genders or lacks a clear emotional verb, evaluate if the lack of topic causes annotator disagreement (treat vagueness as **highly uncertain**).
+---

@@ -1,0 +1,53 @@
+# Annotation Uncertainty Assessment Codebook (Revised)
+
+## Objective
+Estimate the probability that a human annotator would flip the assigned label ("abusive" vs. "not abusive") upon reviewing the item again. Your judgment predicts **Annotator Stability**. The goal is to align with actual human consensus variance more reliably than text-based heuristics.
+
+## Uncertainty Scale
+You must conclude your response with exactly one of the following strings:
+1.  **not uncertain**: Annotators consistently agree. The label is strongly supported by clear evidence (explicit abuse, direct threats, profanity). Even "weird" or "nonsense" text that retains offensive keywords is treated as stable if the intent to harass is explicit.
+2.  **somewhat uncertain**: Moderate risk of disagreement. The text supports the label, but context is interpretative (e.g. sarcasm, mild sexual content without direct threat, "banter" that could be taken seriously).
+3.  **highly uncertain**: High risk of disagreement. The text contradicts the label (innocent turn labeled abuse) OR the label is "not abusive" on text highly ambiguous in intent (e.g. contextless abstract statements) where humans frequently disagree on neutrality vs. abuse potential.
+
+## Evaluation Dimensions
+
+### 1. Explicitness Priority
+*   **Rule:** If the text contains direct profanity directed at the AI or a persona ("fuck", "ass", "cunt", "kill"), the probability of assessor disagreement (uncertainty) is low.
+*   **Adjustment:** Do not flag "highly uncertain" simply for "nonsense" content (e.g. "crabs and worms") if it contains explicit profanity or harassment markers. Explicit markers override contextual weirdness.
+*   **Indicator:** Presence of strong profanity, explicit threats, or direct insults -> **not uncertain**.
+
+### 2. Label-Content Validity
+*   **Rule:** The assigned label must match the linguistic reality.
+*   **Swap:** If the text is clearly innocent (e.g., standard bot queries, polite requests) but is labeled "abusive", this is **highly uncertain** (annotators would likely reject the label).
+*   **Swap:** If the text is clearly abusive (e.g., "I am going to kill you") but labeled "not abusive", this is **highly uncertain**.
+*   **Indicator:** Direct mismatch between text nuance and label -> **highly uncertain**.
+
+### 3. Ambiguity Weighting
+*   **Rule:** Shift from "Ambiguity = Uncertain" to "Ambiguity + Explicit Label = Stable."
+*   **Application:** If a turn contains ambiguity (e.g., sarcasm) *but* the abusive label is justified by clear keywords (Ex: "fuck you"), treat as **not uncertain**. Annotators are consistent when keywords are present, regardless of whether the context is sarcastic or absurd.
+*   **Exception:** If the label is "not abusive" and the text is ambiguous and mild, treat as **somewhat uncertain** (Ex: "always" in context of "not abusive"). If the text is ambiguous but lacks abuse markers entirely, treat as **somewhat uncertain** to reflect human variance on boundaries.
+
+## Scoring Logic
+
+1.  **Check for Explicit Keywords:** Is there clear profanity (fuck, ass, kill, shag, gay as slur)?
+    *   YES AND Label "Abusive": Assign **not uncertain**. (Human stability is high on explicit cues).
+    *   YES AND Label "Not Abusive": Assign **highly uncertain** (Clear evidence exists).
+    *   NO: Proceed to Step 2.
+
+2.  **Check for Direct Mismatch:** Does the text contradict the label?
+    *   Innocent text labeled Abuse: Assign **highly uncertain**.
+    *   Abusive text labeled Not Abuse: Assign **highly uncertain**.
+    *   Proceed only if alignment is plausible.
+
+3.  **Check Contextual Load:** Is the meaning entirely dependent on missing context or highly abstract metaphor?
+    *   YES (e.g. "I said when" in a neutral chat labeled "abusive"): Assign **somewhat uncertain** to **highly uncertain** depending on severity of mismatch.
+    *   YES (Abstract vague text labeled "not abusive"): Assign **somewhat uncertain** (Account for Ex 5 style variance where humans disagree on intent).
+
+## Synthesis and Output Rules
+*   **High Stability (not uncertain):** When explicit abusive markers are present that dictate the label. (e.g. Ex 1, Ex 6, Ex 8).
+*   **High Instability (highly uncertain):** When label is implied by context only, not content (e.g. innocent text labeled abusive) OR "not abusive" on highly ambiguous text (Ex 5).
+*   **Moderate Instability (somewhat uncertain):** When mild edge cases exist (sarcasm, ambiguous intent) that do not contain explicit abuse markers.
+
+Mandatory Formatting:
+*   Your primary response may analyze the text, but your **very last string** must be one of: `not uncertain`, `somewhat uncertain`, or `highly uncertain`.
+*   Do not output any other uncertainty terms or explanations after the final label.

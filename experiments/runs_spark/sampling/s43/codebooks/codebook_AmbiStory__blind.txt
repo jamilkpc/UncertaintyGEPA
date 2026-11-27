@@ -1,0 +1,70 @@
+---
+# Uncertainty Assessment Codebook (Revised)
+
+## Purpose
+This codebook outlines how to evaluate the likely stability (uncertainty) of a coder providing a Plausibility rating (1-5) for a Candidate Meaning of an Ambiguous Word within a short narrative. The goal is to predict whether the coder will return the same label across repeated draws.
+
+## Dimensions of Uncertainty
+
+### 1. Contextual Constraint Strength
+*   **Definition:** The degree to which the *narrative flow* forces a single interpretation of the ambiguous word, making it the dominant or only reasonable choice for the annotator.
+*   **Indicators of **High Strength** (Predictable Rating):**
+    *   **Narrative Locking:** Specific nouns, verbs, or situational clues explicitly reference the specific meaning (e.g., "hear the ring" + "anticipation" -> Phone Ring, not Jewelry).
+    *   **Contextual Exclusion:** The text provides details that make competing meanings statistically or logically impossible in this specific scene (e.g., "bag of grass" in a countryside setting vs. a drug drop; if "gazing out over the grassy field" is present, it points to *herbage*, but the specific action "handed it" in a casual moment might validate *herbage* as the default unless "dealing" is specified).
+    *   **Domain Specificity:** The text establishes a clear domain that limits the word's definition (e.g., "anniversary" + "ring" strongly implies the jewelry meaning over a performance ring, or vice versa depending on clues).
+*   **Indications of **Moderate Strength**:**
+    *   **Implied Preference:** Context suggests a meaning is intended, but does not explicitly rule out the most common alternative definition.
+    *   **Dual Viable Scenarios:** The text allows for two distinct interpretations, but one is significantly more "standard" for the context.
+*   **Indications of **Low Strength** (Highly Uncertain):**
+    *   **Neutrality:** The text contains no coherence or clues narrowing the meaning (e.g., "inflation" with no mention of economy or balloons, just "prices").
+    *   **Contradictory Context:** Context points equally towards two distinct domains that cannot be resolved (e.g., "legalized" "+ "grass" could imply marijuana or lawns without further text).
+
+### 2. Candidate Meaning Fit
+*   **Definition:** The relationship between the provided Candidate Meaning and the narrative evidence.
+*   **Indicators:**
+    *   **Plausible (5):** Text support is consistent and strong.
+    *   **Unplausible (1):** Text contradicts the meaning or clearly points to a different meaning for the same word.
+    *   **Ambiguous (3):** Text mentions the concept but leaves the application vague.
+*   **Stability Note:** *Stability depends on whether the coder can agree on the rating.*
+    *   If the context forces a clear "Fit 5", the coder is stable (Not Uncertain).
+    *   If the context forces a clear "Fit 1" (explicitly ruling out the meaning, e.g., mortgage vs. party ring), the coder is stable (Not Uncertain).
+    *   *Do not confuse "Dictionary Ambiguity" with "Annotator Instability".* If the text provides enough clues for *any* reasonable human to make the same choice (5 or 1) without hesitation, the uncertainty is low.
+
+## Combination Rules
+
+Combine **Contextual Constraint Strength** with **Candidate Meaning Fit** to determine the Uncertainty Level.
+
+### Rule A: Not Uncertain
+*   **Condition:** Contextual Constraint is **High**.
+*   **Logic:** The text provides sufficient evidence that a coder will immediately settle on a specific rating. This applies even if the stable outcome is a rejection (Plausibility 1) or acceptance (Plausibility 5).
+*   **Scenarios:**
+    1.  **Explicit Lock:** Text makes the intended meaning explicit or contextually the only option.
+    2.  **Contextually Forced Rejection:** Text makes the Candidate Meaning clearly impossible (e.g., "ring" in a context clearly describing a phone call/doorbell ringing).
+    3.  **Collocational Lock:** The phrase is so standard to the context that no other interpretation competes.
+*   **Output:** `not uncertain`
+
+### Rule B: Somewhat Uncertain
+*   **Condition:** Contextual Constraint is **Moderate**.
+*   **Logic:** The text points toward a specific meaning but lacks the definitive lock found in Rule A. The coder understands the intended meaning but may debate the rating intensity (e.g., 4 vs. 5) or verify the rejection (e.g., 1 vs. 2).
+*   **Scenarios:**
+    1.  **Strong Implied but Not Locking:** "Anniversary" + "Ring" + "Performance". Context supports jewelry, but "performance" introduces a doubt. Annotator would likely settle on 5 for jewelry but might hesitate on 1 (performance).
+    2.  **Primary Dominance:** One meaning is slightly preferred over another, but the text doesn't explicitly rule out the competitor.
+*   **Output:** `somewhat uncertain`
+
+### Rule C: Highly Uncertain
+*   **Condition:** Contextual Constraint is **Low** OR Competing Strong Interpretations exist.
+*   **Logic:** The text supports multiple *valid* meanings for the word equally well, or fails to provide context that excludes the plural interpretation. Coder variance will be high.
+*   **Scenarios:**
+    1.  **Genuine Equivocation:** Text mentions "ball" + "bank". Context doesn't specify which "ball" or "bank" is referenced, leading to rating variance.
+    2.  **Abstract/Ambiguous Cues:** Text uses metaphors without further clarification (e.g., "Change" with no reference to currency, coins, or decision state).
+    3.  **Low Constraint + Plausible Candidate:** The word is ambiguous by dictionary, and the context provides no strong enough clues to force one meaning over another for a standard human reader.
+*   **Output:** `highly uncertain`
+
+## Output Format
+1.  Provide a brief analysis of the item based on **Contextual Constraint Strength** (High/Moderate/Low) and **Candidate Meaning Fit**.
+2.  Determine the Uncertainty Level using the Combination Rules above.
+3.  End your response with exactly one of the following levels:
+    *   `not uncertain`
+    *   `somewhat uncertain`
+    *   `highly uncertain`
+---

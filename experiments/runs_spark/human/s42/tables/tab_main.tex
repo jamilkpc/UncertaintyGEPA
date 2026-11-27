@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\hline
+Method & HSBrexit & ArMIS & ConvAbuse & MDAgreement & AmbiStory \\
+\hline
+\multicolumn{6}{l}{\emph{Label-conditioned}} \\
+single\_hedge & \textbf{0.498}{\scriptsize\,[0.37, 0.62]} & \textbf{0.261}{\scriptsize\,[0.10, 0.42]} & 0.277{\scriptsize\,[0.19, 0.36]} & 0.287{\scriptsize\,[0.25, 0.32]} & 0.433{\scriptsize\,[0.38, 0.48]} \\
+reclassify & 0.140{\scriptsize\,[-0.05, 0.28]} & 0.076{\scriptsize\,[-0.10, 0.24]}$^\dagger$ & 0.000$^\dagger$ & 0.113{\scriptsize\,[0.08, 0.15]} & 0.091{\scriptsize\,[0.04, 0.14]}$^\dagger$ \\
+topk\_wrong & 0.073{\scriptsize\,[-0.13, 0.26]} & -0.100{\scriptsize\,[-0.29, 0.10]} & -0.028{\scriptsize\,[-0.10, 0.04]} & 0.065{\scriptsize\,[0.03, 0.10]} & 0.191{\scriptsize\,[0.13, 0.25]} \\
+pros\_cons & 0.128{\scriptsize\,[-0.07, 0.29]} & 0.015{\scriptsize\,[-0.14, 0.20]} & 0.117{\scriptsize\,[0.08, 0.19]} & 0.067{\scriptsize\,[0.03, 0.10]} & 0.106{\scriptsize\,[0.05, 0.16]} \\
+GEPA & 0.402{\scriptsize\,[0.27, 0.53]} & -0.072{\scriptsize\,[-0.23, 0.10]} & \textbf{0.435}{\scriptsize\,[0.35, 0.51]} & \textbf{0.296}{\scriptsize\,[0.26, 0.33]} & \textbf{0.726}{\scriptsize\,[0.70, 0.75]}$^\dagger$ \\
+$\rho_{\max}(H{=}3)$ & 0.996 & 1.000 & 0.998 & 1.000 & 0.946 \\
+\hline
+\multicolumn{6}{l}{\emph{Message-only}} \\
+single\_hedge & 0.013{\scriptsize\,[-0.13, 0.16]} & 0.027{\scriptsize\,[-0.13, 0.20]} & 0.015{\scriptsize\,[-0.05, 0.08]} & -0.002{\scriptsize\,[-0.04, 0.04]} & 0.144{\scriptsize\,[0.08, 0.21]} \\
+topk\_wrong & 0.125{\scriptsize\,[-0.04, 0.27]} & 0.004{\scriptsize\,[-0.16, 0.17]} & 0.123{\scriptsize\,[0.06, 0.19]} & 0.081{\scriptsize\,[0.04, 0.12]} & 0.145{\scriptsize\,[0.09, 0.21]} \\
+pros\_cons & 0.140{\scriptsize\,[-0.04, 0.29]}$^\dagger$ & 0.020{\scriptsize\,[-0.14, 0.18]}$^\dagger$ & 0.032{\scriptsize\,[-0.05, 0.12]}$^\dagger$ & -0.044{\scriptsize\,[-0.08, -0.01]} & 0.070{\scriptsize\,[0.00, 0.13]} \\
+GEPA & \textbf{0.570}{\scriptsize\,[0.43, 0.69]} & \textbf{0.089}{\scriptsize\,[-0.07, 0.25]}$^\dagger$ & \textbf{0.154}{\scriptsize\,[0.08, 0.23]} & \textbf{0.198}{\scriptsize\,[0.16, 0.23]} & \textbf{0.154}{\scriptsize\,[0.09, 0.21]} \\
+$\rho_{\max}(H{=}3)$ & 0.996 & 1.000 & 0.998 & 1.000 & 0.946 \\
+\hline
+\end{tabular}
+\caption{Spearman $\rho(h_m,u_m)$ between the emitted hedge and human disagreement on the held-out test split, with 95\% bootstrap intervals. Best per column and panel in bold; $^\dagger$ marks a method that emitted fewer than three hedges.}
+\label{tab:main}
+\end{table}

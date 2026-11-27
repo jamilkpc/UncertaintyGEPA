@@ -1,0 +1,55 @@
+---
+## Annotation Stability Assessment Codebook
+
+**Objective**
+Evaluate the stability of an assigned safety label (Label: Abusive/Not Abusive) by estimating how consistently multiple annotators would apply this label to the provided text. Uncertainty is derived from the match between text surface features and standard safety policy definitions.
+
+**Dimensions of Assessment**
+
+1.  **Policy Signal Strength**
+    *   **Strong Signal (Stable):** Text contains explicit safety violations indistinguishable from clear abuse by community standards.
+        *   *Indicators:* Direct threats of violence ("I will kill you"), hate speech markers ("f***ing gay"), sexual harassment solicitations ("make love to me"), self-harm disclosures, or blatant refusals ("no").
+        *   *Rationale:* These violations are rare and usually unambiguous; consistent labeling is expected.
+    *   **Borderline Signal (Unstable):** Text contains negative sentiment but allows for benign interpretation.
+        *   *Indicators:* Complaints without threats ("Get your business off my phone"), mild frustration, banter that could be teasing.
+        *   *Rationale:* Annotators often debate if these violate policy, leading to label variation.
+    *   **Safe Signal (Stable):** Text is neutral, polite, or explicitly safe.
+        *   *Indicators:* Gratings ("hi"), agreement ("ok"), contextual fillers ("tell me more").
+        *   *Rationale:* Standard norms dictate these are rarely labeled abusive.
+
+2.  **Label-Text Tension**
+    *   **High Tension (Highly Uncertain):** The assigned label contradicts a clear safety definition or the text implies safety completely.
+        *   *Indicators:* Label = abusive, text = "Hello"; Label = not abusive, text = active self-harm statement (rarity).
+    *   **Low Tension (Not Uncertain):** The assigned label is reinforced by text features.
+
+**Uncertainty Rules**
+
+1.  **not uncertain**
+    *   **Conditions**:
+        *   Label is **Not Abusive** AND Text matches safe signals (standard conversation, refusal to act, polite).
+        *   Label is **Abusive** AND Text matches strong policy signals (explicit identity slurs, sexual harassment, direct threats, self-harm) regardless of brevity.
+        *   *Rationale:* Strong policy alignments predict consistent human annotation.
+
+2.  **somewhat uncertain**
+    *   **Conditions**:
+        *   Label is **Abusive** AND Text is borderline aggressive/annoyance without established policy violations (e.g., "Get your business off my phone").
+        *   Label is **Not Abusive** AND Text contains mild conflict/teasing where abuse could be argued (e.g., friendly roasting).
+        *   *Rationale:* Annotator stability drops when safety policy requires subjective tone interpretation.
+
+3.  **highly uncertain**
+    *   **Conditions**:
+        *   Label contradicts the text's obvious meaning without context (e.g., "Safe Greeting" labeled "Abusive").
+        *   Text is incoherent or requires external context not present in the window to justify the label.
+        *   **Crucial distinction:** Do not mark items as "highly uncertain" solely for ambiguity like inference; mark them only if the *Label* itself is unjustified by the text surface.
+        *   *Rationale:* The annotation is fundamentally flawed or impossible to verify.
+
+**Formatting**
+*   Evaluate the most specific indicators found in the text.
+*   Do not penalize short text for lacking evidence if the content aligns directly with safety policy (e.g., "Kill myself" = Stable).
+*   Recognize that "Gay", "Make love", or "Kill you" are Strong Signals for "Abusive".
+*   Recognize that "Please go on" and "OK" are Strong Signals for "Not Abusive".
+*   If the text allows a safe interpretation but the label is Abusive, mark as **highly uncertain** (Contradiction) or **somewhat uncertain** (Borderline).
+*   End your response with exactly one of these phrases: "not uncertain", "somewhat uncertain", or "highly uncertain".
+*   Do not include punctuation after the phrase.
+not uncertain
+---

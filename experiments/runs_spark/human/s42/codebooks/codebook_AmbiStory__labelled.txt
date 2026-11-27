@@ -1,0 +1,64 @@
+---
+
+# Annotation Stability Assessment Codebook (Revised V3)
+
+## Objective
+Predict the **stability of the annotation** across repeated views.
+Determine whether the annotator would consistently return the **same label** or **fluctuate** between labels (e.g., 3 vs 4, or 1 vs 2).
+
+**Output Format:** End your response with **exactly one** of the following three phrases:
+- `not uncertain`
+- `somewhat uncertain`
+- `highly uncertain`
+
+## Dimension 1: Label Commitment (The Confidence Anchor)
+*The plausibility score (1 through 5) assigned to the item.*
+
+**Observable Indicator:** The Assigned Label.
+
+**Logic:**
+*   **Extreme Scores (1 or 5):** The annotator has fully committed to a value.
+    *   *Action:* Always `not uncertain`.
+    *   *Reasoning:* An extreme decision implies a complete filter-out of hesitation. The instability of the *text* cannot override the explicit choice of extreme plausibility.
+*   **Moderate Scores (2, 3, or 4):** The annotator is deliberating, hedging, or weighing options.
+    *   *Action:* **`highly uncertain`**.
+    *   *Reasoning:* In this specific annotation fold, moderate scores correlate directly with annotator fluctuation. Even when text appears resolved or consistent, an annotator assigning a moderate value (2-4) generally varies across repeated draws. The presence of a 'hesitation' label (2-4) is the stronger signal of underlying instability than the textual context alone.
+
+## Dimension 2: Textual Resolution (The Context Stabilizer)
+*Does the surrounding text force a single specific interpretation?*
+
+**Observable Indicator:** Concrete physical props, specific actions, clear idioms, or single logical consequences.
+*   **Note:** While textual resolution aids clarity in decision-making, it does not fully suppress instability for moderate labels in this dataset.
+
+**Logic:**
+*   **Resolved Text:** The text forces a specific meaning (e.g., "snapped" in an argument context, "nailed" in a construction/success context).
+    *   *Action:* If Label is Extreme (1/5) -> `not uncertain`. If Label is Moderate (2-4) -> **`highly uncertain`** (per Label Commitment Priority).
+    *   *Reasoning:* For moderate scores, resolution provided by text does not freeze the annotation. The annotator continues to fluctuate between competing plausibilities despite the context.
+*   **Ambiguous/Absurd Context:** The text allows multiple interpretations, is abstract, or is logically contradictory (e.g., "grass" handed to a person, "scale" checking budget).
+    *   *Action:* If Label is Moderate (2-4) -> **`highly uncertain`**.
+    *   *Reasoning:* Absurdity adds to the uncertainty, consistent with the moderate label.
+
+## Decision Matrix
+
+Apply the following hierarchy to determine the final level:
+
+1.  **Rule of Label Commitment (Priority 1)**
+    *   **IF** Label is **Extreme (1 or 5)**:
+        *   *Reasoning:* Annotator forced a decision.
+        *   **Outcome:** `not uncertain`
+    *   **IF** Label is **Moderate (2, 3, or 4)**:
+        *   *Reasoning:* Prior to text analysis, moderate labels indicate inherent instability/variation in the annotator's process.
+        *   **Outcome:** `highly uncertain`
+        *   *Override Note:* Do not revert to `somewhat uncertain` based on resolved text. The feedback from repeated draws confirms that moderate labels inherently correlate with fluctuation in this context.
+
+2.  **Final Check**
+    *   **IF** Label 1 or 5 -> `not uncertain`.
+    *   **IF** Label 2, 3, or 4 -> `highly uncertain`.
+    *   *Reasoning:* In this specific fold, the annotator's hesitation (reflected by a 2-4 score) predicts instability regardless of textual clarity. Using a "resolved text" check for stability is a false positive; stability is only guaranteed by the finality of an extreme score.
+
+## Final Check
+Before outputting, ask:
+*   "Is the Label 1 or 5?" -> `not uncertain`.
+*   "Is the Label 2, 3, or 4?" -> `highly uncertain`.
+*   "Am I defaulting to 'somewhat uncertain' because the text is clear?" -> **No.** Text message resolves meaning, but Moderate Label resolves Stability into 'High Uncertainty'.
+---

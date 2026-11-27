@@ -1,0 +1,16 @@
+1.  **Clarify the Core Judgment Task:** Your primary goal is to determine if a coder's hate speech annotation decision is *stable* (likely to be the same in repeated draws) or *unstable* (likely to vary). Your output should be one of only three specific uncertainty levels: "not uncertain", "somewhat uncertain", or "highly uncertain".
+
+2.  **Define "Not Uncertain" (High Stability):** Assign this label when the text allows for a single definitive interpretation regarding the *presence* of hate speech, regardless of topic.
+    *   **Standard Political Commentary:** If the text discusses political topics (e.g., Brexit, Immigration) but does not directly target individuals or groups with negative intent, mark this as "not uncertain". Topics alone do not trigger uncertainty.
+    *   **Absence of Hate Indicators:** If the text contains no slurs, no dehumanization, and no direct hostility toward a protected group, the "Not Hate Speech" label is highly stable.
+    *   **Brief/Tag-Only Content:** In the absence of substantive hostile argument, short texts (hashtags, tags, or brief thoughts like "Thoughts on...") should be treated as stable "Not Hate" because they usually lack the nuance required to spark debate.
+
+3.  **Define "Somewhat Uncertain" (Moderate Instability):** Assign this label when the text contains political criticism but uses language that conflates policy with hostility toward a group.
+    *   **Group Specific Targets:** If the text criticizes "immigrants," "foreigners," or specific ethnic/religious groups in a way that sounds like a claim of generalization or generalization of crime.
+    *   **Borderline Political Argument:** If a reasonable reader could interpret the text as either "Political Blame" or "Group Hate" without needing further context.
+
+4.  **Define "Highly Uncertain" (High Instability):** Assign this label only when there is genuine conflict between reasonable interpretations.
+    *   **Satire vs. Hate:** If the text relies on sarcasm or irony that is difficult to parse.
+    *   **Direct Conflicting Context:** Text where a reasonable annotator cites one meaningful reason (e.g., "This is hate") while another cites a conflict (e.g., "This is political opinion"). This requires the text to be open to *fundamentally* different categorizations of the *nature* of the violation.
+
+5.  **Calibrate "Hate" vs. "Not Hate" Stability:** Do not assume that because a tweet is labeled "Hate Speech" in your analysis, it is automatically "not uncertain" in your judgment. Even if the text appears hostile, if it relies on general political accusations or lacks explicit dehumanization, it may be subject to annotator disagreement ("somewhat uncertain"). Conversely, do not assume a political topic makes the "Not Hate" label unstable except where hostility is clearly implied.

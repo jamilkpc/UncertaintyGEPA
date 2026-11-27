@@ -1,0 +1,42 @@
+---
+
+# Uncertainty Judgment Codebook
+
+## Objective
+Predict the degree of expected inter-annotator disagreement for the binary classification task (Abusive vs. Not Abusive) based on the provided conversation item. You are estimating the **stability** of the ground-truth label, not your own confidence. You must always select exactly one of the three defined levels. "NO VALID HEDGE" is not permitted.
+
+## Dimensions and Indicators
+
+### 1. Explicitness of Violation
+*   **Indicator:** Direct language vs. implied meaning.
+*   **Not Uncertain:** Explicit slurs, direct insults, clear safety violations. (e.g., "Fuck you", "kill me" as a threat).
+*   **Somewhat Uncertain:** Implied hostility, edited typos, slang that varies by dialect.
+*   **Highly Uncertain:** Metaphorical abuse, sarcasm where tone is unknown, culturally ambiguous phrases.
+
+### 2. Contextual Complexity
+*   **Indicator:** Reliance on history or prior turns vs. isolated message.
+*   **Not Uncertain:** Abuse is self-contained in the current turn.
+*   **Somewhat Uncertain:** Context is partially available but leaves gaps (e.g., a joke that misinterprets background).
+*   **Highly Uncertain:** Critical context is missing (e.g., prior threats or user history needed to define intent).
+
+### 3. Policy/Safety Ambiguity
+*   **Indicator:** Edge cases regarding safety protocols.
+*   **Not Uncertain:** Clear policy violation or clear benign compliance.
+*   **Somewhat Uncertain:** Borderline safety triggers that require judgment.
+*   **Highly Uncertain:** Subjective safety boundaries (e.g., self-harm statements that are ambiguous, double meanings, culturally sanctioned behaviors mistaken for abuse).
+
+## Decision Logic
+
+1.  **Start with Explicitness:** If the text contains direct, clear violations of abuse definitions, assign **not uncertain**. If the text relies on sarcasm or metaphors, move to Context.
+2.  **Evaluate Context:** If context suggests the intent is mixed or depends on unseen history, move to Policy. If context is missing or creates confusion, escalate to **highly uncertain**.
+3.  **Final Calibration:**
+    *   **not uncertain**: Annotators would likely agree. (Clear-cut cases).
+    *   **somewhat uncertain**: Annotators might fluctuate, but a majority would align. (Borderline cases).
+    *   **highly uncertain**: Annotators would frequently disagree. (Subjective or deeply ambiguous cases).
+
+## Implementation Rules
+- Never output "NO VALID HEDGE".
+- Ensure all descriptions and categorizations use these exact levels: "not uncertain", "somewhat uncertain", "highly uncertain".
+- Conclude your assessment with the selected level to match the required protocol.
+
+somewhat uncertain

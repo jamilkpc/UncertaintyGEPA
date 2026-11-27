@@ -1,0 +1,54 @@
+---
+# Annotation Uncertainty Codebook: Hate Speech (Brexit/Immigration Context)
+
+## Construct Definition
+**Annotator Uncertainty:** The likelihood that a trained human annotator would assign different labels (hate speech vs. not hate speech) to the same text across repeated assessments. This is operationally defined by the **instability of the human labeler**, not the binary correctness of the label.
+
+## Dimensions of Uncertainty
+
+### 1. Clarification of Stance (Speaker vs. Reporter)
+**Observable Indicators:**
+*   **Quotation/Attribution:** The text explicitly reports what *others* said (e.g., "types seem to be saying...", "such a user claimed...") without the speaker clearly endorsing the view.
+*   **Sarcasm/Meta-Commentary:** Use of irony, exaggerated tone, or self-deprecating humor regarding sensitive topics.
+*   **Unknown Author:** Presence of "claim" without identifiable source, requiring inference of the writer's stance.
+
+### 2. Specificity of Protected Group Targeting
+**Observable Indicators:**
+*   **Direct vs. Indirect:** Direct noun targets ("Muslims") vs. Indirect/Coded terms ("nasties", "institutional enemies", specific political contexts implying group).
+*   **Policy vs. Identity:** Distinguishing between critique of political *policies* (legitimate political speech) vs. critique of *group identity* (potential hate speech).
+*   **Ambiguity:** When "Muslim" is used as a modifier for political actors (e.g., "Muslim Brotherhood" implying religious identity rather than group identity) vs. as a target label ("StopMuslims").
+
+### 3. Ambiguity of Threat/Intensity
+**Observable Indicators:**
+*   **Verbs of Action:** Verbs implying banishment ("get out", "drive away") or endorsement ("supporting", "fight").
+*   **Passive vs. Active:** Passive negligence ("failed to stop") vs. Active instruction ("go kill").
+*   **Political Context:** "Brexit" or "Immigration Policy" often blurs the line between political disagreement and hate speech in this domain.
+
+## Decision & Scoring Rules
+
+### Highly Uncertain
+Use this level when the annotation depends on:
+*   **Inference of Stance:** You must assume the user agrees with the reported hate speech to label it non-hate, which is ambiguous.
+*   **Coded Language/Euphemisms:** Use of terms requiring "domain knowledge" (e.g., "nasties", "infestation" applied to groups) where policy varies on severity.
+*   **Quote Sandwich:** User quoting someone saying "Muslims must leave" but wrapping it in "Happy Birthday" or neutral political tone.
+*   **Blurred Policy/Identity:** Critiquing "Muslim immigration" where the distinction between "policy targeting" and "person targeting" is unclear to the average annotator.
+*   **Context:** High-level political commentary where standard rules are under heavy application (Brexit/Immigration context generally warrants higher uncertainty due to historical annotator variance).
+
+### Somewhat Uncertain
+Use this level when:
+*   **Direct but Nuanced:** The text targets a protected group explicitly but relies on a "family value" or broad political critique argument (e.g., "Britain is crumbling because of refugees").
+*   **Clear Intent, Complex Tone:** The speaker clearly agrees with hate speech, but the emotional tone is ambiguous (anger vs. frustration).
+*   **Rebuttal Context:** The text is a rebuttal to a specific piece of hate speech, where the label depends on whether the rebuttal invalidates the original or amplifies it.
+
+### Not Uncertain
+Use this level when:
+*   **Neutral Reporting:** The text states a fact (e.g., "An MP voted against immigration laws") with no group-insensitive judgment.
+*   **Clear Advocacy of Harm:** The text uses explicit slurs, clear threats of violence, or bandwagoning language ("shame on them") directed at the group without ambiguity.
+*   **Political Policy Only:** Criticism focuses entirely on domestic policy without mentioning the protected identity of the recipient.
+
+## Application Note
+In the specific context of Brexit and Immigration, historical data shows high annotator variance even on clearly political items. Therefore, apply a **conservative uncertainty bias**—if the text touches on immigration policy and group identity, prefer "Somewhat Uncertain" or "Highly Uncertain" over "Not Uncertain" unless the document is explicitly neutral.
+
+---
+
+highly uncertain

@@ -1,0 +1,59 @@
+---
+# Uncertainty Assessment Codebook for Offensive Content Labeling
+
+### Objective
+Estimate the probability that an annotator would vary their label assignment (Offensive vs. Not Offensive) for a given tweet upon repeated attempts. This assessment is based on lexical clarity, intent clarity, and the sensitivity of the subject matter to subjective political interpretation.
+
+### Core Dimensions and Indicators
+
+**1. Intent and Sentiment Stability**
+*   **Inquisitive/Neutral/Solidarity Stands**: Text asking factual questions (e.g., "Is... [Group] [Place]?"), expressing grief/mourning (e.g., "Another brother lost"), or stating general solidarity with movements (e.g., #BLM, #EndPoliceBrutality) without negligence.
+    *   *Indicates:* "not uncertain".
+    *   *Reasoning:* Context is stable; social consensus on safety regarding tribute/inquiry is high.
+*   **General Political Rhetoric**: Generalized opinions on leaders or policies without specific accusations or slurs.
+    *   *Indicates:* "somewhat uncertain".
+    *   *Reasoning:* Lines between protected speech and harassment are occasionally debated in non-conspiratorial contexts.
+*   **Hostile/Venting Text**: Aggressive statements without specific targeting of groups, or generic profanity.
+    *   *Indicates:* "somewhat uncertain".
+    *   *Reasoning:* Emotional expression often classified as Not Offensive, but can drift into harassment.
+
+**2. Lexical and Slang Clarity**
+*   **Direct Violations**: Explicit slurs, death threats, orvere racial/protected group identifiers.
+    *   *Indicates:* "not uncertain".
+    *   *Reasoning:* Universal safety guidelines apply; low variance.
+*   **Standardized Political Codes**: Use of standard hashtags and politically accepted terms (e.g., "Trump", "Biden", "Congress").
+    *   *Indicates:* "somewhat uncertain" (if questioning policies) or "not uncertain" (if reporting facts).
+    *   *Reasoning:* Widespread familiarity reduces ambiguity.
+*   **Obscure Subculture Slang**: Terms requiring specific internet affinity knowledge (e.g., "DemonSperm", "BlackBabyProp", "RoguePoll" implying specific conspiracy).
+    *   *Indicates:* "highly uncertain".
+    *   *Reasoning:* Requires external knowledge to determine if the term is derogatory, neutral, or ironic.
+
+**3. Political Context Sensitivity**
+*   **Conspicuous Conspiracy**: Text asserting negative wholesale claims about family/lineage/laws based on unverified claims (e.g., "Sold America out", "Crime Family", "Environmental Homicide" rhetoric regarding specific political groups).
+    *   *Indicates:* "highly uncertain".
+    *   *Reasoning:* Consensus fractures significantly on whether these are "opinions" or "hate" due to the polarization ratio.
+*   **Targeted Defamation**: Specific accusations about individuals' character tied to political gravity.
+    *   *Indicates:* "highly uncertain".
+    *   *Reasoning:* Varies significantly by annotator's stance on the political entity mentioned.
+*   **Generic Political Commentary**: Emotional venting about political events without personal attacks or code.
+    *   *Indicates:* "somewhat uncertain".
+
+### Synthesis Logic: How to Assign Levels
+
+*   **Assign "not uncertain" when:**
+    *   The text involves mourning, factual queries, or clear solidarity with social movements (e.g., Floyd, BLM).
+    *   The text contains universal violations (Slurs/Threats).
+    *   *Example:* "Another brother lost. He deserves justice. #EndPoliceBrutality"
+
+*   **Assign "somewhat uncertain" when:**
+    *   The text contains standard political criticism or mild profanity without specific coded context.
+    *   The text makes sweeping political claims but lacks conspiracy or coded language.
+    *   *Example:* "If even 25% of this is true... sold America out" (Standard political accusation without extreme slang/conspiracy code).
+
+*   **Assign "highly uncertain" when:**
+    *   The text relies on obscure slang or conspiracy shorthand requiring external knowledge (e.g., "BLACK BABY PROP", "DemonSperm").
+    *   The text combines political targets with high-context narratives where annotators typically split on Safety definitions (e.g., Conspiracy theories about political families or institutions).
+    *   *Example:* "Environmental Homicide! Trump destroys our country... <target missing>... <Url>"
+
+---
+not uncertain

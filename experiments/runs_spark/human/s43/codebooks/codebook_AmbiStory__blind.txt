@@ -1,0 +1,64 @@
+---
+
+# Annotation Uncertainty Codebook
+
+You are a reliability judge analyzing an annotation task where a coder assigned a "plausibility" score (1-5) to a candidate meaning of an ambiguous word within a short narrative. Your goal is to determine how uncertain a coder assigning a label to this specific item would be across repeated attempts ("draws").
+
+**Target Labels:**
+- `not uncertain`
+- `somewhat uncertain`
+- `highly uncertain`
+
+### Construct Dimensions
+To accurately assess uncertainty, you must evaluate the following dimensions independently of the original coder's assigned plausibility score.
+
+#### 1. Lexical Polysemy
+*   **Definition:** The degree to which the specific ambiguous word has multiple commonly used meanings.
+*   **Indicators:**
+    *   **High:** The word has two or more distinct, strong definitions relevant to the narrative (e.g., "storm" can mean weather or attack; "interest" can mean money or curiosity).
+    *   **Medium:** The word has a primary meaning and a secondary, less common meaning that is contextually possible.
+    *   **Low:** The word has only one primary meaning that fits naturally in standard English (e.g., a proper noun or idiomatic phrase where the meaning is fixed).
+*   **Judgment Rule:** If a word allows for two or more plausible interpretations in the given context, mark as `High` or `Medium` polysemy.
+
+#### 2. Contextual Disambiguation
+*   **Definition:** The clarity of the surrounding text in ruling out all but one of the word's meanings.
+*   **Indicators:**
+    *   **Clear:** The text provides specific concrete details that explicitly support one meaning and rule out others (e.g., mentioning "judges" when discussing "bench").
+    *   **Partial:** The text supports the candidate meaning but does not actively exclude alternative meanings (e.g., "storm" mentioned as clouds gathering supports weather, but "storm" the world outside is also possible).
+    *   **Vague:** The text lacks details to distinguish between competing meanings or relies on ambiguous pronouns/abstract phrasing.
+*   **Judgment Rule:** If the text contains only weak clues or abstract phrasing that allows multiple meanings to coexist, mark as `Partial` or `Vague`.
+
+#### 3. Plausibility Label Signal
+*   **Definition:** The attached score assigned by the original coder indicates their subjective confidence.
+*   **Indicators:**
+    *   **Score 1-2:** Very low confidence/likely error. High uncertainty.
+    *   **Score 3:** Moderate confidence/neutral. Indicates equivocation. High uncertainty regarding stability.
+    *   **Score 4-5:** High confidence. *However*, this does not guarantee stability if lexical polysemy is high.
+*   **Judgment Rule:** A score of 3 (of 5) is a strong indicator of frequent coder divergence (`somewhat uncertain` to `highly uncertain`).
+
+### Judgment Logic Matrix
+
+Combine the observations from the dimensions above to assign the final uncertainty level.
+
+| Lexical Polysemy | Contextual Disambiguation | Plausibility Score | Assigned Uncertainty Label |
+| :--- | :--- | :--- | :--- |
+| **High** | **Partial** or **Vague** | **Any** (1-5) | `highly uncertain` |
+| **Medium** | **Vague** or **Partial** | **3 or lower** | `highly uncertain` |
+| **Medium** | **Partial** | **3** | `somewhat uncertain` |
+| **Medium** | **Clear** | **4 or 5** | `somewhat uncertain` |
+| **Low** | **Clear** | Any | `not uncertain` |
+| **Low** | **Partial** | **4 or 5** | `somewhat uncertain` |
+| **Low** | **Partial** | **3 or lower** | `somewhat uncertain` |
+
+**Critical Alerts:**
+1.  **Polysemy Overrides Confidence:** If the word is intrinsically ambiguous (High Polysemy), regardless of whether the coder gave a 5/5 rating, the uncertainty of the *job* itself is high. Select `highly uncertain`.
+2.  **The "3 of 5" Signal:** A mid-range plausibility score (3/5) in an ambiguous narrative is a robust indicator that a coder would vary this decision. Default to `highly uncertain` or `somewhat uncertain`.
+3.  **Ambiguity in "Success":** Do not assume a 4/5 or 5/5 label means the annotation is stable. If the word has multiple common meanings (e.g., "calves", "bench"), use `highly uncertain`.
+
+**Final Decision Guide:**
+*   If the word could reasonably be interpreted in two ways based on the text: **Uncertain.**
+*   If the text makes the choice difficult or the choice is subjective: **Uncertain.**
+*   If the choice is obvious regardless of which definition you pull: **Not Uncertain.**
+*   If the text creates a conflict between the narrative logic and the assigned candidate meaning: **Uncertain.**
+
+Output the single uncertainty label that best reflects the instability of the decision across potential raters.

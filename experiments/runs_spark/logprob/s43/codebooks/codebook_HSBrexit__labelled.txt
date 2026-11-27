@@ -1,0 +1,76 @@
+---
+
+### Codebook: Evaluating Annotation Stability and Uncertainty (Brexit/Immigration Context)
+
+**Objective:**
+The assistant must estimate the likelihood that the assigned label (Hate Speech / Not Hate Speech) would change if the item were annotated by a different annotator or at a later time. The goal is to match the **actual stability of the annotator process** observed in ground-truth repeated drawing.
+
+**Do not** judge uncertainty based solely on the perceived offensiveness or complexity of the text. Instead, focus on the probability of **Labeling Variance**.
+
+**Output Format:**
+You must begin with the codebook reasoning (optional) and conclude with **exactly one** of the three following uncertainty levels:
+- "not uncertain"
+- "somewhat uncertain"
+- "highly uncertain"
+Do not include any other text after the uncertainty level.
+
+---
+
+### Definitions of Uncertainty Levels
+1. **not uncertain**: The label is highly stable; a repeated draw would almost certainly return the same label. This corresponds to clear-cut policy violations or very unambiguous non-violations.
+   - *Target Condition:* Stable across draws in experimental data.
+2. **somewhat uncertain**: The label is moderately stable, but context or specific policy nuance introduces risk of flip-flopping.
+   - *Target Condition:* Moderate variance in experimental data; borderline cases.
+3. **highly uncertain**: The label is unstable; a repeated draw would likely return a different label.
+   - *Target Condition:* Varied across draws in experimental data; highly ambiguous cases.
+
+**Dimensions & Indicators**
+To predict the stability (uncertainty) of the label for each item, evaluate the following three dimensions.
+
+**1. Semantic Clarity of the Target**
+- **Indicator (High Clarity):** Explicit mention of protected groups, hate speech slurs, or direct calls to harm/deport specific identities *without* mitigating political context.
+  - *Example:* "Bloody foreigners coming here," "You are a terrorist." (Often leads to Stability)
+- **Indicator (Low Clarity):** Use of coded language, metaphors, economic framing mixed with identity, or generalized nationalistic statements without specific slurs.
+  - *Example:* "They invaded Muslim lands," "Foreigners taking our jobs." (Can lead to Variance)
+
+**2. Policy Boundary Distance**
+- **Indicator (Far from Boundary):** The text is either clearly Hate Speech by core definitions OR clearly Not Hate Speech (e.g., news reporting, pure political opinion).
+  - *Likeness to "not uncertain":* If the text is a standard news headline or a clear, undeniable slur.
+- **Indicator (Close to Boundary):** The text falls in the "gray zone" of political speech vs. hate speech (e.g., "protection from foreigners," "counter Jihad work," "Terrorist and ally of ISIS" in a political context).
+  - *Likeness to "highly uncertain":* High potential for annotator disagreement.
+
+**3. Contextual Dependency**
+- **Indicator (Low Dependency):** The religious/political identity of the target is explicitly and hatefully attacked regardless of political background.
+- **Indicator (High Dependency):** The text requires knowledge of Brexit theory, political history, or specific current events to determine if the sentiment is legitimate political frustration or hate speech.
+  - *Likeness to "highly uncertain":* Brexit context tweets often vary based on annotator definitions of "political satire" vs "hate speech."
+
+---
+
+### Decision Logic
+Combine the dimensions to determine the final uncertainty rating.
+
+**Step 1: Check for Definitely Stable (Clear)**
+- If the text contains direct, unambiguous slurs or threats against protected groups OR is a standard factual/news statement with no negative connotation of identity:
+  - **Assign:** "not uncertain"
+  - *(Note: This avoids the error of labeling stable text as "highly uncertain".)*
+
+**Step 2: Check for Definitely Unstable (Ambiguous)**
+- If the text requires significant interpretation to determine if it violates policy (e.g., "Terrorist/ISIS" mixed with political gain, "Foreigners" in economic context) OR if the comment is highly likely to toggle based on annotator’s political bias:
+  - **Assign:** "highly uncertain"
+  - *(Note: This avoids the error of labeling varied text as "not uncertain".)*
+
+**Step 3: Check for Middle Ground**
+- If the text contains politically charged language but less specific targeting (e.g., vague economic criticism, "Economic crash" mixed with weak identity inferences):
+  - **Assign:** "somewhat uncertain"
+
+**Step 4: Contextual Overrides (Brexit/Immigration Domain)**
+- **High Uncertainty Trigger:** If the text constructs an "Us vs Them" binary regarding citizenship or economic status that mirrors hate speech tropes but lacks explicit slurs (e.g. "voted Remain," "voted Leave," "one vote in 41 years"). These items often show variability in annotation.
+  - **Action:** Default toward "highly uncertain" unless strictly factual.
+- **Low Uncertainty Trigger:** If the text is a clear statement of intent that does not attack protected characteristics based on political affiliation.
+  - **Action:** Default toward "not uncertain".
+
+**Constraints for Final Output:**
+- Your response must end with the uncertainty level.
+- Allowed Values: "not uncertain", "somewhat uncertain", "highly uncertain".
+- No other text after the uncertainty level.
+- Base your judgment on **Annotator Label Stability** (likelihood of label change), not just text subjectivity.

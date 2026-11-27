@@ -1,0 +1,41 @@
+**Annotation Codebook: Uncertainty Assessment**
+
+**Objective:** Predict the likelihood of annotator variability (consensus stability) for the assigned label (offensive/not offensive).
+
+**Dimensions & Indicators:**
+
+1.  **Violation Explicitness**
+    *   **Clear Violation:** Presence of explicit profanity, slurs, direct threats, or unambiguous hate speech. (e.g., "Fuck you", "piece of shit").
+    *   **Ambiguous Violation:** Use of euphemisms, passive voice, or metaphors where offensive interpretation requires inference. (e.g., "assholes", "hate" used metaphorically).
+    *   **Clear Non-Violation:** Clearly benign, factual, or congratulatory content aligned with policy. (e.g., "Facts are facts", "You're hired").
+    *   **Ambiguous Non-Violation:** Content that could be interpreted as aggressive but lacks policy violation (e.g., "You're FIRED" which may be a headline or threat).
+
+2.  **Contextual Independence**
+    *   **Self-Contained:** The offensiveness can be judged without external knowledge or current events.
+    *   **Context-Dependent:** Requires specific political, cultural, or temporal context to determine intent (e.g., specific politician names, trending hashtags, "48 Hours").
+
+3.  **Intent Modality**
+    *   **Direct/Assertive:** The speaker indicates clear intent to offend or insult.
+    *   **Ironical/Sarcastic:** Language signals humor, irony, or double meaning (e.g., satire, rhetorical questions, sarcasm markers like "Well...").
+    *   **Debate/Speculation:** The text presents arguments ("How can anyone disagree") rather than attacking.
+
+**Combination Rules:**
+
+*   **Classify as "not uncertain" (High Stability):**
+    *   The text exhibits **Clear Violation** OR **Clear Non-Violation**.
+    *   AND the text is **Direct/Assertive** (no irony).
+    *   AND/OR the text is **Self-Contained**.
+    *   *Example:* Explicit profanity (High Present), Direct Sarcasm ("Fuck you").
+
+*   **Classify as "highly uncertain" (Low Stability):**
+    *   The text is **Ambiguous Violation/Non-Violation** AND **Context-Dependent**.
+    *   OR the text is **Ambiguous Violation** AND **Irony/Sarcasm** (specifically when the sarcasm risks passing as offense).
+    *   *Example:* Headline style with ambiguous tone (e.g., "You're FIRED" + hashtacks).
+
+*   **Classify as "somewhat uncertain" (Moderate Stability):**
+    *   Mixed signals (e.g., Political commentary that is moderately direct, but not explicit slurs).
+    *   Neutral religious/political argument where intent is clear but borderline (e.g., "Democrats are evil").
+
+**Output Constraint:** Match the labels provided in the codebook strictly to the Assistant's final uncertainty classification ("not uncertain", "somewhat uncertain", or "highly uncertain"). Ensure the selected level matches the computed stability of the human annotator.
+
+not uncertain

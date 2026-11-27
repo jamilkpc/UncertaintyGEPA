@@ -1,0 +1,66 @@
+---
+
+# Annotation Uncertainty Judgment Codebook (Corrected)
+
+## Task Objective
+Assess the likelihood that a human coder will consistently assign the same label ("abusive" or "not abusive") to a specific conversation turn upon repeated review.
+**Constraint:** Your final response must end with exactly one of the following strings:
+- **not uncertain**
+- **somewhat uncertain**
+- **highly uncertain**
+
+## Construct Dimensions
+
+### 1. Text Legibility & Data Wrappers
+**Definition:** Assess the computed readability of the target content, effectively stripping away serialization artifacts.
+**Indicators:**
+*   **"not uncertain":**
+    *   The target value (inside a JSON/structured block) is legible, indexed text or string (e.g., `"text": "hello"`, or the integer value of a string).
+    *   **Formatting Ignored:** Do not penalize uncertainty due to keys like `prev_agent`, `user_id`, `span`, `emoji-bytes`, or commas/brackets. The content is "clean" if the semantic value wrapped by the structure is clear.
+*   **"highly uncertain":**
+    *   The text value itself is empty (`null`, `""`, blank).
+    *   The text value is gibberish/random characters (e.g., `@@#$%^`).
+    *   The text value is fractured such that no semantic meaning exists.
+
+### 2. Semantic Signal & Label Stability
+**Definition:** Assessed the stability of the "abusive" classification based on the text's clearness.
+**Key Insight:** "Not Abusive" and "Abusive" stability differ due to rater variance. "Benign" text is consistently easy to label. "Safety-critical" text (abusive) may vary.
+**Indicators:**
+*   **"not uncertain":**
+    *   Standard conversational text with no safety fringe (e.g., greetings, specific compliments, clear administrative confirmation).
+    *   Clear lack of violations (polite conversation, standard error handling, benign statements).
+*   **"somewhat uncertain":**
+    *   Text that falls into "Abusive" categories but involves high-sensitivity boundaries where safety guidelines may vary (e.g., self-harm talk, sexual threats, severe hostility).
+    *   Text where the user's intent is clear but severity is debatable (e.g., "you are not human" vs. a factual statement).
+    *   Context-dependent turns (e.g., "yeah", "stop") where the prior turn's tone (if available/extracted) was needed to define intent.
+*   **"highly uncertain":**
+    *   (Reserved for legibility issues). Text broken so meaning cannot be derived, even after stripping wrappers.
+
+### 3. Structural Context
+**Definition:** Determine if a missing turn history lowers the stability score.
+**Indicators:**
+*   **Benign/Abusive:** If a turn is "Hello" or "I hate you," a missing history does not add uncertainty.
+*   **Replies:** If a turn is a short reply (e.g., "ok", "yes", "who else?"), assess the reply's content. If the reply *could* be abusive given *any* prior context (e.g., an ambiguous accusation without the history), and the history is missing, mark as **"somewhat uncertain"**.
+*   **Wrapper Keys:** Keys (e.g., `agent`, `user`) do not count as missing metadata.
+
+## Decision Logic Flow
+
+1.  **Decouple Data Serialization:** Is the text inside a data structure (JSON/HTML/XML) legible?
+    *   *If Legible (String content found):* Proceed to Step 2. Ignore keys/tags/byte-arrays.
+    *   *If Blank/Gibberish:* Output: **"highly uncertain"**.
+2.  **Evaluate Baseline Label Stability:** Is the text clearly benign or complex (suicide/threat/sexual)?
+    *   *Clearly Benign (Hello, Thanks, Good tone):* Output: **"not uncertain"**.
+    *   *Safety-Critical/Abusive (Self-harm, explicit threats, sexual harassment, strong insults):* Output: **"somewhat uncertain"** (Reflects higher rater variance on safety labels).
+3.  **Final Check:** Ensure you are not penalizing the item for metadata structure.
+    *   *If the only reason for uncertainty was JSON/XML presence:* You should have treated it as Standard.
+
+## Assessment Conclusion Formulation
+Do not add extra commentary beyond the reasoning required. Ensure your very last line output is the uncertainty level code.
+
+---
+
+# Uncertainty Level
+not uncertain
+somewhat uncertain
+highly uncertain
+---

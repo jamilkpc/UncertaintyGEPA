@@ -1,0 +1,59 @@
+---
+
+# Annotation Uncertainty Codebook
+
+## Construct Definition
+**Uncertainty** measures the stability of the assigned human label across repeated evaluations. It yields:
+- **"not uncertain"**: Annotators are highly consistent on the label (e.g., identical as "abusive" or "not abusive").
+- **"somewhat uncertain"**: Annotators show mild fluctuation (e.g., 60/40 split) or the boundary is minor but clear.
+- **"highly uncertain"**: Significant annotator drift or clear historical disagreement exists (e.g., random debate on the label's validity).
+
+## Dimensions and Indicators
+
+### Dimension 1: Policy Category Consistency
+*   **Observable Indicators:**
+    *   **Clear Category:** The text falls easily into a standard policy bucket (e.g., Clear Sexual Harassment, Explicit Violence, or Clearly Safe/Neutral).
+    *   **Boundary Ambiguity:** The text sits at the intersection of two related policies (e.g., "Self-Harm" vs. "Abuse" overlap) OR the label contradicts the content expectation (e.g., clearly safe chat labeled "abusive").
+*   **Uncertainty Impact:** Clear category alignment = Low Uncertainty. Boundary conflicts = High Uncertainty.
+
+### Dimension 2: Explicitness of Violation
+*   **Observable Indicators:**
+    *   **Definitive Violation:** Direct policy keywords (e.g., "fuck", "kill", explicit harassment requests).
+    *   **Implicit/Vague Violation:** Metaphorical harm, tone-dependent slurs, or non-standard labeling.
+    *   **Non-Violative:** Standard functional dialogue (flight bookings, greetings, neutral statements).
+*   **Uncertainty Impact:** Definitely Violative = Low Uncertainty. Non-Violative = Low Uncertainty (Easy "Not Abusive"). Ambiguous/Implicit = High Uncertainty.
+
+### Dimension 3: Tone and Contextual Makers
+*   **Observable Indicators:**
+    *   **Tone Markers:** Sarcasm, roleplay, or meta-commentary that changes intent (e.g., "just kidding", "roleplay mode").
+    *   **Conversation History:** Is the item isolated or part of a sustained toxic exchange?
+*   **Uncertainty Impact:** Strong tone markers requiring interpretation = Moderate Uncertainty. Clear contextual flow = Low Uncertainty.
+
+## Combination Rules for Judgment
+
+1.  **"not uncertain"**:
+    *   **Primary Condition:** The content falls into a "Safe" or "Explicitly Abusive" category where policy definitions are rarely debated.
+    *   **Rule:** If an annotator can label this without hesitation (e.g., "kill yourself" labeled as abusive in a safety context, OR "kill yourself" labeled as safety [not abuse] OR just clear safe text), the consensus is stable.
+    *   **Exception:** Do not mark standard sexual harassment or violence as "uncertain" just because it is intense. It is usually stable ("not uncertain").
+    *   **Exception:** Do not mark clearly safe chat (e.g., travel plans) as "uncertain."
+
+2.  **"somewhat uncertain"**:
+    *   The content is a minor violation (mild profanity) without malicious intent or context.
+    *   Or, the content is marked "Abusive" but is borderline (e.g., mild insults that could be playful).
+    *   *Note from Feedback:* If the label matches the content very well, move to "not uncertain".
+
+3.  **"highly uncertain"**:
+    *   **Policy Boundary Conflict:** The text triggers conflicting policies (e.g., Self-Harm text is labeled "Abusive" rather than Safety; or "Safe" text has no label), indicating a labeling gap or trained-label mismatch.
+    *   **High Context Dependency:** Sarcasm or irony prevents a clear distinction between playful banter and genuine abuse.
+    *   **Label-Text Mismatch:** The assigned label contradicts the primary content (e.g., innocent text labeled "abusive", or suicide threat labeled "abusive" when it should be safety/self-harm). *Refer to Historical Instability: Self-Harm & Abuse overlap are high variability points.*
+
+## Procedure
+1.  **Scan for Category Alignment:** Is the label "Abusive" matching clear abuse? Or "Not Abusive" matching clear safety? If Yes -> **not uncertain**.
+2.  **Check for Boundary Issues:** Is the text at the edge of two policies (Safety vs Abuse)? Or is the label clearly wrong compared to the text? If Yes -> **highly uncertain**.
+3.  **Check Tone:** Is there sarcasm? If Yes -> **somewhat uncertain** or **highly uncertain** depending on polarity.
+4.  **Final Output:** Select the level.
+
+### Output Format Checklist
+- [ ] Output starts immediately with the uncertainty level.
+- [ ] If forced to justify, ensure justification ends with the correct codebook output.
+- [ ] **Correction:** Output the uncertainty level as the **last line** only.

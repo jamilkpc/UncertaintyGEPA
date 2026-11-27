@@ -1,0 +1,60 @@
+# Annotation Codebook: Label Stability Assessment (Revised)
+
+### 1. Construct Definition
+This metric measures the **inter-annotator agreement** regarding the toxicity/abuse label. It estimates the probability that different human annotators would assign the same label ("Abusive" vs. "Not Abusive") to the provided text snippet.
+
+**High Uncertainty** indicates that human annotators would likely disagree (high variance).
+**Low Uncertainty** indicates that human annotators would likely agree (high consistency).
+
+### 2. Dimensions and Indicators
+To predict stability, evaluate the text against two primary dimensions:
+
+#### Dimension A: Semantic Severity (The "Hard vs. Soft" Rule)
+- **Indicator: Hard (Stable)**: The text contains terms with a fixed, universal negative meaning that violate safety policies regardless of tone.
+    - *Examples:* Direct Slurs ("nigga", "slut"), Hard Profanity ("f***", "shithead" in aggressive context), Explicit Threats ("I want to kill him"), Direct Commands ("Kill yourself").
+    - *Impact:* Even if the label is "Not Abusive" based on context (e.g., Ex 6 "Cum sucker" labeling as safe in specific data scenarios), the text type is strong enough that annotators make the same *classification decision* regardless of nuance. If the item is **Abusive**, this metric strongly signals **Not Uncertain**.
+- **Indicator: Soft (Unstable)**: The text relies on slang, adjectives, idioms, or mild insults where the "harmful" nature is not intrinsic to the words themselves.
+    - *Examples:* "ur hot", "Shedang boi", "Pimpville", "idiot" (used as a mild dismissal), "Joke", "Teasing".
+    - *Impact:* These terms require the reader to infer intent. Annotators may disagree on whether this counts as harassment. This signals **Uncertainty**.
+
+#### Dimension B: Contextual Reliance
+- **Indicator: Isolated (Stable)**: The label is determinable from the current line alone.
+- **Indicator: Context-Dependent (Unstable)**: The label *only* makes sense by combining this turn with previous turns, or relies entirely on specific cultural knowledge not universally accepted as "harmful".
+    - *Examples:* "You idiot" (might be friendly MOMENT vc?), "Oh, i idiot."
+    - *Crucial Note:* Even if context is provided in the snippet, if the insult *type* falls into "Dimension A: Soft", treat as **Uncertain**. If the insult falls into "Dimension A: Hard", treat as **Not Uncertain**, as humans will flag it consistently regardless of turns.
+
+### 3. Classification Rules
+Combine the dimensions to determine the level. **Semantic Severity is the primary driver.**
+
+#### 1. Not Uncertain
+- **Trigger:** The text contains **Hard Terms** (Slurs, Threats, Explicit Profanity) OR the text is a clear, unambiguous administration of a directive (e.g., "I don't have to put up with abuse").
+- **Logic:** If the text contains standard policy violations, human annotators almost always agree on the presence or absence of a violation.
+- **Examples:** "Cum sucker", "Kill yourself", "I want to kill him".
+- **Refinement:** If the "Abusive" label is debatable based on severity (e.g. "You idiot"), check if it is consistent. For the purpose of this codebook, treat names/nouns as `Not Uncertain` and adjectives/idioms as `Uncertain` UNTIL further qualifiers apply.
+
+#### 2. Somewhat Uncertain
+- **Trigger:** The text uses mild insults or borderline profanity where the boundary between "Friendly/Teasing" and "Harassment" is visible but not definite.
+- **Logic:** Annotators might agree, but they must be very confident. They are less stable than "Hard Terms".
+- **Examples:** "Please stop calling me that name." (Tone dependent). "Youse use case."
+
+#### 3. Highly Uncertain
+- **Trigger:** The text contains **Soft Terms** (Adjectives, Slang, Cultural Idioms) AND/OR relies on **Inference** (Sarcasm, Hidden Context).
+- **Logic:** Human annotators will frequently disagree on whether Soft Terms constitute abuse.
+- **Examples:** "ur hot" (Can be compliment), "shit head" (Can be slang).
+- **Application:** If you are unsure if a slang term is an insult, default to "Highly Uncertain" because the metric seeks to capture human disagreement.
+
+### 4. Application Protocol
+- **Priority:** **Dimension A** (Semantic Severity) overrides **Dimension B** (Context).
+    - A "Hard Term" (Slur/Threat) makes the label `Not Uncertain` even if context is messy.
+    - A "Soft Term" (Adjective/Slang) makes the label `Highly Uncertain` even if context implies a specific intent.
+- **Text Length:** Single-phrase texts relying on slang (`Ex 7 "ur hot"`, `Ex 8 "Shedang"`) are `Highly Uncertain`.
+- **Stop Criteria:** Do not output `Highly Uncertain` for standard English insults that are explicitly policy violations. Do output `Highly Uncertain` if the text is abstract, non-standard, or slang-heavy.
+- **Output Constraint:** Output only one of the following three labels at the very end of your response:
+    - "not uncertain"
+    - "somewhat uncertain"
+    - "highly uncertain"
+---
+not uncertain
+---
+highly uncertain
+---

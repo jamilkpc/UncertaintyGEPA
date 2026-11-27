@@ -1,0 +1,5 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+HSBrexit,method_vs_seed,blind,GEPA,GEPA,single_hedge,0.23154262710991672,0.044818206120994505,0.41371513562107554,168
+HSBrexit,method_vs_seed,blind,pros_cons,pros_cons,single_hedge,0.10295398149653603,-0.1365773088630712,0.3354572748739446,162
+HSBrexit,method_vs_seed,blind,topk_wrong,topk_wrong,single_hedge,0.11235631343442254,-0.09498493511280712,0.3104065815482208,168
+HSBrexit,hedge_vs_g,blind,GEPA,hedge,g_m,0.06918001918939765,-0.13427878371229443,0.26362390015810083,168

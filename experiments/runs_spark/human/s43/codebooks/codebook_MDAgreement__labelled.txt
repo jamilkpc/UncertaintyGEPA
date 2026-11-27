@@ -1,0 +1,6 @@
+An English tweet from one of three domains (Black Lives Matter, the 2020 US election, Covid-19) was labelled for offensiveness.
+The annotator could assign only these labels:
+- not offensive
+- offensive
+
+Judge how uncertain that label is for this item.

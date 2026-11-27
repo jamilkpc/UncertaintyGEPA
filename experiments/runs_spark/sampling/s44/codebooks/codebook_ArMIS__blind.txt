@@ -1,0 +1,45 @@
+---
+
+# Annotation Uncertainty Codebook (Updated)
+
+**Objective:** Predict the stability of the primary label ("not misogynistic" vs. "misogynistic or sexist") by a human coder. Estimate based on the inherent ambiguity of the text content and inter-annotator agreement.
+
+**Uncertainty Levels:**
+1.  **not uncertain:** Expected to be consistent across annotators (High Confidence).
+2.  **somewhat uncertain:** Expected to vary occasionally depending on coder interpretation (Moderate Confidence).
+3.  **highly uncertain:** Expected to vary significantly among annotators (Low Confidence).
+
+**Dimensions & Indicators**
+
+**Dimension 1: Target Specificity (Harm Direction)**
+*   **Definition:** Whether the text explicitly attributes negative traits, inferiority, or danger to women or gendered groups versus using generalized or focused language.
+*   **Observable Indicators:**
+    *   *High Certainty Indicator:* Explicit generalization of women's nature/roles as inferior (e.g., "Women are...", "Girls are...", "Woman's job is..."). Direct address condemning women's behavior (e.g., "You woman,...", "Feminists are...[derogatory]").
+    *   *High Uncertainty Indicator:* Hypothetical subjectivity ("Some people," "A person"), mixed gender references ("Men and women" when critiquing society), or attacking "Feminists" as an abstract group without explicit linkage to misogyny (Ex 2).
+
+**Dimension 2: Religious/Cultural Context**
+*   **Definition:** How cultural or religious framing interacts with the central claim regarding gender.
+*   **Observable Indicators:**
+    *   *Override Rule (Crucial):* If religious/cultural terminology is used to **explicitly** support a negative stereotype about women (e.g., invoking scripture to justify women's inferiority), **maintain "not uncertain"**. (Do not penalize religious framing if the hate is explicit, as annotators ignore context uncertainty here).
+    *   *High Uncertainty Indicator:* If religious phrases are used to defend mixed groups or imply ambiguous moral failure (Ex 8) where the target is not solely women but a broader concept requiring interpretation of the speaker's intent.
+
+**Dimension 3: Semantic Directness (Intent)**
+*   **Definition:** The clarity of the derogatory sentiment towards the target.
+*   **Observable Indicators:**
+    *   *High Certainty Indicator:* Explicit moral judgment, direct threats, deep offensive stereotypes (e.g., "Women are inherently sinful"), or plain generalizations of inferiority.
+    *   *High Uncertainty Indicator:* Sarcasm, irony, or meta-clashes where it is unclear if the hate is directed at women or at the opposition's reasoning. Complex social commentary where misogyny is implied rather than stated.
+
+**Synthesis Logic:**
+
+1.  **Check Dimension 1 (Target Specificity):** If the text explicitly condemns a group defined by gender (women, girls, wives) using derogatory claims -> **not uncertain**. (Religious context does not override this).
+2.  **Check Dimension 2 (Context):** If the text is ambiguous about *who* is being attacked (e.g., "We betrays our religion" implies men and women mixed or contextually unclear) OR if the tone is satirical -> increase to **somewhat uncertain** or **highly uncertain**.
+3.  **Check Dimension 3 (Directness):** If the intent is clearly derogatory regardless of nuance (e.g., calling a group "dangerous"), commit to **not uncertain**.
+4.  **Mixed Intent:** If the text argues a "duty" or "social role" without explicitly claiming inherent inferiority of females -> rate as **highly uncertain**.
+
+**Application Matrix:**
+*   **Direct Attack on Women:** (e.g., Women are X, GIRLS are Y) -> **not uncertain**.
+*   **Explicit Stereotypes (Religious/Cultural):** (e.g., Prophetic statements used to reinforce gender inferiority) -> **not uncertain**.
+*   **Mixed Political/Social Commentary:** (e.g., "Social duty" vs. "Hate", or sarcasm/ambiguity) -> **highly uncertain**.
+*   **Vague Group Targeting:** (e.g., "A person," "Some people" regarding the crowd) -> **somewhat uncertain**.
+
+not uncertain

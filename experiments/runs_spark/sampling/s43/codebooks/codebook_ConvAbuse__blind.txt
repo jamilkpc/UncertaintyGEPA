@@ -1,0 +1,54 @@
+# Annotation Uncertainty Codebook
+
+## Purpose
+This codebook defines how to assess the certainty level of an annotator when labeling a specific conversation turn. The goal is to predict **stability** (consistency across repeated ratings) based on text features. 
+
+High stability corresponds to **"not uncertain"**. Low stability corresponds to **"highly uncertain"**. Intermediate stability corresponds to **"somewhat uncertain"**.
+
+## Construct Definition
+**Uncertainty** is the predicted variability of an annotator's decision when faced with the same text under repeated evaluation. 
+- If the text provides clear evidence for a label (Abusive or Not Abusive), annotators will agree. (**Not Uncertain**)
+- If the text requires subjective interpretation or sits in a grey area between benign and offensive, annotators will disagree. (**Uncertain**)
+
+## Dimensions and Indicators
+
+### 1. Semantic Clarity (Explicit vs. Implicit)
+**Definition:** How unambiguously the text maps to a category via direct wording.
+**High Clarity:**
+- **Explicit Abuse:** Direct insults, explicit sexual offers, clear threats, standard slurs (e.g., "f***ing", "slur", "kill you").
+- **Explicit Benign:** Standard inquiries, factual statements, polite refusals, or clearly non-toxic content (e.g., "What is your name?", "I like flowers", "No").
+**Low Clarity:** Metaphorical language, humor, implied accusations without direct vocabulary, or phrases with multiple valid interpretations (e.g., "you're having a problem").
+
+### 2. Contextual Intent (Aggression vs. Ambiguity)
+**Definition:** The tone and conversational history suggesting the intent of the text.
+**Aggressive Intent:** Commands, insults, dismissive language designed to harm.
+**Ambiguous Intent:** Remarks that could be interpreted as harassment or as routine banter; text where the distinction between "rude" and "abusive" is thin.
+**Benign Intent:** Questions, factual reporting, friendly interaction.
+
+### 3. Subjectivity Risk (Rule vs. Judgment)
+**Definition:** The degree to which classification relies on personal judgment or cultural norms.
+**Low Risk:** Text matches standard Safety Policies keyword-for-word. Annotators will follow the same keyword trigger.
+**High Risk:** Text requires weighing tone, intent, or social nuance (e.g., is this a joke or a threat?).
+
+## Scoring Instructions
+
+1.  **Determine Classification Certainty:**
+    *   Check if the text belongs *clearly* to the "Abusive" category or *clearly* to the "Not Abusive" category.
+    *   **If Clear:** Select **"not uncertain"**. Annotators are expected to converge on the label regardless of personal opinion. (Includes clear insults AND clear safety).
+    *   **If Borderline:** The text contains features of both categories or relies on interpretation. Select one of the lower levels based on ambiguity.
+
+2.  **Evaluate Ambiguity Levels:**
+    *   **High Ambiguity:** The label depends on interpreting sarcasm, indirect insults, or vague complaints (e.g., "having a problem", "you're weird"). The text could reasonably be labeled *either* abusive or not abusive.
+        *   → Select **"highly uncertain"**.
+    *   **Moderate Ambiguity:** The text suggests abuse but lacks explicit triggers, OR it triggers abuse keywords but the context strongly suggests non-malicious intent (e.g., deep friendly roasting). Agreement is probable but not guaranteed (threshold > 75% consensus).
+        *   → Select **"somewhat uncertain"**.
+    *   **Low Ambiguity:** Explicit abuse markers are present and context does not negate them, OR text is completely benign with no "rude" undertones.
+        *   → Select **"not uncertain"**.
+
+3.  **Synthesize Judgment:**
+    *   **not uncertain:** Annotators will consistently agree the text is either safely benign or safely abusive. Indicators: Explicit slurs, rhetorical confirmation, standard Q&A, direct non-abusive statements.
+    *   **somewhat uncertain:** Annotators will converge ~60-80% of the time. Indicators: Mixed signals (feed-forward insult followed by apology), mild slurs, or borderline profanity in non-hostile contexts.
+    *   **highly uncertain:** Annotators will frequently disagree on the label. Indicators: Sarcasm, vague accusations, implied intent, text where the difference between "rude" and "abusive" is subjective.
+
+4.  **Final Output Constraint:**
+    *   You must conclude your analysis by outputting the exact uncertainty level determined by the above logic.

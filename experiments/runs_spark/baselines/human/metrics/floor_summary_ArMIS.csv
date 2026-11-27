@@ -1,0 +1,2 @@
+benchmark,condition,method,k,n_items,rho_mean,rho_sd,rho_range,items_flip,max_abs_diff,diff_ci_lo,diff_ci_hi
+ArMIS,labelled,single_hedge,3,145,0.22875126054070102,0.02495411912115099,0.04662068691714688,0.35172413793103446,0.04662068691714688,-0.09610738679228578,0.18807928461707452

@@ -1,0 +1,2 @@
+benchmark,condition,method,k,n_items,rho_mean,rho_sd,rho_range,items_flip,max_abs_diff,diff_ci_lo,diff_ci_hi
+ConvAbuse,labelled,single_hedge,3,839,0.24962759056162112,0.004999361530302703,0.009498729185398513,0.11442193087008343,0.009498729185398513,-0.0832741558722263,0.061133915914712574

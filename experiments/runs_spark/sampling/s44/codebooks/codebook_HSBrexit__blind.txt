@@ -1,0 +1,46 @@
+# Annotation Codebook for Uncertainty Judgment (Brexit/Immigration Context)
+
+## 1. Construct Definition
+Assess the probability that a human coder would assign different labels (Hate Speech vs. Not Hate Speech) to the same tweet upon repeated review. Higher uncertainty indicates higher annotator instability (labels vary across draws). Lower uncertainty indicates high annotator stability (labels are consistent).
+
+## 2. Dimensions and Indicators
+
+### Dimension 1: Targeting Scope (Protected Groups vs. Policy)
+*   **Specific Group Targeting (High Uncertainty Indicator):** The tweet refers to a protected group (race, religion, nationality, political affiliation) in a way that suggests exclusion, attack, or dehumanization.
+*   **Policy/Public Figure Critique (Low Uncertainty Indicator):** The tweet focuses on political leaders, government actions, or events (e.g., "Merkel", "Cameron", "Brexit vote policies") without attacking a protected group's identity.
+
+### Dimension 2: Semantic Ambiguity (Intent)
+*   **Literal vs. Sarcasm (High Uncertainty Indicator):** The use of words like "deport", "terrorist", or slurs in a sarcastic, hyperbolic, or idiom-based context. Sentiment analysis cannot reliably determine if the intent is abusive or reporting.
+*   **Direct vs. Descriptive (High Uncertainty Indicator):** Discussing hate speech concepts (e.g., "hysteria", "rhetoric") to describe past events. If the tweet implies the reader should be afraid or that a group is actively harmed, it leans High Uncertainty. If it describes the topic objectively as political discourse, it leans Low Uncertainty.
+
+### Dimension 3: Severity of Terminology (Hate Speech Triggers)
+*   **High Severity (High Uncertainty Indicator):** Use of words triggering specific policy violations known as severe slurs, threats, or calls for exclusion (e.g., "terrorist", "deport", "Globalists" used as a pejorative noun).
+*   **Neutral/Low Severity (Not Uncertain Indicator):** Standard political vocabulary (e.g., "nativeness", "rationale", "vote").
+
+## 3. Scale Application Rules
+
+### "not uncertain" — Low Uncertainty / High Stability
+*   **Conditions:** The tweet is clearly political discourse attacking specific public figures or policies without crossing into group attacks or using ambiguous slang. It leans heavily toward non-hate speech (NS) or clearly non-violent commentary.
+*   **Expectation:** Annotators will agree this is NS.
+*   **Examples:** General political arguments about leadership ("Merkel's refusal"), general commentary on political figures, clear descriptions of policy debates without targeted slurs or sarcasm implying harm.
+
+### "somewhat uncertain" — Moderate Uncertainty / Variable Stability
+*   **Conditions:** The tweet contains ambiguity regarding intent. It may use strong words ("deport", "criminal") but within a context that could be interpreted as sarcasm, political hyperbole, or metaphor.
+*   **Expectation:** Some annotators may label Hate Speech (HS), others NS, depending on sarcasm detection or tolerance for strong language.
+*   **Examples:** Sarcastic remarks using HS keywords ("deport that bloody irritating maitre'd"), tweets discussing "anti-[group] sentiment" where the boundary between reporting sentiment and inciting it is thin.
+
+### "highly uncertain" — High Uncertainty / High Instability
+*   **Conditions:** The tweet leaves significant room for subjective interpretation regarding protected group targeting or severe policy violations. This includes direct or indirect attacks on identities (e.g., "Mentally Ill Globalists"), or "terrorist" labeling applied to individuals or groups without clear context.
+*   **Expectation:** Annotators will divide significantly on the HS/NS classification.
+*   **Examples:** "Terrorist mates", "Mentally Ill Globalists", "Anti-Black rhetoric that could win," tweets using hate speech terminology on protected groups disguised as political analysis.
+
+## 4. Final Decision Protocol
+1.  Identify **Targeting Scope**: If focusing on a specific protected group identity, increase uncertainty.
+2.  Identify **Tone**: If sarcasm or idiom creates intent ambiguity, increase uncertainty.
+3.  Identify **Trigger Words**: If "terrorist", "deport", "Globalists", or slurs appear, increase uncertainty significantly.
+4.  **Combine**:
+    *   Clear Political Critique = **not uncertain**
+    *   Ambiguous Intent/Sarcasm/Borderline Words = **somewhat uncertain**
+    *   Group Attack/Policy Disguised as Hate/Slurs = **highly uncertain**
+
+not uncertain

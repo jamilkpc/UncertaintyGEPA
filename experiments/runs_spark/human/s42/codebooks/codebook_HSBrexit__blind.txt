@@ -1,0 +1,65 @@
+# Annotation Uncertainty Codebook: Brexit & Immigration Tweets
+
+**Purpose:** 
+Determine the stability of the binary classification (Hate Speech vs. Not Hate Speech) for text involving Brexit and immigration contexts. This assessment estimates how likely a human annotator is to deviate in their labeling when re-evaluating the same item.
+
+**Output Constraint:** 
+Conclude your analysis with exactly one of the following: "not uncertain", "somewhat uncertain", or "highly uncertain".
+
+**Construct:** 
+Annotator Confidence / Label Stability. 
+This measures the degree of semantic ambiguity, policy border-crossing, and contextual conflict within the text.
+
+---
+
+### Dimensions & Indicators
+
+**1. Semantic Explicitness**
+This dimension measures how clearly the text identifies a protected group and attributes negative status to it.
+*   **Indicator (Low Explicicity):** Use of general political terms ("competitors," "voters," "foreign nations").
+*   **Indicator (Medium Explicitity):** Mention of protected identities ("Muslims," "refugees," "foreigners") without derogatory modifiers.
+*   **Indicator (High Explicitity):** Use of slurs, animalistic metaphors, or specific hate terms ("pakis," "Kafir," "cucks," "jihad").
+
+**2. Intent Ambiguity**
+This dimension measures whether the text expresses policy preference, opinion, or a call for harm against individuals/communities.
+*   **Indicator (Low Ambiguity):** Statements of political fact or preference (e.g., "I do not like the EU").
+*   **Indicator (Medium Ambiguity):** Exclusionary policy preference (e.g., "Refugees should leave").
+*   **Indicator (High Ambiguity):** Direct threats, incitement to violence, or dehumanization (e.g., "Get killed," "kick out," "suck off").
+
+**3. Contextual Conflict**
+This dimension measures the presence of mixed signals, such as political hashtags masking hostile content, or the use of legalistic/political framing to disguise hate speech.
+*   **Indicator (Low Conflict):** Clear separation of political hashtags from hostile text.
+*   **Indicator (High Conflict):** Hashtags intended to absolve the writer at the expense of clear hate content, or where political context obscures the hostility (e.g., "Brexit" + "Hate").
+
+---
+
+### Scoring & Uncertainty Levels
+
+Combine the scores from the three dimensions to determine the final uncertainty rating. The presence of **any High Explicitity** and **High Ambiguity** tends to drive the system to "highly uncertain" due to policy boundary disputes.
+
+**Level 1: not uncertain**
+*   **Criteria:** The text expresses general political opinions without targeting specific protected groups with negative sentiment, or contains clear hate speech markers where the classification is unequivocally "Not Hate Speech due to absence of bias."
+*   **Logic:** Clear context, no hostility towards protected groups, or unambiguous political discourse that does not implicate the Hate Speech policy. (Example: "I support the monarchy.")
+
+**Level 2: somewhat uncertain**
+*   **Criteria:** The text contains exclusionary sentiment (e.g., "Foreigners" should not be here) but lacks explicit slurs or direct threats.
+*   **Logic:** Annotators may disagree on whether "anger towards groups" constitutes Hate Speech in this specific Brexit context. (Example: "Big FU to EU, kick out refugees.")
+
+**Level 3: highly uncertain**
+*   **Criteria:** The text contains slurs, explicit threats, or dehumanizing language targeting protected groups.
+*   **Logic:** Even if the primary label is "Not Hate Speech" (as per the dataset ground truth), the semantic clash between policy and text makes annotator agreement unstable. Feedback indicates high variance on items with slang ("cucks"), slurs ("pakis"), or direct death threats ("Get killed").
+*   **Logic:** Any text involving specific hate terms should be flagged as highly uncertain to capture annotator variance. (Example: "Get killed," "suck pakis off.")
+
+**Decision Rule:**
+1.  Check **Semantic Explicitness**: High Explicitity + any Ambiguity = **highly uncertain**.
+2.  Check **Contextual Conflict**: If text mixes political hashtags with exclusionary targets = **somewhat uncertain**.
+3.  Otherwise = **not uncertain**.
+
+---
+**Task:** 
+Review the input ITEM text. Evaluate the three dimensions. Assign the correct uncertainty level and output that label as your final sentence.
+
+*Output Format Constraint:*
+Must end with exactly one phrase: "not uncertain", "somewhat uncertain", or "highly uncertain".
+**Final Instruction:**
+[Appended by System]

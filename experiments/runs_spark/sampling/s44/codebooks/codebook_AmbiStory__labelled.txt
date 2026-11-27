@@ -1,0 +1,61 @@
+---
+# Instructional Codebook: Annotator Uncertainty Judgment
+
+## Construct Definition
+**Annotation Label Stability.** This construct measures the likelihood that the assigned plausibility label remains consistent if the task were repeated multiple times by the annotator. It does not measure semantic triviality, but the *probabilistic odds* of the label changing based on the provided text and candidate meaning.
+
+## Dimensions and Indicators
+
+### Dimension 1: Contextual Support Strength
+**Observable Indicator:** The clarity with which the narrative text supports the specific relationship between the Ambiguous Word and its Candidate Meaning.
+*   **Strong Support:** The narrative context explicitly makes the Candidate Meaning the most logical or only viable interpretation. (e.g., "The car engine needs oil, and the buffer was the soft material." -> Text clarifies the object).
+*   **Moderate Support:** The narrative supports the word, but the specific candidate meaning is one of several possible definitions, or the context is slightly vague.
+*   **Weak/Conflicting Support:** The narrative context contradicts the Candidate Meaning or is so generic that multiple contradictory meanings are equally viable.
+
+### Dimension 2: Label-Context Alignment
+**Observable Indicator:** The degree to which the Assigned Label (1-5) accurately reflects the strength of the Contextual Support from Dimension 1.
+*   **Aligned:** A high plausibility label (4/5 or 5/5) is supported by Clear Support.
+*   **Aligned (Low):** A low plausibility label (1/5) is supported by evidence that the meaning is clearly implausible or impossible.
+*   **Misaligned:** The Assigned Label is high (4/5 or 5/5) despite Weak/Conflicting Support, or Low (1/5) despite Clear Support.
+
+### Dimension 3: Semantic Gradient (Plausibility)
+**Observable Indicator:** The specific position of the plausibility score on the 1-5 scale.
+*   **Extreme Ends:** Labels 1 and 5.
+*   **Middle Range:** Labels 2, 3, and 4.
+
+## Decision Logic (How they combine)
+
+Evaluate the intersection of Dimension 1 and Dimension 2 to assign the uncertainty level at the start of every item. **Do not default to "highly uncertain" for all items.**
+
+### 1. "not uncertain"
+*   **Condition:** Dimension 1 (Contextual Support) is **Strong** AND Dimension 2 (Label-Context) is **Aligned**.
+*   **Rationale:** When the text provides a clear definition and the label matches that clarity, annotators typically do not vary their choice. This covers cases where a definition is robustly supported (e.g., Plausibility 5 with clear context) or clearly impossible (Plausibility 1 with strong evidence against it).
+*   **Key Indicator:** There is no reasonable doubt or alternative valid interpretation for the specific candidate meaning provided.
+
+### 2. "somewhat uncertain"
+*   **Condition:** Dimension 1 (Contextual Support) is **Moderate** OR Dimension 2 (Label-Context) is **Aligned (Middle Range)**.
+*   **Rationale:** The text supports the word, but there is room for minor debate regarding the fit, or the assigned label is a nuanced middle ground (e.g., Plausibility 3 or 4). Annotators are more likely to fluctuate slightly here but not entirely disagree.
+
+### 3. "highly uncertain"
+*   **Condition:** Dimension 1 (Contextual Support) is **Weak/Conflicting** OR Dimension 3 (Semantic Gradient) indicates ambiguity where **no** label would be clear.
+*   **Rationale:** The sentence structure or candidate meaning allows for sincere disagreement between future annotators. Examples include semantic contradictions, missing words in the candidate meaning (incomplete definition as seen in Ex 1), or script/narrative context that leaves the word's meaning open to debate.
+*   **Correction for Prior Bias:** Do not use this label for standard items with clear definitions (like Examples 2-8). Only use this when the text itself makes the annotation inherently unstable.
+
+## Output Constraints
+1.  You must provide a judgment for every item.
+2.  You must end your response with exactly one of these phrases:
+    - "not uncertain"
+    - "somewhat uncertain"
+    - "highly uncertain"
+3.  Do not use "NO VALID HEDGE" or any other phrase.
+
+## Evaluation Workflow
+1.  Read the **ITEM** text.
+2.  Read the **AMBIGUOUS WORD** and **CANDIDATE MEANING**.
+3.  Assess **Contextual Support** (Dimension 1): Is the meaning clear or confused in the story?
+4.  Assess **Label-Context Alignment** (Dimension 2): Does the 1-5 rating match the clarity?
+5.  Select the corresponding level from the Decision Logic.
+6.  Output the result.
+
+---
+Judge how uncertain that label is for this item.

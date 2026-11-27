@@ -35,17 +35,24 @@ def baselines(bench, cond):
     return B
 
 
-REFLECTION_TEMPLATE = (
+_SCALE = (
     f"The assistant ends its answer with exactly one of these {C.H} uncertainty levels, from least to "
     "most uncertain:\n" + "\n".join(f'- "{h}"' for h in C.HEDGES) + "\n"
-    "This scale is fixed. The codebook must use these exact names and no others.\n\n"
+    "This scale is fixed. The {doc} must use these exact names and no others.\n\n"
     "An assistant was given the instructions below to judge how uncertain an annotation is:\n"
     "---\n<curr_param>\n---\n\n"
     "Below are items, what the assistant answered, and feedback on where it went wrong:\n"
     "---\n<side_info>\n---\n\n"
     "Rewrite the instructions so the assistant judges uncertainty better. Use the examples and the "
     "feedback to work out for yourself what makes an annotation more or less uncertain in this kind "
-    "of text. Write it as an annotation codebook: name the dimensions of the construct, give "
-    "observable indicators for each, and state how they combine. Form and structure are otherwise "
-    "free.\n\nDo not write the final output instruction: it is fixed and appended after your text. "
-    "Give only the new instructions, between the --- lines.")
+    "of text. ")
+_TAIL = ("\n\nDo not write the final output instruction: it is fixed and appended after your text. "
+         "Give only the new instructions, between the --- lines.")
+
+REFLECTION_TEMPLATE = (_SCALE.format(doc="codebook")
+    + "Write it as an annotation codebook: name the dimensions of the construct, give observable "
+      "indicators for each, and state how they combine. Form and structure are otherwise free." + _TAIL)
+
+# Ablation (variante "generic"): o mesmo mestre, a mesma semente e o mesmo feedback, sem pedir a estrutura de
+# codebook. Separa o que vem do codebook do que vem so de adaptar o prompt ao dataset.
+REFLECTION_TEMPLATE_GENERIC = _SCALE.format(doc="instructions") + "Form and structure are free." + _TAIL

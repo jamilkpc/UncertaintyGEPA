@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllrrrr}
+\hline
+Benchmark & Condition & Method & Runs & Items changing & $\max|\Delta\rho|$ & 95\% interval \\
+\hline
+AmbiStory & blind & GEPA & 3 & 23.4\% & 0.064 & [-0.11, -0.02] \\
+AmbiStory & labelled & GEPA & 3 & 7.7\% & 0.023 & [-0.01, 0.05] \\
+ArMIS & blind & GEPA & 3 & 9.7\% & 0.041 & [-0.02, 0.11] \\
+ArMIS & labelled & GEPA & 3 & 7.6\% & 0.061 & [-0.04, 0.16] \\
+ConvAbuse & blind & GEPA & 3 & 15.3\% & 0.007 & [-0.05, 0.05] \\
+ConvAbuse & labelled & GEPA & 3 & 12.0\% & 0.038 & [-0.09, 0.01] \\
+HSBrexit & blind & GEPA & 3 & 27.4\% & 0.062 & [-0.06, 0.18] \\
+HSBrexit & labelled & GEPA & 3 & 21.4\% & 0.126 & [-0.02, 0.27] \\
+MDAgreement & blind & GEPA & 3 & 16.4\% & 0.010 & [-0.03, 0.01] \\
+MDAgreement & labelled & GEPA & 3 & 9.3\% & 0.018 & [-0.04, 0.00] \\
+\hline
+\end{tabular}
+\caption{Run-to-run noise of the assessor at temperature 0 on the test split. Items changing is the share of items whose hedge differs across identical runs; $\max|\Delta\rho|$ is the largest difference in $\rho(h_m,u_m)$ between two runs, with a bootstrap interval over items.}
+\label{tab:floor}
+\end{table}

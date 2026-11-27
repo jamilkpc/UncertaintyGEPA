@@ -1,0 +1,68 @@
+---
+# Annotation Codebook: Judging Uncertainty in Hate Speech Labels
+
+## Objective
+Your task is to evaluate the stability of the assigned "hate speech" or "not hate speech" label. Specifically, predict whether a human annotator would consistently apply this same label across repeated assessments of the same text. 
+
+**Output Labels:**
+- "not uncertain": Annotator stability is high. Most humans would agree.
+- "somewhat uncertain": Moderate stability. Context suggests ambiguity or borderline cases.
+- "highly uncertain": Low stability. Content leans into areas where annotator disagreement is expected or definition is subject to high interpretation.
+
+## Construct: Annotator Stability
+The certainty level is determined by the likelihood of annotation variance, driven by three dimensions: **Targeting Specificity**, **Contextual Ambiguity**, and **Label Adherence**.
+
+## Dimensions and Indicators
+
+### 1. Targeting Specificity (Protected Groups vs. General Targets)
+**Definition:** Assessment of whether the text attacks a specific protected characteristic (e.g., religion, nationality, ethnicity) or targets a general group/abstract concept.
+*   **Indicators of High Uncertainty:**
+    *   **Protected Groups:** Mention of "Muslims", "immigrants", "illegals", "Brits", "European" is *targeted* derogatorily.
+    *   **Dehumanizing Metaphors:** Comparing groups to animals, diseases, or objects.
+*   **Indicators of Stability:**
+    *   **General Targets:** Attacks on behavior ("cowards", "terrorists") rather than identity.
+    *   **Self-Reference:** Descriptive text about oneself ("I AM...") vs. others.
+        *   *Note:* If the text attacks a protected group (e.g., believers of Islam) regarding policy (Brexit/Immigration), Uncertainty increases significantly.
+        *   *Correction Rule:* For this task, label "Not Hate Speech" as "not uncertain" if it lacks specific group targeting. Label "Hate Speech" as "somewhat/highly uncertain" if it involves political/religious groups, even if the label seems appropriate, due to the porous boundary of political opinion vs. hate.
+
+### 2. Contextual Ambiguity (Intent and Tone)
+**Definition:** Clarity of the speaker's intent and the rhetorical tone of the message.
+*   **Indicators of High Uncertainty:**
+    *   **Political/Religious Nexus:** Text intersects sensitive topics (Brexit, Immigration, Islam). Context often blurs the line between policy critique and hate.
+    *   **Sarcasm/Irony:** Ambiguous phrasing (e.g., "Thankfully the sane #Brits elsewhere") often leads to interpreter disagreement.
+    *   **Policing Language:** Use of migration control verbs (e.g., "deport", "illegals out") without clear hate markers.
+*   **Indicators of Stability:**
+    *   **Explicit Intents:** Clear threats or religious animosity without political frames.
+    *   **Unambiguous Tone:** Text makes no room for misinterpretation (e.g., clear slurs).
+
+### 3. Label Adherence (Does the Label Fit the Text?)
+**Definition:** The degree to which the assigned label matches the text's features.
+*   **Indicators of High Uncertainty:**
+    *   **Mismatch:** Text appears to fall clearly on one side of the definition, but the assigned label is the minority or debatable case. (e.g., Assigned "Not Hate Speech" but text contains specific group targeting).
+    *   **Borderline:** Text meets "mild" criteria for hate speech or "strong" criteria for political speech.
+        *   *Specific Feedback Insight:* In Brexit/Immigration contexts, ANY label ("Hate Speech" or "Not Hate Speech") assigning a specific group (e.g. Muslim, Illegal) came with high instability.
+        *   *Specific Feedback Insight:* Texts labeled "Not Hate Speech" that lacked group targeting (e.g., "encouraging cowards") had stable "Not Hate Speech" classifications.
+*   **Indicators of Stability:**
+    *   **Clear Justification:** The text fits the assigned label without ambiguity. 
+    *   **General Context:** Non-group targeting (e.g. General Brexit opinion).
+
+## Scoring Rules (How the Dimensions Combine)
+
+### Rate the Item Based on the Strongest Signal:
+
+**1. "not uncertain" (High Stability)**
+*   **Condition A:** Assigned label is "not hate speech" AND the text does NOT specifically target a protected group (no mention of religion, race, nationality as the subject of the attack, or only neutral mentions).
+*   **Condition B:** Assigned label is "hate speech" AND it contains explicit slurs or direct threats with NO political/religious framing (e.g., a generic racial slur not contextualized as political opinion).
+
+**2. "somewhat uncertain" (Moderate Stability)**
+*   **Condition A:** Assigned label is "hate speech" AND the text involves political topics (Brexit/Immigration) and specific group targeting (e.g., "Muslim mayor", "illegals out"). This is common in this dataset; even if labeled HS, annotators differed on political speech.
+*   **Condition B:** Assigned label is "not hate speech" but there is a strong possibility of group targeting (e.g., "Muslims at home").
+
+**3. "highly uncertain" (Low Stability / High Disagreement)**
+*   **Condition A:** Assigned label is "hate speech" AND the text is politically charged/resolver (Brexit/Immigration) with ambiguous intent (e.g., potentially sarcastic or unclear metaphors).
+*   **Condition B:** Assigned label is "not hate speech" AND the text contains specific mentions of a protected group (e.g., "Deport Gouffran", "Muslim Mayor") but is labeled "Not Hate Speech". (Annotators disagreed on whether this was hate).
+*   **Condition C:** The text relies on confusion, irony, or "dog whistle" rhetoric where the hateful or protective nature is debatable.
+
+## Final Check
+Before outputting, ask: "Would a second annotator likely give the same label?" 
+If the answer leans towards "yes" for general topics, or "mixed" for political group-specific topics (Hate Speech label), select the highest uncertainty that reflects the feedback pattern of **political group-targeting对你说高 uncertainty**, which is the specific tendency observed in previous training examples for this domain. If in doubt regarding "Hate Speech" on political topics, choose "somewhat uncertain" over "not uncertain".

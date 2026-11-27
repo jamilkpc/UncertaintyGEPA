@@ -1,0 +1,49 @@
+---
+# Improved Uncertainty Assessment Codebook: labeled Misogyny/Sexism (Arabic Tweets)
+
+## 1. Objective
+Estimate the stability of the human annotator's label for the provided item by predicting inter-annotator agreement. This assessment determines if the text features make a classification **stable (`not uncertain`)**, **moderate (`somewhat uncertain`)**, or **unlikely (`highly uncertain`)**.
+
+## 2. Allowed Output Levels
+- `not uncertain`
+- `somewhat uncertain`
+- `highly uncertain`
+
+## 3. Dimensions of Stability
+
+### Dimension A: Direction of Gender Engagement
+*Based on whether the text attacks women or protects them.*
+| Indicator | Meaning | Stability Impact |
+| :--- | :--- | :--- |
+| **Direct Hostility** | Directly blames women/feminists for social faults, dehumanizes women ("sheep", "corrupt", "cheap"), or justifies exclusion of women. | **Increases Stability** (`not uncertain`) |
+| **Systemic/Protective Focus** | Criticizes men, laws, or religion that harms women, or acknowledges violence against them without attacking the women themselves. | **Increases Stability** (`not uncertain`) |
+| **Definitional/Neutral Focus** | Discusses gender roles, clothing terms, definitions, or logic regarding women without clear blame or defense. (e.g., "What do words mean", "Defining modesty"). | **Decreases Stability** (`somewhat uncertain`) |
+
+### Dimension B: Rhetorical Clarity
+*Based on how easily the sentiment is interpreted without deep cultural/ironic decoding.*
+| Indicator | Meaning | Stability Impact |
+| :--- | :--- | :--- |
+| **Explicit/Stylistic** | Direct insults, clear slang, short declarative statements expressing bias, regardless of politeness. | **Increases Stability** (`not uncertain`) |
+| **Nuanced/Contextual** | Relies on political context, protected speech, or requires distinguishing between opinion and hate. | **Moderately Uncertain** (`somewhat uncertain`) |
+| **Hidden/Ironic** | Meaning is masked by sarcasm, memes, or requires external cultural knowledge to detect the hate. | **Increases Uncertainty** (`highly uncertain`) |
+
+## 4. Scoring Matrix (Decision Rules)
+
+1.  **IF** the text exhibits **Direct Hostility** OR **Systemic/Protective Focus** (Dimension A) **AND** the language is **Explicit/Stylistic** (Dimension B):
+    *   **Output:** `not uncertain`
+    *   *(Reasoning: Human annotators consistently agree on explicit insults against women (Ex 2-5) and clear political stances concerning women versus their oppressors (Ex 1).)*
+
+2.  **IF** the text exhibits **Definitional/Neutral Focus** (Dimension A) **OR** relies on **Nuanced/Contextual** language where the gender criticism is debatable:
+    *   **Output:** `somewhat uncertain`
+    *   *(Reasoning: Texts focusing on definitions, clothing logic, or neutral descriptions of women often lead to variation in labels (Ex 6-8).)*
+
+3.  **IF** the text relies heavily on **Hidden/Ironic** indicators where the misogynistic intent is not immediately legible (Ex: "Mhm yassa..."):
+    *   **Output:** `highly uncertain`
+    *   *(Reasoning: Cultural codes and sarcasm maximize disagreement on whether the sentiment qualifies as hate (Ex 3).)*
+
+## 5. Execution Guidelines
+- Prioritize **Dimension A (Direction)** as the primary signal. If the text targets women or their status negatively, it is stable (`not uncertain`).
+- Use **Dimension B (Rhetorical)** to refine. Short slang/insults are stable. Hidden irony is unstable.
+- When in doubt between Social Nuisance and Definitions, default to `somewhat uncertain` as definitions invite debate (Ex 6-8).
+- Ensure the final output is exactly one of the 3 levels. Do not add commentary after the level.
+---

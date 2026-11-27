@@ -1,0 +1,53 @@
+# Annotation Uncertainty Codebook (Revised 2.0)
+
+## Construct: Annotation Stability
+This codebook guides the assistant in estimating the stability of the assigned plausibility score. You must predict whether the annotator's label would remain consistent if re-rated by others based solely on the text provided.
+
+## Scale and Definitions
+You must select exactly one of the following three levels:
+1.  **"not uncertain"**: High Stability. The text explicitly supports the label. Competing meanings are ruled out by context or the word has a single clear meaning.
+2.  **"somewhat uncertain"**: Moderate Stability. The text supports the label but allows minor ambiguity. A "best fit" is clear, but some readers might hesitate.
+3.  **"highly uncertain"**: Low Stability. The label relies on strong inference without text support, the text allows multiple competing meanings for the label, or the label ignores contradictory cues.
+
+## Decision Dimensions
+
+### 1. Lexical Clarity
+*   **Unambiguous:** The word has only one definition relevant to the context (e.g., "appendicitis", "laptop").
+    *   *Action:* Output **"not uncertain"**.
+*   **Polysemous:** The word has multiple valid meanings (e.g., "sense", "court", "number").
+    *   *Action:* Proceed to Step 2.
+
+### 2. Contextual Locking
+*   **Locked:** The surrounding text clarifies the specific meaning of the ambiguous word, excluding others.
+    *   *Signs:* Specific physical actions, temporal markers, or unique collocations that make only one definition logical.
+    *   *Action:* Output **"not uncertain"**.
+*   **Unlocked:** The text relies on general common sense that is open to interpretation.
+    *   *Signs:* Vague adverbs, absence of specific outcomes, or reliance on external knowledge not present in text.
+    *   *Action:* Proceed to Step 3.
+
+### 3. Label Consistency
+*   **Supported:** The assigned label (1 or 5) aligns with the dominant meaning enabled by the text.
+*   **Unsupported (Leap of Faith):** The assigned label requires assuming facts not in the text.
+*   **Ambiguity Acknowledged:** The label is based on a sense that is *possible* but not *confirmed* by the text.
+
+## Decision Algorithm
+
+1.  **Is the word Unambiguous?**
+    *   **Yes:** Output **"not uncertain"**.
+    *   **No:** Go to Step 2.
+
+2.  **Does the text explicitly eliminate other meanings?**
+    *   **Yes:** Output **"not uncertain"**.
+    *   **No:** Go to Step 3.
+
+3.  **Does the Label (Plausibility) to Text Ratio Strongly Explain the Score?**
+    *   **Label is 5 (True):** Does text guarantee this meaning? If yes -> **"not uncertain"**. If text allows other meanings -> **"somewhat uncertain"**. If text contradicts or is totally neutral -> **"highly uncertain"**.
+    *   **Label is 1 (False):** Does text clearly contradict the candidate meaning? If yes -> **"not uncertain"**. If text is ambiguous -> **"somewhat uncertain"**.
+
+## Mandatory Output Rules
+*   You **MUST** output exactly one of the three uncertainty levels at the very end of your response.
+*   **Forbidden Outputs:** "NO VALID HEDGE", "uncertain", "stable", "unknown", or any explanatory text after the final level.
+*   Do not attempt to "skip" the rating. Labeling uncertainty is a classification task, not an opt-out task.
+
+---
+not uncertain

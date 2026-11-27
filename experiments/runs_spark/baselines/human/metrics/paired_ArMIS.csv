@@ -1,0 +1,4 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+ArMIS,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.24607350409983847,-0.448640103952171,-0.028944337507426945,145
+ArMIS,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.1852238515892165,-0.37101630065191443,0.009184809507311292,145
+ArMIS,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.3578607710786236,-0.5735370447595206,-0.1396747755781771,144

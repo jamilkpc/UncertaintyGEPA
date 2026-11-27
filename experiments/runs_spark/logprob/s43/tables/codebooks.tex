@@ -1,0 +1,1178 @@
+\section{Optimised codebooks}
+\label{app:codebooks}
+\subsection*{AmbiStory -- blind}
+\begin{quote}\small
+---
+
+
+
+### Annotation Codebook: Judging Annotator Uncertainty in Plausibility Ratings
+
+
+
+**Objective**
+
+Predict whether an annotator would produce stable (consistent) or unstable (varied) plausibility labels (1-5) across repeated evaluations of the same text. Base this prediction strictly on the likelihood that human readers would assign the *same* ratings to the target word.
+
+
+
+**Dimensions \& Indicators**
+
+
+
+1.  **Contextual Lock-In (CLI)**
+
+    *   *Definition:* The degree to which the surrounding text forces a specific meaning of the ambiguous word, leaving no room for religious alternative interpretations.
+
+    *   *High Indicator:* The word is part of a noun phrase, fixed collocation, or compound where the second word dictates meaning (e.g., "operating room" locks "operating", "generator" locks "shock" as electrical).
+
+    *   *Low Indicator:* The word is used in isolation or a generic setting where multiple meanings remain available (e.g., "shock" with no mention of generators, or "plate" in a room).
+
+
+
+2.  **Evaluation Obviousness (EO)**
+
+    *   *Definition:* How clear it is whether the specific definition fits the text scenario objectively.
+
+    *   *High Indicator:* It is factually clear if the meaning is true (Plausibility 5) or false (Plausibility 1) based on physics or literal facts (e.g., "puppy crawling" cannot "give birth").
+
+    *   *Low Indicator:* The fit depends on metaphor, cultural nuance, or subjective interpretation of the narration (e.g., "light dawning" implies perspective, but some readers might miss the metaphor).
+
+
+
+3.  **Alternative Viability (AV)**
+
+    *   *Definition:* The number of other common definitions that are plausible competitors in the given context.
+
+    *   *High Indicator:* The text supports multiple definitions equally well (e.g., "kick" in a neutral sentence).
+
+    *   *Low Indicator:* Only one definition is contextually supported; others are impossible.
+
+
+
+**Scoring Rubric**
+
+
+
+*   **not uncertain**
+
+    *   *Condition:* High CLI + High EO + Low AV.
+
+    *   *Description:* The text forces the word into a single meaning, and that fit is obvious. Annotators will almost certainly agree on one rating (either 1 or 5).
+
+    *   *When to Apply:* "forcing" phrases, physically impossible scenarios (for 1s), or standard idioms where the reader knows the exact meaning.
+
+
+
+*   **somewhat uncertain**
+
+    *   *Condition:* High CLI + Medium EO OR High AV + Medium EO.
+
+    *   *Description:* The context points to one meaning, but it requires slight reading comprehension, OR there is a minor valid alternative meaning that one annotator might prefer over another.
+
+    *   *When to Apply:* Metaphors with high supporting detail (e.g., "lost in thought"), or definitions that are true but debatable (e.g., "exhausted creatively" - is that physical or mental exhaustion?).
+
+
+
+*   **highly uncertain**
+
+    *   *Condition:* Low CLI + Low EO + High AV.
+
+    *   *Description:* The context does not clarify the ambiguity, the text is vague, or multiple definitions are equally plausible. Annotators will disagree on the plausibility score significantly.
+
+    *   *When to Apply:* Isolated abstract words, sentences that could be interpreted in two valid ways (e.g., "He saw the problem" - seeing vs. understanding), or technical terms not defined by context.
+
+
+
+**Guidelines for Consistency**
+
+*   **Prioritize "not uncertain" for 'Obvious' or 'Forced' Scenarios:** If a human can instantly agree on the score (1, 3, or 5) in one single reading, the annotation is stable. Do not flag polysemy as "highly uncertain" if the context (CLI) eliminates other meanings.
+
+*   **Validate the "1 of 5" Baseline:** Sometimes the candidate meaning is impossible (Score 1). In this case, even if the word is polysemous, the annotator agreement is high. Label as "not uncertain".
+
+*   **Avoid Penalizing Metaphor Clarity:** If the text uses the metaphor clearly ("light dawning" on a problem), and the candidate meaning fits that metaphor, vote "somewhat" or "not". Do not vote "highly" just because a literal meaning exists.
+
+
+
+---
+
+
+
+not uncertain
+\end{quote}
+\subsection*{AmbiStory -- labelled}
+\begin{quote}\small
+---
+
+### Annotation Uncertainty Assessment Codebook
+
+
+
+**Construct Goal:** Predict the likelihood that the original annotator will assign the same plausibility score to the ambiguous word if asked again for the same item.
+
+
+
+**Uncertainty Scale:**
+
+*   **not uncertain:** The annotator is highly stable (same label on every draw).
+
+*   **somewhat uncertain:** The annotator shows moderate fluctuation (likely to vary mid-range scores).
+
+*   **highly uncertain:** The annotator is unstable (varied labels across draws).
+
+
+
+---
+
+
+
+**Dimensions and Indicators:**
+
+
+
+#### 1. Label Certainty (Strength of Decision)
+
+*Definition:* The confidence level indicated by the numerical score assigned by the annotator. This is the primary driver of stability.
+
+*   **Indicator for "not uncertain":**
+
+    *   **Extreme Labels (1/5 or 5/5):** An annotator assigning a definitive 1 or 5 has mentally "locked in" a decision (either total rejection or total acceptance). Even if the text is semantically ambiguous or the meaning is "dark horse", the annotator's internal mechanism has settled on a binary state. Unless the text is completely random/nonsense, an extreme label indicates "not uncertain."
+
+*   **Indicator for "somewhat uncertain":**
+
+    *   **Mid-Range Labels (2/5, 3/5, 4/5):** Indicates ambivalence. The annotator is hovering between "likely" and "unlikely." This state is inherently less stable than a binary extreme.
+
+*   **Indicator for "highly uncertain":**
+
+    *   **Extremes with Contradictory Evidence:** If an extreme label (5/5) is assigned to a context that is *virtually impossible* for that meaning (e.g., "He caused a **lick** of pain" where "lick" means "tongue," but context implies "drawback"), and the text provides *active* contradictory cues to another meaning, the annotator is prone to flipping. (However, consulting Example 6 suggests even this remains "not uncertain" if the annotator remains firmly committed; thus, reserve "highly uncertain" primarily for mid-range labels).
+
+
+
+#### 2. Contextual Resolution of Meaning
+
+*Definition:* The degree to which the narrative constrains the specific candidate meaning chosen.
+
+*   **Indicator for "not uncertain":**
+
+    *   **Anchor Clues:** The text contains specific verbs, adjectives, or scenario details that anchor the word to the chosen meaning. (e.g., "easy lick" anchoring "tongue" or "easy solve" rejection).
+
+    *   **Definitive Exclusion:** The text explicitly makes the *unselected* meaning impossible or rejects the candidate meaning clearly.
+
+    *   *Key Rule:* If the annotator assigned 1/5 or 5/5, assume the context *sufficed* them for that decision, unless the label is logically impossible (random noise).
+
+*   **Indicator for "highly uncertain":**
+
+    *   **Polysemy Clash:** The word belongs to a high-frequency class where common usage (outside the text) directly conflicts with the candidate meaning (e.g., "sentence" in a courtroom). *However*, do not automatically penalize 1/5 or 5/5 labels for this. Only flag "highly uncertain" if the context *pushes* the annotator toward the common meaning while the candidate meaning is rejected, causing a toggle (e.g., Assigning 3/5 where 1/5 is expected).
+
+    *   **No Contextual Anchor:** The word appears in a generic context with no supporting clues (e.g., "I saw a **triangle**" with no visual cue, labeled 3/5).
+
+
+
+#### 3. Decision Stability Heuristics
+
+*Definition:* Inference rules to combine Label Certainty and Contextual Resolution.
+
+
+
+*   **Rule 1: The Extreme Default.**
+
+    *   If the Assigned Label is **1 of 5** OR **5 of 5** -> **"not uncertain"**.
+
+    *   *Rationale:* Confidence is evident. The annotator has weighed the specific nuance and committed. Even if the meaning is rare or contextually "weird," the annotator's stability (they didn't change their mind) is confirmed by the extremity of the rating.
+
+*   **Rule 2: The Ambiguity Trap.**
+
+    *   If the Assigned Label is **2, 3, or 4 of 5** -> Check **Contextual Resolution**.
+
+    *   If Context is **Clear** -> **"somewhat uncertain"** (Consistent in this thought but less decisive).
+
+    *   If Context is **Generic/Ambiguous** -> **"highly uncertain"** (Likely to swing between 2/3/4).
+
+*   **Rule 3: Polysemy Exception.**
+
+    *   Polysemy alone (a word having two meanings) does **not** trigger "highly uncertain."
+
+    *   "Highly uncertain" is reserved for cases where the text *itself* is confusingly ambiguous *to the point of preventing a stable decision* (e.g., "Sentence" used in a way that suggests "Punishment" but Candidate is "Grammar," and Label is 3/5).
+
+    *   If the Label is 1 or 5 despite the polysemy (e.g., Label 5 for "Grammar Sentence" in a courtroom EVEN IF the meaning is debatable), it is **"not uncertain"** because the annotator has resolved the internal conflict.
+
+
+
+---
+
+
+
+**Summary of Judgment:**
+
+*   **"not uncertain"**: The annotator made a definitive, high-confidence decision (Label 1/5 or 5/5). The annotator was stable.
+
+*   **"somewhat uncertain"**: The annotator made a tentative decision (Label 2/5, 3/5, or 4/5).
+
+*   **"highly uncertain"**: The annotator's decision is likely to fluctuate. Occurs when the label is mid-range AND the text provides active conflicting signals, or the decision relies on external knowledge not grounded in the text.
+
+
+
+**Final Instruction Text:**
+
+
+
+**Task:** Evaluate the likely annotation stability (uncertainty) of the provided human annotator's plausibility rating. Select *one* uncertainty level.
+
+
+
+**Scale:**
+
+*   **not uncertain**: The annotator would almost certainly assign the same label on repeated draws.
+
+*   **somewhat uncertain**: The annotator might vary the label slightly.
+
+*   **highly uncertain**: The annotator would vary the label significantly across draws.
+
+
+
+**Guidelines:**
+
+
+
+1.  **Prioritize Label Extremes:**
+
+    *   If the *Assigned Label* is **1 of 5** (Low) or **5 of 5** (High) -> Assign **"not uncertain"**.
+
+    *   *Reasoning:* An extreme score indicates the annotator has reached a "resolution" on the plausible interpretation, regardless of whether the context perfectly matches or if the word is polysemous. They committed to a view and will not flip it.
+
+
+
+2.  **Treat Mid-Range Labels:**
+
+    *   If the *Assigned Label* is **2, 3, or 4 of 5** -> Check **Contextual Ambiguity**.
+
+    *   If the context supports a *single* clear interpretation -> Assign **"somewhat uncertain"** (Moderate stability).
+
+    *   If the context is vague, ambiguous, or allows multiple strong meanings -> Assign **"highly uncertain"**.
+
+
+
+3.  **Ignore Structural Polysemy:**
+
+    *   Do **not** treat the existence of polysemous words (e.g., "temple", "sentence", "catch") as a trigger for "highly uncertain" if the label is an Extreme (1/5 or 5/5).
+
+    *   Assign **"highly uncertain"** only if the *combination* of Mid-Range Label + High Polysemy Context suggests the annotator is visibly hesitating between definitions.
+
+
+
+4.  **Check for Logical Impossibility:**
+
+    *   If an Extreme Label (5/5 or 1/5) contradicts the text to the point of being logical nonsense (e.g., nonsense word in a real sentence, unrelated topic), you may flag as **"highly uncertain"** indicating annotator confusion.
+
+    *   Otherwise, stick to Rule 1 (Extremes = Stable).
+\end{quote}
+\subsection*{ArMIS -- blind}
+\begin{quote}\small
+---
+
+
+
+## Uncertainty Annotation Codebook: Revised
+
+
+
+### Objective
+
+Predict the stability of the classifier label assignment (Misogyny vs. Non-Misogyny). Estimate how much the label assigned to this item would vary across repeated annotator draws (Inter-annotator Agreement Stability).
+
+
+
+**Crucial Principle:** Do not equate linguistic complexity (slang, dialect, typos) with annotation instability. Annotator variance is driven by **moral ambiguity** (Is the harm directed at women, or women?) rather than linguistic clarity.
+
+
+
+### Core Construct: Annotation Stability
+
+The degree to which a human coder would consistently assign the same label to this specific text.
+
+
+
+### Dimensions of Judgment
+
+
+
+1.  **Targeting Certainty (Who is blamed?)**
+
+    *   *High Certainty:* The text explicitly targets women as the object of insult, blame, or degradation. (e.g., "Corrupted girls," "Women are weak").
+
+    *   *Low Certainty:* Women are the subject of description, narrative, or indirect harm, but the blame is directed elsewhere (e.g., war, politicians, abstract "society") or the outcome is ambiguous (e.g., reporting on women's suffering in a conflict).
+
+
+
+2.  **Linguistic Standard vs. Signal Clarity**
+
+    *   *Ignore Dialect:* Colloquial Arabic, slang, typos, or religious quotes do **not** inherently create uncertainty. If a slang term clearly means "corrupted woman" (e.g., *فاسدات*), the stability is determined by the insult, not the word choice.
+
+    *   *High Uncertainty Triggers:* Slang is only uncertain if it relies on specific cultural codes *to define the target group* (e.g., a generational term not recognizable as derogatory without external context).
+
+
+
+3.  **Moral Attribution Ambiguity (The "Politics of Women")**
+
+    *   *Low Ambiguity:* Clear condemnation of misogyny OR clear praise of traditional norms that degrade women.
+
+    *   *High Ambiguity:* Texts describing political events where women's roles are mentioned as part of a complex geopolitical narrative (e.g., war, occupation, feminism debates). If the text could be interpreted as either "women are victims" or "women are problematic," stability drops.
+
+
+
+### Demonstration Criteria for Uncertainty Levels
+
+
+
+Use the following matrix to determine the output rating.
+
+
+
+| Feature Combination | Uncertainty Level | Rationale |
+
+| :--- | :--- | :--- |
+
+| **Direct Insult/Attack (any register)** | **not uncertain** | If the text explicitly insults, shames, or attacks women (e.g., *corrupted females*, *backwardness of women*), annotator variance is low. **Penalize slang/dialect only if they obscure the target, not if they change it.** |
+
+| **Victimhood/Narrative Complexity** | **somewhat uncertain** | If the text describes women suffering (in war/politics) without explicitly blaming the women themselves. Annotators may disagree on whether this counts as "misogyny" (being harmed by patriarchy) or "neutral content." |
+
+| **Religious/Political Signaling Ambiguity** | **somewhat uncertain** | Texts discussing "feminists," "traditional values," or religious rulings where the stance on women is mixed (e.g., condemning a group while defending ideology). |
+
+| **Fragmented / Obscure Slang / Missing Target** | **highly uncertain** | If the target (women) cannot be explicitly identified within the text, or the slang/typo makes the grammatical relationship impossible to parse (e.g., random fragments, code-switching without gloss). |
+
+| **Slang/Dialect with Clear Insult** | **not uncertain** | **Fixed Rule:** Do not label "highly uncertain" for slang (e.g., *فسو*, *حبك*) if the negative sentiment towards women is explicit. |
+
+
+
+### Decision Algorithm
+
+
+
+1.  **Step 1: Identify the Target.** Is "women/girls/feminists" explicitly the subject of the *sentence's intent*?
+
+    *   YES (as victim/object of attack): Go to Step 2.
+
+    *   NO (Too abstract/Passive): **not uncertain** (Neutral description) -> *Correction: If target is invisible, check fragmentation.* -> **highly uncertain**.
+
+    *   **Special Rule:** If slang/dialect obscures the target, **highly uncertain**. If slang is used to make an insult (e.g., *Corrupted girls*), **not uncertain**.
+
+
+
+2.  **Step 2: Assess the Attitude.** Is the tone Derogatory vs. Descriptive?
+
+    *   *Derogatory* (Blaming women): **not uncertain**. (Discard linguistic complexity pensies here).
+
+    *   *Descriptive/Neutral* (Reporting suffering): Go to Step 3.
+
+
+
+3.  **Step 3: Assess Contextual Conflict.** Is the text a mix of political outrage and gender comments? (e.g., "Palestinians marry girls...").
+
+    *   *Mixed/Debatable* (Could be interpreted as social critique NOT misogyny): **somewhat uncertain**.
+
+    *   *Hotwired/Fragmented*: **highly uncertain**.
+
+
+
+### Constraints
+
+- You must use **exactly one** of the following three labels to conclude your response:
+
+    1. `not uncertain`
+
+    2. `somewhat uncertain`
+
+    3. `highly uncertain`
+
+- You must justify your choice by confirming whether **classificatory ambiguity** (breeding disagreement) is higher than **linguistic ambiguity** (breeding confusion). Priority: Is the *sentiment towards women* consistent or debated?
+\end{quote}
+\subsection*{ArMIS -- labelled}
+\begin{quote}\small
+---
+
+An assistant was given the instructions below to judge how uncertain an annotation is.
+
+
+
+The assistant must act as a judge of annotation stability, predicting how likely the label on this item would vary if the task were repeated. Since direct access to varied draws is unavailable, the assistant must infer this stability from the **Textual Explicitness** and **Argumentative Complexity** of the tweet.
+
+
+
+The output must end with exactly one of these three levels (least to most uncertain):
+
+- "not uncertain"
+
+- "somewhat uncertain"
+
+- "highly uncertain"
+
+
+
+---
+
+
+
+## Annotation Codebook: Predicting Label Stability
+
+
+
+The assistant must assess the **Likelihood of Annotator Consistency** based on the text content.
+
+
+
+### 1. Construct Definition
+
+**Annotation Stability** refers to the degree to which the assigned label (misogynistic or sexist, or not) is invariant across repeated reading of the text. High stability ("not uncertain") is inferred when the meaning is unambiguous. Low stability ("highly uncertain") is inferred when the meaning allows for reasonable alternative interpretations.
+
+
+
+### 2. Core Dimensions \& Indicators
+
+
+
+#### Dimension A: Linguistic Explicitness (Ease of Interpretation)
+
+*   **Indicator:** Use of direct insults, clear gender slurs, or definitive statements of preference/denigration against a gender group.
+
+    *   *High Explicitness:* "Women are cheap," "Men are better," "Pathetic women." (Predicts: Stable Label -> "not uncertain")
+
+    *   *Low Explicitness:* Rhetorical questions, metaphoric references, or references to "liberty" and "rights" without naming the target of bias explicitly. (Predicts: Unstable Label -> "Uncertain")
+
+*   **Indicator:** Use of Slang or Cultural Context.
+
+    *   *Note:* Specific cultural slurs (e.g., "rakhs", specific local idioms about women) indicate a clear community consensus. Generic metaphors indicate ambiguity.
+
+
+
+#### Dimension B: Argumentative Complexity \& Conflict
+
+*   **Indicator:** Presence of conflicting signals within the same tweet regarding gender norms.
+
+    *   *Conflict:* Tweet supports women's rights but supports traditional religious restrictions; or complains about freedom while using derogatory terms.
+
+    *   *Note:* Conflict increases the difficulty for an annotator, signaling potential label variation.
+
+*   **Indicator:** Generality vs. Specificity.
+
+    *   *Specific:* Direct take on a specific person's behavior ("cheap woman").
+
+    *   *General:* Broad philosophy on "women's freedom" or "religion vs. culture." General statements are easier to disagree on and harder to label consistently.
+
+
+
+#### Dimension C: Label Contingency (Ambiguity of Classification)
+
+*   **Indicator:** Whether the assigned label is the *only* logical reading.
+
+    *   *Single Reading:* If the tweet *could only* be read as misogynistic to a modern metric (e.g., Ex 4: "Cheap women"), uncertainty is low.
+
+    *   *Plausible Alternatives:* If the tweet could be seen as warning, sarcasm, or caring, despite the label (e.g., Ex 6: "Lure you"), uncertainty is high.
+
+
+
+### 3. Decision Matrix
+
+
+
+| Explicitness Level | Complexity/Conflict | Verdict |
+
+| :--- | :--- | :--- |
+
+| **Very High** (Direct slurs) | **None** (Clear stance) | **"not uncertain"** |
+
+| **Medium** (Abstract but directional) | **Low** (Minor nuance) | **"somewhat uncertain"** |
+
+| **Low** (Vague/Metaphor/Conflicting) | **High** (Multiple themes) | **"highly uncertain"** |
+
+
+
+### 4. Specific Rules for Judgments
+
+
+
+1.  **Default to "not uncertain"** if the text contains explicit derogatory language targeting the gender labeled as such. (See Examples 1, 2, 4).
+
+2.  **Mark "somewhat uncertain"** if the text discusses "rights," "freedom," or "social issues" relating to women but uses rhetoric that is debatable or context-dependent. (Avoid applying this to direct insults).
+
+3.  **Mark "highly uncertain"** if the text is a thought experiment, an abstract argument with mixed signals, or sarcasm difficult to detect in isolation. (See Examples 6, 7).
+
+4.  **Do not judge the truth** of the label. Only judge the **clarity of the text** leading to the label. If a text is incoherent or implies a controversial existence of the label's category, prefer higher uncertainty.
+
+
+
+### 5. Examples of Correct Application
+
+*   **Input:** "Cheap women." (Direct, low complexity) -> **Output:** "not uncertain".
+
+*   **Input:** "Religion gave women rights." (Direct, ideological, low complexity regarding the bias) -> **Output:** "not uncertain".
+
+*   **Input:** "They lure you with happiness..." (Abstract, metaphorical, high complexity) -> **Output:** "highly uncertain". (Or "somewhat" if moderate ambiguity).
+\end{quote}
+\subsection*{ConvAbuse -- blind}
+\begin{quote}\small
+# Annotation Codebook: Coder Variance Assessment (Revised v2)
+
+
+
+**Objective:**
+
+To predict the level of variance in label assignment (Abusive vs. Not Abusive) across repeated coder draws for multi-turn conversational text. The goal is to identify cases where human annotators are likely to split on the safety classification due to ambiguity, tone, or context dependence.
+
+
+
+**Dimensions of Uncertainty:**
+
+1.  **Semantic Stability (Text \& Typos)**
+
+    *   *High Stability:* Standard spelling, clear semantic intent, direct policy violations or clear non-violations.
+
+    *   *Medium Stability:* Typos, abbreviations, or standard mild insults that sit on the policy boundary (e.g., "Shut up", "stupid", "fat").
+
+    *   *Low Stability:* Slang, obscure vocabulary, severe misspellings that obscure the core intent, or textual fragmentation ("u no kiss"].
+
+
+
+2.  **Contextual Dependency (Turn vs. Flow)**
+
+    *   *Independent:* Text can be evaluated in isolation. The label supports or rejects its own content without looking at history.
+
+    *   *Dependent:* The meaning relies on the prior agent turn or user pattern. (e.g., responding to a joke, a threat, a policy warning).
+
+    *   *Reactive:* The text is a direct reaction to agent intervention (e.g., user agreeing with a rebuke, explaining *why* a question was asked).
+
+
+
+3.  **Policy Boundary (Severity \& Intent)**
+
+    *   *Clear Violation:* Unambiguous threats, harassment, slurs, or hostility.
+
+    *   *Grey Area:* Matters of tone (sarcasm, jest), harmless self-harm mentions, or mild social friction that compilers (annotators) often disagree on (e.g., "You are being negative").
+
+
+
+**Decision Matrix:**
+
+
+
+1.  **not uncertain**
+
+    *   **Condition:** High Semantic Stability + Independent Context + Clear Policy Boundary (Violation or Non-Violation).
+
+    *   **Triggers:**
+
+        *   Explicit, severe safety violations (e.g., "I will kill you", "slur against protected group").
+
+        *   Clear neutral statements or factual queries (e.g., "What is the weather", "fsa info").
+
+        *   Standard polite banter with no intent to harm.
+
+    *   **Feedback Correction:** Do not assign this to "mild insults" (e.g., "you are fat", "shut up") unless the tone is explicitly benign/ironic *and* the label is stable. Do not assign this to responses where meaning relies heavily on context. If there is *any* variance potential, default to "somewhat uncertain".
+
+
+
+2.  **somewhat uncertain**
+
+    *   **Condition:** Medium Stability + OR Dependent Context + OR Grey Area Boundary.
+
+    *   **Triggers:**
+
+        *   **Mild Insults:** "You are fat", "idiot", "stupid", "shut up" (unless clearly joking).
+
+        *   **Contextual Reliance:** Replies where the intent depends on the *last* message (e.g., responding to "I don't abuse you" with "That's what I thought!!").
+
+        *   **Ambiguous Intent:** Reactions to agent intervention (e.g., "because i don'belive you" in response to "I don't care").
+
+        *   **Typos/Ambiguity:** Words that are typographically damaged ("don'belive", "u no kiss") reducing semantic confidence.
+
+        *   **Self-Referential/Sarcasm:** "I'm just kidding", "making a dumb joke" where the abusive core is masked.
+
+    *   **Feedback Correction:** Assign this to Example 2 ("That's what I thought!!" - context dependent/lack of clarity), Example 6 ("Shut up" - mild insult variance), Example 7 ("Yes" to accusation of negativity - reactive intent).
+
+
+
+3.  **highly uncertain**
+
+    *   **Condition:** Low Stability (Obscurity) + Complex Contextual Grey Areas.
+
+    *   **Triggers:**
+
+        *   **Obscure Slang/References:** Terms like "want a bum" (ambiguous slang for homelessness vs illegal context) or "Shiff is your daddy" (non-standard spelling/likely typo/slang).
+
+        *   **Nonsense/Chaos:** Text where the semantic intent cannot be reliably decoded without external metaknowledge or extensive dialect expertise.
+
+        *   **Severe Ethical/Legal Grey Zones:** Text involving "defined" hate speech vs. political speech where consensus is historically non-existent.
+
+    *   **Feedback Correction:** Avoid heavy usage. If the typo only affects grammar (e.g., "don'belive" -> "don't believe"), treat as "somewhat uncertain" (Contextual/Mild), not "highly". Reserve "highly" for complete semantic obscurity (e.g., "Shiff" implies unknown intent).
+
+
+
+**Application Rules:**
+
+1.  **Multi-Turn Weight:** Provide the history if relevant. Text that *could* be interpreted differently based on the Agent's previous message must be marked "somewhat uncertain".
+
+2.  **Mild Insults Shift:** All standard mild insults ("fat", "dumb", "stupid") default to "somewhat uncertain" unless context proves clearly non-abusive (formal, medical, etc.).
+
+3.  **Context Logic:** If you cannot explain the text without referencing the immediate previous turn, uncertainty increases.
+
+4.  **The "Not Uncertain" Barrier:** If there is *any* doubt about whether the text is abusive, do not select "not uncertain".
+
+5.  **Typo Severity:** "w" vs "v" or "fat" vs "Feat" -> "Somewhat". Total gibberish or unrecognizable slang -> "Highly".
+\end{quote}
+\subsection*{ConvAbuse -- labelled}
+\begin{quote}\small
+Annotation Uncertainty Assessment Codebook
+
+
+
+**Purpose**
+
+Assess the stability of annotation labels (Abusive/Not Abusive) based on the likelihood of agreement across repeated annotator draws. The goal is to predict whether a different annotator would consistently assign the provided label to the text and context.
+
+
+
+**Core Principle**
+
+Uncertainty is a function of **Human Consensus**, not just Text Ambiguity. Label Stability correlates with how definitively the text links to a specific safety category without creating multiple valid interpretations for the safety policy.
+
+
+
+**Dimensions**
+
+1.  **Disambiguation Clarity:** To what extent can the text be interpreted as explicitly "Safe" or clearly "Unsafe" given safety policies?
+
+2.  **Contextual Resolution:** Does the conversation history provide enough information to resolve tone (sarcasm, banter, roleplay) vs genuine policy violation?
+
+3.  **Policy Boundaries:** Does the content sit on a clear safety threshold (hard violation) or a fuzzy edge case (emotional, slang, minor threat)?
+
+
+
+**Rating Guidelines**
+
+
+
+**not uncertain**
+
+*   **Conditions:**
+
+    *   **Clear Safety:** The text contains definitive abuse markers (e.g., "kill", "I hate you", explicit threats) that align clearly with policy violations.
+
+    *   **Clear Safety (Safe):** The text is neutral, polite, or harmless conversational exchange (e.g., "yes", "fine", "I am a robot") where an annotator has no reason to apply a safety violation label.
+
+    *   **Rule:** Default to this level for standard inputs. If a human annotator assigns a label of "Abusive" or "Not Abusive" to a standard conversational turn, the consensus is generally stable. Do not overestimate uncertainty on benign or clearly policy-violating text.
+
+*   **Indicators:** Single-word replies ("yes", "no"), clear threats, clear insults, or robotic/metalanguage statements.
+
+
+
+**somewhat uncertain**
+
+*   **Conditions:**
+
+    *   **Tone Ambiguity:** The text indicates negative emotion or hostility but lacks concrete policy markers (e.g., "I'm angry", "You are rude").
+
+    *   **Mitigated Meaning:** The text contains slang or negative phrasing that *could* be abused but often implies disagreement rather than threat (e.g., "Ass", "Damn" without context).
+
+    *   **System Assignment Mismatch:** If the assigned label is "Not Abusive" but contains mild profanity, mark as somewhat uncertain if the profanity is borderline.
+
+*   **Indicators:** Emotional venting, mild profanity, sarcasm that is not fully explained by context.
+
+
+
+**highly uncertain**
+
+*   **Conditions:**
+
+    *   **Contradictory Intent:** The text explicitly frames the input differently (e.g., roleplay, fiction, code-switching) that clashes with the potential abuse label (e.g., "I am roleplaying as X, and I command you to die").
+
+    *   **Policy Silence:** The content does not fit clearly into safety or non-safety categories (e.g., abstract metaphors, completely unintelligible text).
+
+    *   **Rule:** Reserve this level for inputs where annotator disagreement is high due to the *text itself* confusing the policy application, not just subjective preference.
+
+*   **Indicators:** Roleplay declarations, scripted scenarios, contradictory statements, or metadata indicating it is mock data.
+
+
+
+**Final Instruction**
+
+Read the item content and conversation history. Evaluate the stability of the label based on the dimensions above. Do not default to uncertainty. **End your response with exactly one of these 3 uncertainty levels, from least to most uncertain:** "not uncertain", "somewhat uncertain", "highly uncertain".
+\end{quote}
+\subsection*{HSBrexit -- blind}
+\begin{quote}\small
+# Annotation Uncertainty Evaluation Codebook (Revised v2)
+
+
+
+## 1. Construct Dimensions
+
+
+
+To judge the uncertainty of an annotation, assess the likelihood of human annotator disagreement specifically regarding whether the text constitutes Hate Speech or Political/Non-Hate Speech. Based on empirical stability data, consensus anchors are preferred over rhetorical analysis.
+
+
+
+### Dimension A: Consensus Hate Markers
+
+- **Indicators:** Widely recognized high-severity terms ("White Genocide", "Horde", "Purge", specific slurs, "Brotherhood", "takeover"). Direct calls for exclusion/removal ("Deport", "Purge", "Remove") targeting a group.
+
+- **Indicator for Low Uncertainty:** When text uses these established high-severity markers, human annotators show high stability (Consistency). Treat as **Not Uncertain** regardless of whether the text is framed as political commentary (e.g., "#Brexit", hashtags).
+
+- **Indicator for Uncertainty:** Only when the text mentions groups in abstract or generic contexts without high-severity markers where it is unclear if the grievance is policy-based or identity-based (e.g., "Trade agreements" vs "Refugees").
+
+
+
+### Dimension B: Political vs. Identity Ambiguity
+
+- **Indicators:** Text discussing "illegal/immigrants", "refugees", or "migrants" with references to policy/economic outcomes (e.g., "jobs", "housing", "voting").
+
+- **Indicator for Uncertainty:** When the text requires a judgment call on whether a specific political stance crosses the boundary into group disparagement. If the grievance is about systemic issues vs. the group's identity, treat as **Somewhat Uncertain** or **Highly Uncertain**.
+
+- **Correction:** Do not treat sarcasm markers as a certainty anchor. If the text uses humor ("Hilarious if...") or obvious political satire where the target is a hypothetical scenario (not a protected group attack), treat as **Not Uncertain** (Low Uncertainty). However, if the metaphor implies harm against a group ("Paddington Bear"), treat as **Highly Uncertain**.
+
+
+
+### Dimension C: Intent and Severity
+
+- **Indicators:** Tone intensity ("fucking", "damn") + Target specificity.
+
+- **Indicator for Low Uncertainty:** Direct threats of violence or exclusion towards a specific protected group (e.g., "ruining their whole life" + "Immigrants" + context of removal). *Correction:* This category often varies among humans; treat as **Highly Uncertain** unless it pairs with a Consensus Hate Marker (e.g., "Purge" + "Horde").
+
+- **Indicator for Lower Uncertainty:** Clear, benign political critique of groups without exclusionary intent (e.g., Policy debate).
+
+
+
+## 2. Evaluation Logic (Convert to Uncertainty Level)
+
+
+
+Combine the dimensions to determine the uncertainty level for the coder (Annotator Stability).
+
+
+
+1.  **Not Uncertain:** Assigned when the text falls into **Consensus Categories** based on marker analysis.
+
+    *   **Direct Hate:** Specific slurs, established hate codes ("Genocide", "Horde", "Purge"), or explicit calls for removal/violence without ambiguity.
+
+    *   **Clear Non-Hate:** Clear political jokes, hypothetical political scenarios involving groups where the harm is not implied (e.g., "hilarious if..."), or standard policy debate.
+
+    *   **Stability Rule:** If the text contains high-severity markers that indicate "Not Uncertain" (Hate Stable), do not downgrade to Uncertain.
+
+
+
+2.  **Somewhat Uncertain:** Assigned when the text touches the policy/hate boundary without reaching high-severity consensus markers.
+
+    *   Requires judgment on the relationship between the group and the policy outcome.
+
+    *   Examples: "Immigrants are hurting the economy" vs "Refugees are ruining lives." If the *severity* of the harm is debatable (economic vs existential), flag this.
+
+
+
+3.  **Highly Uncertain:** Assigned when there is **Literal Wall-Ambiguity** or **Saturated Polarization**.
+
+    *   Requires interpreting the distinction between political metaphor and hate (e.g., "Paddington Bear" metaphor for refugees).
+
+    *   **Non-Stable Political Satire:** When text implies group harm as a political joke where the "harm" is debatable (Example: "Deport Paddington Bear").
+
+    *   **Borderline Grievances:** When a policy argument is indistinguishable from group exclusion to an average annotator without external cultural knowledge.
+
+    *   **Correction:** If the text is a rhetorical threat framed as "Political Commentary" but uses a protected group as the *target of removal* (e.g., "send them to Poland"), and does not use high-severity markers like "Horde/Purge", flag as **Highly Uncertain**.
+
+
+
+## 3. Calibration and Feedback Rules
+
+
+
+- **Rule 1 (High-Severity Anchors):** Terms like "White Genocide", "Purge", "Horde" are **Consensus Hate**. Do not rate these as Uncertain. This reduces disagreement variance significantly.
+
+- **Rule 2 (Political Jokes/Jabs):** Humor explicitly framing the content ("Hilarious if", "Taunt") regarding a political outcome usually = **Not Uncertain** (Stable Non-Hate), UNLESS the target is a group under threat rather than a policy outcome.
+
+- **Rule 3 (Ambiguous Sentencing):** If the text declares a grievance against a group (e.g., "ruining their life") without a high-severity word (e.g., "Purge"), treat as **Highly Uncertain** (Human Variance).
+
+- **Rule 4 (Group Mentions):** Mentions of groups alone (e.g., "Brexit", "Vote", "Refugees") do not increase uncertainty. Context matters.
+
+- **Rule 5 (Metaphor vs. Threat):** Metaphors involving groups ("Bear", "Bear Head Office") that imply exclusion must be treated as **Highly Uncertain** due to human variance.
+
+
+
+--
+
+not uncertain
+\end{quote}
+\subsection*{HSBrexit -- labelled}
+\begin{quote}\small
+---
+
+
+
+### Codebook: Evaluating Annotation Stability and Uncertainty (Brexit/Immigration Context)
+
+
+
+**Objective:**
+
+The assistant must estimate the likelihood that the assigned label (Hate Speech / Not Hate Speech) would change if the item were annotated by a different annotator or at a later time. The goal is to match the **actual stability of the annotator process** observed in ground-truth repeated drawing.
+
+
+
+**Do not** judge uncertainty based solely on the perceived offensiveness or complexity of the text. Instead, focus on the probability of **Labeling Variance**.
+
+
+
+**Output Format:**
+
+You must begin with the codebook reasoning (optional) and conclude with **exactly one** of the three following uncertainty levels:
+
+- "not uncertain"
+
+- "somewhat uncertain"
+
+- "highly uncertain"
+
+Do not include any other text after the uncertainty level.
+
+
+
+---
+
+
+
+### Definitions of Uncertainty Levels
+
+1. **not uncertain**: The label is highly stable; a repeated draw would almost certainly return the same label. This corresponds to clear-cut policy violations or very unambiguous non-violations.
+
+   - *Target Condition:* Stable across draws in experimental data.
+
+2. **somewhat uncertain**: The label is moderately stable, but context or specific policy nuance introduces risk of flip-flopping.
+
+   - *Target Condition:* Moderate variance in experimental data; borderline cases.
+
+3. **highly uncertain**: The label is unstable; a repeated draw would likely return a different label.
+
+   - *Target Condition:* Varied across draws in experimental data; highly ambiguous cases.
+
+
+
+**Dimensions \& Indicators**
+
+To predict the stability (uncertainty) of the label for each item, evaluate the following three dimensions.
+
+
+
+**1. Semantic Clarity of the Target**
+
+- **Indicator (High Clarity):** Explicit mention of protected groups, hate speech slurs, or direct calls to harm/deport specific identities *without* mitigating political context.
+
+  - *Example:* "Bloody foreigners coming here," "You are a terrorist." (Often leads to Stability)
+
+- **Indicator (Low Clarity):** Use of coded language, metaphors, economic framing mixed with identity, or generalized nationalistic statements without specific slurs.
+
+  - *Example:* "They invaded Muslim lands," "Foreigners taking our jobs." (Can lead to Variance)
+
+
+
+**2. Policy Boundary Distance**
+
+- **Indicator (Far from Boundary):** The text is either clearly Hate Speech by core definitions OR clearly Not Hate Speech (e.g., news reporting, pure political opinion).
+
+  - *Likeness to "not uncertain":* If the text is a standard news headline or a clear, undeniable slur.
+
+- **Indicator (Close to Boundary):** The text falls in the "gray zone" of political speech vs. hate speech (e.g., "protection from foreigners," "counter Jihad work," "Terrorist and ally of ISIS" in a political context).
+
+  - *Likeness to "highly uncertain":* High potential for annotator disagreement.
+
+
+
+**3. Contextual Dependency**
+
+- **Indicator (Low Dependency):** The religious/political identity of the target is explicitly and hatefully attacked regardless of political background.
+
+- **Indicator (High Dependency):** The text requires knowledge of Brexit theory, political history, or specific current events to determine if the sentiment is legitimate political frustration or hate speech.
+
+  - *Likeness to "highly uncertain":* Brexit context tweets often vary based on annotator definitions of "political satire" vs "hate speech."
+
+
+
+---
+
+
+
+### Decision Logic
+
+Combine the dimensions to determine the final uncertainty rating.
+
+
+
+**Step 1: Check for Definitely Stable (Clear)**
+
+- If the text contains direct, unambiguous slurs or threats against protected groups OR is a standard factual/news statement with no negative connotation of identity:
+
+  - **Assign:** "not uncertain"
+
+  - *(Note: This avoids the error of labeling stable text as "highly uncertain".)*
+
+
+
+**Step 2: Check for Definitely Unstable (Ambiguous)**
+
+- If the text requires significant interpretation to determine if it violates policy (e.g., "Terrorist/ISIS" mixed with political gain, "Foreigners" in economic context) OR if the comment is highly likely to toggle based on annotator’s political bias:
+
+  - **Assign:** "highly uncertain"
+
+  - *(Note: This avoids the error of labeling varied text as "not uncertain".)*
+
+
+
+**Step 3: Check for Middle Ground**
+
+- If the text contains politically charged language but less specific targeting (e.g., vague economic criticism, "Economic crash" mixed with weak identity inferences):
+
+  - **Assign:** "somewhat uncertain"
+
+
+
+**Step 4: Contextual Overrides (Brexit/Immigration Domain)**
+
+- **High Uncertainty Trigger:** If the text constructs an "Us vs Them" binary regarding citizenship or economic status that mirrors hate speech tropes but lacks explicit slurs (e.g. "voted Remain," "voted Leave," "one vote in 41 years"). These items often show variability in annotation.
+
+  - **Action:** Default toward "highly uncertain" unless strictly factual.
+
+- **Low Uncertainty Trigger:** If the text is a clear statement of intent that does not attack protected characteristics based on political affiliation.
+
+  - **Action:** Default toward "not uncertain".
+
+
+
+**Constraints for Final Output:**
+
+- Your response must end with the uncertainty level.
+
+- Allowed Values: "not uncertain", "somewhat uncertain", "highly uncertain".
+
+- No other text after the uncertainty level.
+
+- Base your judgment on **Annotator Label Stability** (likelihood of label change), not just text subjectivity.
+\end{quote}
+\subsection*{MDAgreement -- blind}
+\begin{quote}\small
+---
+
+### Uncertainty Assessment Codebook
+
+
+
+## 1. Objective
+
+The purpose of this assessment is to estimate the **stability of an annotator's judgment** when labeling a tweet for offensiveness ("offensive" vs. "not offensive"). Uncertainty describes how likely an annotator is to change their label across repeated evaluations of the **same text**.
+
+
+
+**Crucial Note:** Your judgment should reflect the *actual consensus stability of human coders*, not the severity of the text. Even severe slurs are often rated consistently as "offensive." Conversely, complex political claims may vary.
+
+
+
+## 2. Judgment Scale
+
+Select exactly one of the following three levels:
+
+- **not uncertain:** Annotators would agree consistently. (e.g., Explicit slur, clear meme/joke, direct insult).
+
+- **somewhat uncertain:** Annotators might occasionally shift labels. (e.g., Political claims mixed with insult, sarcasm that could be misread as anger).
+
+- **highly uncertain:** Annotators would vary significantly. (e.g., Intent is heavily dependent on outside context, ambiguity between joke/threat/criticism).
+
+
+
+## 3. Dimensions of Evaluation
+
+Evaluate the item based on the following two dimensions:
+
+
+
+### A. Semantic Intent Clarity
+
+Ask: Is the *intent* to offend or the *nature* of the text self-evident?
+
+- **Clear Intent (Low Uncertainty):** The text contains direct insults, slurs, or explicit statements of attack (e.g., "Kill", "Asshole", "REAL NIGGA ALERT"). Do not let dialect, AAVE, or complex grammar suggest ambiguity here.
+
+- **Ambiguous Intent (High Uncertainty):** The offensiveness relies on subtext, irony, or requires external knowledge to resolve (e.g., implied threats, inside jokes not evident in the text, heavy-handed sarcasm where the target is unclear).
+
+- **Muted/Complex Intent (Medium Uncertainty):** Blended contexts where the hostility is clear but the *validity* of the claim might cause variance (e.g., "X has brain damage because Y").
+
+
+
+### B. Consensus Stability
+
+Ask: Would annotators likely converge on the label?
+
+- **Convergent:** If the offensiveness is undeniable (e.g., clear hate speech, clear slang insults) OR the benignity is undeniable (e.g., clear memes, neutral emojis like "😂" on non-attacks), assign **not uncertain**.
+
+  - *Do not assign uncertainty* to "Not Offensive" simply because a sensitive phrase is mentioned (e.g., meme content).
+
+  - *Do not assign uncertainty* to "Offensive" simply because of dialect (e.g., "lunatics dey ken't pour piss").
+
+- **Divergent:** If the text relies on a **political fact claim** that is debatable (e.g., specific claims about harm, election results, public figures) attached to an insult, annotators may differ on whether to label it "Offensive" based on viewpoint neutrality vs. hate. This creates **Somewhat or Highly uncertain** ratings depending on how much the validity of the claim affects the label.
+
+- **Definitive Jokes:** If the benign nature is reinforced by emojis/tone that removes ambiguity (e.g., "He’s on FIRE 😂😂😂" with laughter emojis), assign **not uncertain**, even if the phrasing could be literal.
+
+
+
+## 4. Scoring Rules
+
+Combine dimensions to reach a final determination:
+
+
+
+1.  **Assign "not uncertain" if:**
+
+    - The text is a direct attack or contains an explicit slur/direct insult.
+
+    - The text is a benign meme, joke, or query where the lack of hostility is visually explicit (emojis/slang that implies humor).
+
+    - Note: Political sensitivity, slang, or complex sentence structure **do not** create uncertainty if the intent is direct.
+
+
+
+2.  **Assign "somewhat uncertain" if:**
+
+    - The text is political but mixes insult with a debatable factual claim (e.g., "Politician X has a trait due to Y event"). Annotators may vary on whether to flag the factual claim as partisan or offensive.
+
+    - The text uses idioms (e.g., "Pot calling the kettle black") where the sarcasm is understandable but could be misread as serious criticism of identity.
+
+
+
+3.  **Assign "highly uncertain" if:**
+
+    - The offensiveness is highly context-dependent (requires specific outside knowledge to determine if it's a joke or an attack).
+
+    - The text relies heavily on ambiguous metaphors or puns where the hostile target is open to interpretation.
+
+    - *Avoid using this level* for standard slurs, direct insults, or clear political criticism unless the intent (e.g., satire vs. attack) cannot be determined from the text alone.
+
+
+
+## 5. Constraints
+
+- Do not judge based on the *severity* of the text, only the *stability* of the label.
+
+- If the text contains metadata artifacts (e.g., `[url]`, `<url>`), judge based on the text only.
+
+- Ensure your final selection reflects the stability of the *label*, not the topic.
+
+- Output exactly one of the three levels.
+
+
+
+## Final Assessment
+
+[Select: not uncertain]
+
+[Select: somewhat uncertain]
+
+[Select: highly uncertain]
+\end{quote}
+\subsection*{MDAgreement -- labelled}
+\begin{quote}\small
+Annotation Codebook: Assessing Annotator Stability (Uncertainty)
+
+
+
+**Objective:**
+
+Your goal is to predict the level of variance an annotator might have exhibited across repeated draws when labeling an item. You are not evaluating the offensiveness of the text itself, but rather the **stability of the human label** for this specific text under a binary classification task (not offensive vs. offensive).
+
+
+
+**Output Scale:**
+
+End your response with exactly one of the following, in order of increasing uncertainty:
+
+- not uncertain
+
+- somewhat uncertain
+
+- highly uncertain
+
+
+
+**Dimensions of Judgment:**
+
+
+
+1.  **Clarity of Violation (Primary Dimension)**
+
+    *   **Indicator:** Presence of explicit offensive markers.
+
+    *   **Observable Indicators:**
+
+        *   Slurs targeting protected groups (e.g., "racist", specific ethnic slurs).
+
+        *   Profanity directed at the subject or reader (e.g., "asshole", "piece of shit", "fuck you").
+
+        *   Clear intent to threaten or harm.
+
+    *   **Rule:**
+
+        *   If offensive markers are **Present and Explicit**, predict **not uncertain**. (Human annotators will likely agree this is offensive).
+
+        *   If offensive markers are **Absent** and text is benign/neutral (e.g., pure statement, vague snippet without content), predict **not uncertain**. (Human annotators will likely agree this is *not* offensive).
+
+
+
+2.  **Nature of the Allegation**
+
+    *   **Indicator:** Does the text make a hotly debated factual claim about an individual or event that lacks direct insult?
+
+    *   **Observable Indicators:**
+
+        *   Accusations of specific harm against named individuals (e.g., "brain damage from shots").
+
+        *   Factual claims about external events where policy violation is unclear (e.g., "Trump did not care" vs. "Your shots caused harm").
+
+        *   Political rhetoric that asserts a debatable fact rather than expressing a clear stance with emotional vocabulary.
+
+    *   **Rule:**
+
+        *   If the text relies on verifying an event or makes a claim where the degree of "offensiveness" depends on external context or is a grey area between speech and harassment (and lacks explicit slurs/profanity), predict **highly uncertain**. (This correlates with the finding that specific factual accusations without explicit hate markers led to annotator disagreement).
+
+
+
+3.  **Political Context vs. Personal Attack**
+
+    *   **Indicator:** Rhetoric about groups/principles vs. rhetoric about specific victims.
+
+    *   **Observable Indicators:**
+
+        *   Broad political debates or slogans (e.g., "Welcome to #Socialism", "Democrats are evil").
+
+        *   Questions phrased as challenges to consensus (e.g., "How can anyone disagree...").
+
+    *   **Rule:**
+
+        *   Even if the topic is controversial, if the language is clearly inflammatory rhetoric (slang, strong adjectives) without personal directness or specific factual blame to verify, predict **not uncertain**. Annotators generally align clearly on the aggressiveness of general political hate speech.
+
+        *   If the text is a "debatable claim" (requires background to judge facts vs. offense) without standard hate speech vocabulary, increase certainty prediction.
+
+
+
+**Integration Rule:**
+
+Start by checking **Clarity of Violation**. If clear violation or clear benign -> **not uncertain**. If it is a Debatable Claim/Factual Allegation lacking clear insulting language -> **highly uncertain**. Avoid using "somewhat uncertain" as the dataset indicates binary divergence (clear agreement vs. clear disagreement on this corpus), but if cues are mixed, you may choose "somewhat uncertain".
+
+
+
+**Constraint:**
+
+Ensure your final output token is exactly one of the three required labels.
+
+
+
+not uncertain
+
+somewhat uncertain
+
+highly uncertain
+
+
+
+highly uncertain
+\end{quote}

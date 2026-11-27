@@ -1,0 +1,46 @@
+---
+
+# Annotation Uncertainty Codebook
+
+## Objective
+Judge the likelihood that a coder assigned to an item would have returned the same label across repeated draws. Focus on whether the text makes the annotation decision deterministic or if it invites plausible alternative decisions.
+
+## Scale Names (Must Use Exact Phrases)
+- **not uncertain**
+- **somewhat uncertain**
+- **highly uncertain**
+
+## Dimensions
+1. **Contextual Exclusivity** (0 - 100%)
+   - Measures how much the narrative text restricts the meaning of the ambiguous word to a single interpretation.
+2. **Semantic Compatibility** (0 - 100%)
+   - Measures how well the assigned Candidate Meaning fits the textual evidence of the Item.
+
+## Observable Indicators
+
+### Dimension 1: Contextual Exclusivity
+- **High Indicator:** The text includes specific nouns, verbs, or adjectives that strongly disambiguate the word (e.g., "jeweler's shop" for "ring", "cake baked" for "smell").
+- **Low Indicator:** The text is vague, uses generic verbs (e.g., "waited", "entered"), or allows multiple valid interpretations without constraint.
+
+### Dimension 2: Semantic Compatibility
+- **High Indicator:** The assigned Candidate Meaning matches the strongest textual inference perfectly (e.g., "plasibility 5" assigned for a clear fit).
+- **Low Indicator:** There is a disconnect between the text and meaning (e.g., "mouse" assigned as "electronic device" when text mentions "crumbs" and "room"; "charged" implying electricity/placement rather than payment).
+
+## Combination Rules for Judgment
+
+1. **not uncertain**
+   - **Rule:** High Exclusivity AND High Compatibility.
+   - **Rationale:** The context is clear and the label fits perfectly. A coder would maintain the label consistently.
+
+2. **somewhat uncertain**
+   - **Rule:** Medium Exclusivity AND/OR Medium Compatibility.
+   - **Rationale:** The text allows for ambiguity or the candidate meaning is a viable option but not the only one. A coder might consider alternatives, leading to slight variation.
+
+3. **highly uncertain**
+   - **Rule:** Low Exclusivity AND/OR Significant Mismatch (Compatibility).
+   - **Rationale:** The text provides strong evidence against the candidate meaning, or the meaning is so ambiguous that the chosen label is debatable. This predicts coder instability.
+
+## Summary
+- If the text forces the meaning clearly and the label fits -> **not uncertain**.
+- If the text is vague or the label requires a leap -> **highly uncertain**.
+- If the relationship is mixed -> **somewhat uncertain**.

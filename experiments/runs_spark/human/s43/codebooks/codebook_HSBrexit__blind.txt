@@ -1,0 +1,54 @@
+---
+# Annotation Uncertainty Codebook
+
+## Objective
+To estimate the expected variability (uncertainty) of human annotators when assigning a binary label (Hate Speech vs. Not Hate Speech) to a given text item by predicting disagreement on the label's assignment during multi-label annotation runs.
+
+## Dimensions of Uncertainty
+
+### 1. Identity Targeting Specificity
+**Definition:** The precision of the text in identifying a protected group characteristic.
+*   **High Uncertainty Indicator:** Text explicitly names a protected identity marker (e.g., "Muslims", "African", specific race) in a way that attributes the negative trait directly to that identity.
+*   **Low Uncertainty Indicator:** Text discusses broad concepts, political concepts, or actions without anchoring them to a specific protected identity (e.g., "Immigration policy", "Brexit", "The government"). Note: Even if broad concepts are mentioned, if they lack specific identity targeting, consensus is more stable.
+
+### 2. Severity and Nature of Expression
+**Definition:** The degree to which the language moves from "political opinion" to "harful action/threat".
+*   **High Uncertainty Indicator:** Text contains explicit threats of harm, calls for exclusion, dehumanizing labels (e.g., "animals", "traitor"), or violent imagery (e.g., "drive off cliff", "exile"). These create a policy boundary dispute between "hate speech" and "dangerous speech/polarization".
+*   **Low Uncertainty Indicator:** Text uses strong political rhetoric, arguments, or critical analysis that *lacks* direct threats, dehumanization, or exclusionary commands. It may be offensive or politically charged but functions as commentary (e.g., "saying X is as daft as saying...", "Hate is the greatest emotion... migration").
+
+### 3. Political Context Ambiguity
+**Definition:** The clarity of the text's framing within a heated political debate.
+*   **High Uncertainty Indicator:** The text is framed within a context where policy definitions are actively debated (e.g., "Union of Billionaires", complex political stances) AND combines identity targeting with intensity markers.
+*   **Low Uncertainty Indicator:** The text is a neutral statement of fact, or clearly benign political satire/opinion where the policy violation does not conflict with the consensus definition.
+
+## Combination Rules for Rating
+
+The judgment of uncertainty is determined by the **Intersection of Identity Targeting** and **Severity of Expression**.
+
+### **"not uncertain"**
+*   **Condition:** The text discusses political issues or sensitive topics but **lacks specific protected identity targeting** combined with **harmful actions**. Essentially: No identity-based threats.
+*   **Criteria:**
+    *   Mentions political concepts (Brexit, Immigration, Policy) without targeting a protected group negatively.
+    *   Critically discusses a group (e.g., comparing a political concept to a group attitude) without dehumanizing or threatening that group.
+    *   Clear benign intent (e.g., "Not Hate Speech is the obvious choice").
+*   **Verdict:** Annotators will likely agree. Uncertainty is **not uncertain**.
+    *   *Example:* "White people saying #Brexit is 'racist' when #EU is institutionally racist". (Political argument vs group).
+
+### **"somewhat uncertain"**
+*   **Condition:** The text contains mild negative stereotypes or generalizations about a group **BUT** avoids immediate threats or violence.
+*   **Criteria:**
+    *   Mentions a group (e.g., "immigrants") but frames it as a statistical or social issue without "stay away/exclusion" language.
+    *   Contains negative sentiment but the link to "Hate Speech" definition is debatable only by severity, not by safety/policy.
+*   **Verdict:** Annotators may differ on the label classification due to policy nuance. Uncertainty is **somewhat uncertain**.
+    *   *Example:* Generalizations ("Christian solidarity", "border force") without specific slurs, or mild stereotypes that do not cross into dehumanization.
+
+### **"highly uncertain"**
+*   **Condition:** The text contains strong hate speech markers (dehumanization, explicit exclusion, or violence) **OR** combines a specific protected identity with an exclusionary call.
+*   **Criteria:**
+    *   Dehumanization markers (e.g., "muslim animal", "traitor") that target a group.
+    *   Direct exclusion commands (e.g., "Stay away", "Expel", "Drive off cliff").
+    *   Text that could plausibly be interpreted as either "Political Opinion" or "Hate Speech" due to the High Severity markers appearing in a Political Context.
+*   **Verdict:** Annotators will disagree on the label classification. Uncertainty is **highly uncertain**.
+    *   *Example:* "Stay the fuck away from CIVILIZED countries!" or "drive my car off a cliff."
+    *   *Example:* "loser... is muslim animal traitor".
+---

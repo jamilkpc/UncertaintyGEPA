@@ -1,0 +1,2 @@
+benchmark,condition,method,k,n_items,rho_mean,rho_sd,rho_range,items_flip,max_abs_diff,diff_ci_lo,diff_ci_hi
+AmbiStory,labelled,single_hedge,3,927,0.40594977337990734,0.02354979313015731,0.04701201498591251,0.34627831715210355,0.04701201498591251,-0.09902083823820026,0.009132628426252922
