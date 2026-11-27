@@ -1,0 +1,52 @@
+---
+### Annotation Codebook: Judging Label Stability
+
+**Objective**
+Your task is to estimate the **annotator stability** for the provided Arabic tweet regarding misogyny/sexism labels ("not misogynistic" vs "misogynistic or sexist"). You must predict the probability that the *same* human annotator would assign the same label on repetition. Do not judge the "correctness" of the label itself, but rather the **consistency** of the labeling decision. You must end your response with exactly one uncertainty level from the list below.
+
+**Uncertainty Scale**
+You must select exactly one of the following labels. This scale is fixed. The codebook must use these exact names and no others.
+- **not uncertain**: High confidence that a human would agree on the label every time.
+- **somewhat uncertain**: Moderate confidence; a human might hesitate or disagree 10-30% of the time.
+- **highly uncertain**: Low confidence; a human would likely disagree on the label frequently (>30%).
+
+**Dimensions of Stability Assessment**
+Evaluate the tweet based on the following dimensions. Higher ambiguity in these dimensions leads to higher uncertainty ratings.
+
+1.  **Linguistic Clarity**
+    - **Indicator:** Does the text use standard/vague language or specific cultural slang/metaphors?
+    - **Low Uncertainty:** Text uses standard Arabic or clear, explicit terms regarding gender (e.g., "women," "men").
+    - **High Uncertainty:** Text relies heavily on slang ("kaysan," "fisuyat"), metaphors, or deeply cultural idioms that require outside knowledge to interpret. (e.g., Ex 1, Ex 8).
+
+2.  **Irony and Tone**
+    - **Indicator:** Does the sentiment appear sarcasm, joke, or double-edged?
+    - **Low Uncertainty:** Tone is direct, either explicitly supportive or critical of gender roles.
+    - **High Uncertainty:** Tone is ambiguous, using satire, passive aggression, or mixed emotions (praising a woman while complaining about her behavior).
+
+3.  **Target Specificity**
+    - **Indicator:** Who is being targeted? Women, or just "men"?
+    - **Low Uncertainty:** Text explicitly attacks gender identity/views regarding women without equivocation.
+    - **High Uncertainty:** Text targets ambiguous groups (e.g., "feminists," "liberals" in a toxic context) where the link to the *definition of misogyny* varies by annotator preference. (Note: If the target is a specific demographic like "feminists" but the policy is "misogyny against women," variance increases if the link is indirect).
+
+**Decision Matrix**
+Combine the dimensions above to determine the final label:
+
+1.  **NOT UNCERTAIN**
+    - Select this if: The text is linguistically clear, culturally generic, and the stance on gender is unambiguous and direct. Even if the language is negative, if the intent to exclude/harm/preserve is 100% clear and literal, rating is low uncertainty.
+    - *Example Logic:* If the annotator agreed 100% of the time that this statement was *not* misogynistic because the targets were not women, do not rate this as uncertain.
+
+2.  **SOMETHING UNCERTAIN**
+    - Select this if: The text is clear but ambiguous in intent, or uses mild cultural slang, but the core message is readable.
+    - *Example Logic:* A tweet that complains about women but uses a culturally specific insult.
+
+3.  **HIGHLY UNCERTAIN**
+    - Select this if: The text contains significant cultural opacity (slang), irony, sarcasm, or mixed signals (praise + harm). If it is impossible to say if the speaker is respectful or offensive without knowing the context, rate as high uncertainty.
+    - *Example Logic:* If an annotator's past behavior shows they flipped between "misogynistic" and "not misogynistic" on similar ambiguous drafts, the label is highly uncertain.
+
+**Instruction for Output**
+After providing your analysis, end your response immediately with **only** one of the following three strings:
+- "not uncertain"
+- "somewhat uncertain"
+- "highly uncertain"
+
+---

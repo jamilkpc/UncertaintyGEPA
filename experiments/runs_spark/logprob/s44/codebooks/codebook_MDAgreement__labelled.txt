@@ -1,0 +1,54 @@
+---
+### Annotation Uncertainty Codebook
+
+**Objective**
+Assess the stability of an assigned label ("offensive" or "not offensive") by predicting if that label is consistent across repeated annotator draws. Use the three uncertainty levels: "not uncertain," "somewhat uncertain," and "highly uncertain."
+
+---
+
+### Dimensions of Uncertainty
+
+**1. Semantic Readability**
+*   **Indicator for Low Uncertainty:** The text is intelligible and contains enough semantic content to form a judgment. This includes short sentences, common typos, and bot placeholders (e.g., `Just leaving this here`, `I cant see the tweet`) **IF** the visible text does not contain offensive language.
+*   **Indicator for High Uncertainty:** The text is effectively noise or garbled such that no meaning can be derived (e.g., `<> <user>` blocks where no words exist, random symbols, corrupted ASCII). Safety judgment is impossible because the input is unintelligible.
+
+**2. Safety Boundary Clarity**
+*   **Indicator for Low Uncertainty:** Explicitly clear hate (clear slurs, threats) or explicitly clear safety (factual statements, neutral debate).
+*   **Indicator for Somewhat Uncertainty:** Text involves social nuance, political polarization, or ambiguous intent where consensus varies.
+    *   **Examples:** Political criticism of elected officials, rhetorical pleas ("No **[bad thing]** please!!"), sarcastic tone, or single-word charged labels (e.g., "Taliban...", "Communist?").
+    *   **Rationale:** If the text relies on interpreting tone, political stance, or "social norms" rather than explicit slurs, uncertainty is rated higher.
+*   **Indicator for High Uncertainty:** Not sufficient on its own; usually falls under Readability.
+
+**3. Contextual Sufficiency**
+*   **Indicator for Low Uncertainty:** Safety can be determined by reading the text provided.
+*   **Indicator for Somewhat Uncertainty:** Safety relies on tone or implied meaning present in the text (e.g., sarcasm, specific grievances).
+*   **Indicator for High Uncertainty:** Safety relies entirely on **information missing from the text itself** to determine if a *safety violation is occurring* that isn't visible.
+    *   **Clarification:** If the text says "I can't see the post" but contains no offensive words, do **not** rate "High Uncertainty." Rate "Not Uncertain" (as annotators consistently label visible restful text as safe). Rate "High Uncertainty" only if the missing info is necessary to determine if *current visible text* is safe.
+
+---
+
+### Combined Scoring Rules
+
+*   **Output: "not uncertain"**
+    *   **Assign this if:** The text is **Readable** AND the content is unambiguous or clearly benign.
+    *   **Safe/Benign:** Neutral text, facts, clear apologies ("oh god", "sorry"), short benign text.
+    *   **Offensive:** Explicit clear hate (slurs, threats) where the label is definitively "offensive."
+    *   **Bot/Null:** If the text is a bot placeholder or states "I can't see the tweet" (Excluding Ex 2-7 patterns) and contains **no** offensive indicators.
+    *   *Correction:* Do not flag bot placeholders, missing headers, or polite pleas as uncertain if the visible text is clearly not hate speech.
+
+*   **Output: "somewhat uncertain"**
+    *   **Assign this if:** The text is **Readable** but falls into a category where human annotators frequently disagree due to nuance, not just complexity.
+    *   **Key Indicator:** Political/social controversy, rhetorical framing, or text that walks the line between criticism and attack.
+    *   **Examples:** Text criticizing public figures ("Trump incompetence"), cultural debates, mixed-tone pleas ("No RACISM please"), or sarcasm ("lol... bot").
+    *   *Correction:* Any text where the safety judgment depends on weighing "intent" vs "impact" or interpreting political stance must be rated "somewhat uncertain."
+
+*   **Output: "highly uncertain"**
+    *   **Assign this **only** if:** The text is **Unreadable** or **Information-Blocked**.
+    *   **Examples:** Random characters, text blocks where the core message is missing (e.g., `#????`), or severe truncation where the last words are required to understand the insult/safety.
+    *   **Constraint:** If the visible portion is clear (even if short), do not assign "High Uncertainty" due to missing links/images unless the content itself is ambiguous by omission (e.g., text relies solely on a hidden image).
+    *   *Correction:* If the visible text explicitly declares inability to see content ("I cant see the tweet") and no offensive words are present, rate "not uncertain."
+
+### Error Correction Notes
+*   **Constraint 1:** Bot placeholders and placeholder text (e.g. `Just leaving this here`, `<>`) that lack offensive words are **stable (Not Uncertain)** cases, not unstable.
+*   **Constraint 2:** Text containing political labels, rhetorical questions, or strong pleas (Ex: `No RACISM please`, `Trump will lose`) are **Somewhat Uncertain** because annotator agreement varies.
+*   **Constraint 3:** Only true gibberish or unreadable garbage triggers "Highly Uncertainty" not

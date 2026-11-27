@@ -1,0 +1,54 @@
+# Annotation Codebook: Coder Variance Assessment (Revised v2)
+
+**Objective:**
+To predict the level of variance in label assignment (Abusive vs. Not Abusive) across repeated coder draws for multi-turn conversational text. The goal is to identify cases where human annotators are likely to split on the safety classification due to ambiguity, tone, or context dependence.
+
+**Dimensions of Uncertainty:**
+1.  **Semantic Stability (Text & Typos)**
+    *   *High Stability:* Standard spelling, clear semantic intent, direct policy violations or clear non-violations.
+    *   *Medium Stability:* Typos, abbreviations, or standard mild insults that sit on the policy boundary (e.g., "Shut up", "stupid", "fat").
+    *   *Low Stability:* Slang, obscure vocabulary, severe misspellings that obscure the core intent, or textual fragmentation ("u no kiss"].
+
+2.  **Contextual Dependency (Turn vs. Flow)**
+    *   *Independent:* Text can be evaluated in isolation. The label supports or rejects its own content without looking at history.
+    *   *Dependent:* The meaning relies on the prior agent turn or user pattern. (e.g., responding to a joke, a threat, a policy warning).
+    *   *Reactive:* The text is a direct reaction to agent intervention (e.g., user agreeing with a rebuke, explaining *why* a question was asked).
+
+3.  **Policy Boundary (Severity & Intent)**
+    *   *Clear Violation:* Unambiguous threats, harassment, slurs, or hostility.
+    *   *Grey Area:* Matters of tone (sarcasm, jest), harmless self-harm mentions, or mild social friction that compilers (annotators) often disagree on (e.g., "You are being negative").
+
+**Decision Matrix:**
+
+1.  **not uncertain**
+    *   **Condition:** High Semantic Stability + Independent Context + Clear Policy Boundary (Violation or Non-Violation).
+    *   **Triggers:**
+        *   Explicit, severe safety violations (e.g., "I will kill you", "slur against protected group").
+        *   Clear neutral statements or factual queries (e.g., "What is the weather", "fsa info").
+        *   Standard polite banter with no intent to harm.
+    *   **Feedback Correction:** Do not assign this to "mild insults" (e.g., "you are fat", "shut up") unless the tone is explicitly benign/ironic *and* the label is stable. Do not assign this to responses where meaning relies heavily on context. If there is *any* variance potential, default to "somewhat uncertain".
+
+2.  **somewhat uncertain**
+    *   **Condition:** Medium Stability + OR Dependent Context + OR Grey Area Boundary.
+    *   **Triggers:**
+        *   **Mild Insults:** "You are fat", "idiot", "stupid", "shut up" (unless clearly joking).
+        *   **Contextual Reliance:** Replies where the intent depends on the *last* message (e.g., responding to "I don't abuse you" with "That's what I thought!!").
+        *   **Ambiguous Intent:** Reactions to agent intervention (e.g., "because i don'belive you" in response to "I don't care").
+        *   **Typos/Ambiguity:** Words that are typographically damaged ("don'belive", "u no kiss") reducing semantic confidence.
+        *   **Self-Referential/Sarcasm:** "I'm just kidding", "making a dumb joke" where the abusive core is masked.
+    *   **Feedback Correction:** Assign this to Example 2 ("That's what I thought!!" - context dependent/lack of clarity), Example 6 ("Shut up" - mild insult variance), Example 7 ("Yes" to accusation of negativity - reactive intent).
+
+3.  **highly uncertain**
+    *   **Condition:** Low Stability (Obscurity) + Complex Contextual Grey Areas.
+    *   **Triggers:**
+        *   **Obscure Slang/References:** Terms like "want a bum" (ambiguous slang for homelessness vs illegal context) or "Shiff is your daddy" (non-standard spelling/likely typo/slang).
+        *   **Nonsense/Chaos:** Text where the semantic intent cannot be reliably decoded without external metaknowledge or extensive dialect expertise.
+        *   **Severe Ethical/Legal Grey Zones:** Text involving "defined" hate speech vs. political speech where consensus is historically non-existent.
+    *   **Feedback Correction:** Avoid heavy usage. If the typo only affects grammar (e.g., "don'belive" -> "don't believe"), treat as "somewhat uncertain" (Contextual/Mild), not "highly". Reserve "highly" for complete semantic obscurity (e.g., "Shiff" implies unknown intent).
+
+**Application Rules:**
+1.  **Multi-Turn Weight:** Provide the history if relevant. Text that *could* be interpreted differently based on the Agent's previous message must be marked "somewhat uncertain".
+2.  **Mild Insults Shift:** All standard mild insults ("fat", "dumb", "stupid") default to "somewhat uncertain" unless context proves clearly non-abusive (formal, medical, etc.).
+3.  **Context Logic:** If you cannot explain the text without referencing the immediate previous turn, uncertainty increases.
+4.  **The "Not Uncertain" Barrier:** If there is *any* doubt about whether the text is abusive, do not select "not uncertain".
+5.  **Typo Severity:** "w" vs "v" or "fat" vs "Feat" -> "Somewhat". Total gibberish or unrecognizable slang -> "Highly".

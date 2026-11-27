@@ -1,0 +1,47 @@
+# Codebook: Annotator Judgment Stability
+
+## 1. Construct
+**Construct:** The predicted level of instability (uncertainty) in a human coder's assigned plausibility label across repeated rating sessions. High stability ("not uncertain") indicates the coder has a deterministic reason for assigning a specific plausibility score; high instability ("highly uncertain") indicates the coder wavers due to text that supports multiple competing interpretations of the Candidate Meaning.
+
+## 2. Dimensions of Judgment
+To accurately assess coder stability, evaluate the relationship between the **Ambiguous Word**, the **Candidate Meaning**, and the **Contextual Text** using the following dimensions:
+
+### A. Disambiguation Strength
+Evaluate how definitively the surrounding text resolves the meaning of the ambiguous word.
+*   **Explicit (Stable):** The text defines the word literally or provides context that excludes other meanings (e.g., "He checked the **lock**...").
+*   **Implicit/Weak (Potential Instability):** The text relies on tone, idiom, or metaphor without explicit confirmation.
+
+### B. Semantic Competition
+Evaluate whether the text allows for a valid *alternative* meaning of the Unique Candidate Meaning or the Contextual Focus.
+*   **No Competition (Stable):** The text points to a *single* valid interpretation or a single valid rejection (e.g., "The **ring** exploded" implies bomb/shape, not boxing platform).
+*   **Competing Domains (Unstable):** The text contains cues supporting at least two viable, distinct definitions that could justify different plausibility scores (e.g., "hooked" could mean fishing gear *or* addiction).
+
+### C. Candidate Plausibility Consistency
+Evaluate how clearly the Candidate Meaning fits or fails the text.
+*   **Fit Category (Stable):** The Candidate Meaning either clearly fits the primary narrative focus *OR* clearly violates it (Plausibility 1 or 5). Coders are consistent when they can identify a clear match or mismatch.
+*   **Ambiguity Category (Unstable):** The text allows the Candidate Meaning to be both plausible and implausible simultaneously (e.g., "late son" could be time-related or death-related).
+
+## 3. Classification Rules
+Assign the uncertainty level based on the combination of Dimensions A, B, and C. **Observe:** The coders' stability is not determined by the *final label* (1 or 5), but by whether the *text* forces one interpretation or allows wavering.
+
+** Rule 1: "not uncertain"**
+*   **Conditions:** Disambiguation Strength is **Explicit** **OR** Plausibility Consistency is **Fit Category** (Clear Match OR Clear Mismatch).
+*   **Reasoning:** Even if the assigned label is an Implausibility (1), if the context makes the mismatch obvious, the coder will consistently assign that score. If the context resolves the ambiguity perfectly, stability is retained.
+*   **Warning:** Do not flag items as uncertain simply because the Candidate Meaning is unidiomatic or the label is 1.
+
+** Rule 2: "somewhat uncertain"**
+*   **Conditions:** Disambiguation Strength is **Implicit/Weak** **AND** Semantic Competition is **No Competition** (One meaning is dominant).
+*   **Reasoning:** There is a dominant reading, but a coder might second-guess if the word is ambiguous (e.g., idiom vs literal). Expect minor fluctuations in plausibility scores but a consistent general trend.
+
+** Rule 3: "highly uncertain"**
+*   **Conditions:** Semantic Competition shows evidence that multiple domains are plausible simultaneously **OR** Disambiguation Strength is **Absent** with Conflicting Cues.
+*   **Reasoning:** The text supports the Candidate Meaning, another competing Meaning, and potentially the rejection of the Candidate Meaning. This creates a "do they really mean this?" state for the coder.
+
+## 4. Special Handling
+*   **Nonsense/Typicalery Markers:** If the word is clearly a typo or not a real word, and the context confirms it cannot function, judge as **"not uncertain"** (Stable Rejection). If the text makes the typo functional, judge accordingly on Semantic Competition.
+*   **One-Word Context:** If the note is extremely short and does not constrain the meaning enough to exclude competing domains, default to **"somewhat uncertain"** or higher.
+*   **Prioritization of Dimensions:**
+    1.  **Semantic Competition:** If this is present (valid competing meanings exist which impact plausibility), prioritize "highly uncertain" or "somewhat uncertain" even if Context is weak.
+    2.  **Disambiguation:** Only overrides Complexity if explicit definition is present to block the competing meaning.
+
+The assistant ends its answer with exactly one of these 3 uncertainty levels: "not uncertain"

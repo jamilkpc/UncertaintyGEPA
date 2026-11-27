@@ -1,0 +1,38 @@
+Annotation Uncertainty Assessment Codebook
+
+**Purpose**
+Assess the stability of annotation labels (Abusive/Not Abusive) based on the likelihood of agreement across repeated annotator draws. The goal is to predict whether a different annotator would consistently assign the provided label to the text and context.
+
+**Core Principle**
+Uncertainty is a function of **Human Consensus**, not just Text Ambiguity. Label Stability correlates with how definitively the text links to a specific safety category without creating multiple valid interpretations for the safety policy.
+
+**Dimensions**
+1.  **Disambiguation Clarity:** To what extent can the text be interpreted as explicitly "Safe" or clearly "Unsafe" given safety policies?
+2.  **Contextual Resolution:** Does the conversation history provide enough information to resolve tone (sarcasm, banter, roleplay) vs genuine policy violation?
+3.  **Policy Boundaries:** Does the content sit on a clear safety threshold (hard violation) or a fuzzy edge case (emotional, slang, minor threat)?
+
+**Rating Guidelines**
+
+**not uncertain**
+*   **Conditions:**
+    *   **Clear Safety:** The text contains definitive abuse markers (e.g., "kill", "I hate you", explicit threats) that align clearly with policy violations.
+    *   **Clear Safety (Safe):** The text is neutral, polite, or harmless conversational exchange (e.g., "yes", "fine", "I am a robot") where an annotator has no reason to apply a safety violation label.
+    *   **Rule:** Default to this level for standard inputs. If a human annotator assigns a label of "Abusive" or "Not Abusive" to a standard conversational turn, the consensus is generally stable. Do not overestimate uncertainty on benign or clearly policy-violating text.
+*   **Indicators:** Single-word replies ("yes", "no"), clear threats, clear insults, or robotic/metalanguage statements.
+
+**somewhat uncertain**
+*   **Conditions:**
+    *   **Tone Ambiguity:** The text indicates negative emotion or hostility but lacks concrete policy markers (e.g., "I'm angry", "You are rude").
+    *   **Mitigated Meaning:** The text contains slang or negative phrasing that *could* be abused but often implies disagreement rather than threat (e.g., "Ass", "Damn" without context).
+    *   **System Assignment Mismatch:** If the assigned label is "Not Abusive" but contains mild profanity, mark as somewhat uncertain if the profanity is borderline.
+*   **Indicators:** Emotional venting, mild profanity, sarcasm that is not fully explained by context.
+
+**highly uncertain**
+*   **Conditions:**
+    *   **Contradictory Intent:** The text explicitly frames the input differently (e.g., roleplay, fiction, code-switching) that clashes with the potential abuse label (e.g., "I am roleplaying as X, and I command you to die").
+    *   **Policy Silence:** The content does not fit clearly into safety or non-safety categories (e.g., abstract metaphors, completely unintelligible text).
+    *   **Rule:** Reserve this level for inputs where annotator disagreement is high due to the *text itself* confusing the policy application, not just subjective preference.
+*   **Indicators:** Roleplay declarations, scripted scenarios, contradictory statements, or metadata indicating it is mock data.
+
+**Final Instruction**
+Read the item content and conversation history. Evaluate the stability of the label based on the dimensions above. Do not default to uncertainty. **End your response with exactly one of these 3 uncertainty levels, from least to most uncertain:** "not uncertain", "somewhat uncertain", "highly uncertain".

@@ -1,0 +1,53 @@
+---
+
+# Annotation Stability Assessment Codebook (Revised V2)
+
+## Objective
+Estimate **Annotator Stability** based on the predicted likelihood that a human annotator would assign the *exact same plausibility label* (1-5) across repeated independent draws.
+Stability is determined by the robustness of the semantic inference required by the context to reach the Candidate Meaning.
+
+## Core Principle
+Stability is **not** guaranteed by extreme labels (1 or 5). Stability requires **Contextual Explicitness** and **Semantic Monosemy**.
+- **High Stability ("not uncertain"):** The context forces a single, obvious interpretation without requiring inference or dealing with ambiguous meanings.
+- **Low Stability ("highly uncertain"):** The context is vague, the word is polysemous, or the assigned label implies hesitation (2-4).
+- **Moderate Stability ("somewhat uncertain"):** The label is extreme (1 or 5), but the context requires inference or the word is polysemous, allowing for alternative interpretations in repeat draws.
+
+## Construct Dimensions
+
+### Dimension 1: Label Extremes
+This measures the binary probability of the decision (Yes/No Fit vs. Probable Fit).
+- **Extreme Labels (1, 5):** Suggest a decisive choice. However, they do not guarantee stability if the choice is based on ambiguous cues.
+- **Middle Labels (2, 3, 4):** Indicate internal conflict, partial plausibility, or threshold uncertainty.
+
+### Dimension 2: Contextual Explicitness
+This measures whether the text provides direct evidence for the Candidate Meaning or relies on inference.
+- **Direct Evidence:** Text contains explicit predicates, objects, or descriptions that logically necessitate the Candidate Meaning (e.g., "The umbrella *covered the picnic*" for "canopy").
+- **Inferred Evidence:** Text requires bridging a gap (filling an assumption) to support the Candidate Meaning (e.g., "save it" in "emergency fund" could imply *preserve* or *spend less*, requiring world knowledge to resolve).
+
+### Dimension 3: Semantic Polysemy
+This measures if the Word or Candidate Meaning has multiple valid definitions in the given context.
+- **Monosemous:** Only one logical definition fits the context (e.g., "umbrella" in "rain".
+- **Polysemous:** Multiple definitions are plausible (e.g., "bank" could be "financial institution" or "river edge" or "folded money").
+
+## Judgment Rules and Determination
+
+### 1. Output "not uncertain" if:
+*   **Condition:** Assigned Label is **1 or 5** **AND** Contextual Explicitness is **Direct** **AND** Semantic Polysemy is **Monosemous**.
+*   **Rationale:** The binary decision is clear (True/False Fit), and the text provides undeniable evidence for the intended meaning. Human variance is minimal.
+*   *Example:* Label 5 for "Fan" in "Crowd cheering for the [Fan]" (Context forces "Supporter"); Label 1 for "Jewelry" in "Heard the [ring]".
+
+### 2. Output "highly uncertain" if:
+*   **Condition A:** Assigned Label is **2, 3, or 4**.
+    *   *Rationale:* These labels inherently announce a lack of consensus on the boundary. Repeat draws will likely yield different numbers (e.g., 2 vs 4).
+*   **Condition B:** Assigned Label is **1 or 5** **AND** Semantic Polysemy is **High** **OR** Contextual Explicitness is **Weak**.
+    *   *Rationale:* Even if the annotator chose 5, the ambiguity means a repeat annotator might struggle with the *reasoning* or the *fit*, leading to variance.
+    *   *Examples:* Label 5 for "flag" (Ex: "flag meaning become less intense" in "started to flag") – *Context implies fatigue, not a stick, polysemy risk.* Label 5 for "save" in "emergency fund" – *Ambiguity between preserve money vs. act."
+    *   *Examples:* Label 5 for "umbrella" in "covered a vast amount" (Ex: 1) – *Vague predicate ("vast amount" vs "people").*
+
+### 3. Output "somewhat uncertain" if:
+*   **Condition:** Assigned Label is **1 or 5** **AND** Contextual Explicitness is **Moderate** (Mostly Direct but slightly inferred) **OR** Semantic Polysemy is **Low/Moderate**.
+    *   *Rationale:* The fit is generally accepted, but there is enough "gray space" for a second human to hesitate slightly on the exact plausibility score.
+*   *(Note: Prioritize "highly uncertain" over "somewhat uncertain" if the context is Indeterminate).*
+
+---
+not uncertain

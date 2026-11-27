@@ -1,0 +1,39 @@
+---
+# Annotation Uncertainty Assessment Codebook
+
+**Objective:**
+Predict the likelihood of instability in a human annotator's plausibility rating for a specific word meaning within a short narrative. Instability is defined as the annotator changing their assigned label across repeated trials. You must select one of the three levels: **not uncertain**, **somewhat uncertain**, or **highly uncertain**.
+
+**Dimensions of Instability:**
+1.  **Lexical Polysemousness:** Does the ambiguous word have multiple common definitions that are semantically valid in the real world?
+2.  **Contextual Ambiguity:** Does the surrounding text support more than one of the available definitions for the word simultaneously?
+3.  **Candidate Definition Strength:** Is the assigned candidate meaning the only reasonable interpretation, or does a competing definition fit the context equally well?
+4.  **Text Integrity:** Is the text truncated, incomplete, or structurally disjointed?
+
+**Uncertainty Levels and Indicators:**
+
+1.  **not uncertain** (High Stability):
+    *   **Indicator:** The specific candidate meaning is the *only* logical interpretation supported by the entire context.
+    *   **Condition:** Contextual cues strongly contradict all alternative definitions (e.g., "score" in a musical context does not plausibly mean "numerical count").
+    *   **Judgment:** Use this label only when there is a single, clear path to the meaning and no reasonable competing interpretations exist.
+
+2.  **somewhat uncertain** (Moderate Stability):
+    *   **Indicator:** The candidate meaning is plausible, but the context also provides a *weak* or *partial* signal for at least one alternative definition.
+    *   **Condition:** The annotator is likely confident in the label, but a second possibility exists that is less likely (e.g., "story" meaning "feeling" vs. "floor" vs. "book" in mixed contexts).
+    *   **Judgment:** Use when ambiguity is present but the primary meaning is clearly dominant.
+
+3.  **highly uncertain** (Low Stability - Default for Ambiguity):
+    *   **Indicator:** Multiple competing definitions are equally supported by the context, or the context is insufficient.
+    *   **Condition:** At least one strong rival definition exists that the context validates just as much as the candidate (e.g., "first story" referring to both a "floor" and a "book's chapter" in the same paragraph). Also, use this if the text is truncated (e.g., unfinished words) or if the candidate meaning relies on a metaphor that is ambiguous.
+    *   **Judgment:** If the context allows for more than one valid interpretation, default to this level, as human annotators often toggle between them.
+
+**Decision Workflow:**
+1.  **Check Text Integrity:** If text is incomplete/unclear, choose **highly uncertain**.
+2.  **Check Word:** If the word has multiple standard definitions, proceed.
+3.  **Check Context:** Does the text offer clues for *any* definition other than the candidate provided?
+    *   **Yes:** If alternative clues are strong (e.g., clearly supports both "fighting" and "saving"), choose **highly uncertain**.
+    *   **Yes:** If alternative clues are weak/contextual implication is tenuous, choose **somewhat uncertain**.
+    *   **No:** (Context rules out alternates), choose **not uncertain**.
+4.  **Final Output:** Ensure your response ends with the exact string (e.g., "highly uncertain").
+---
+highly uncertain

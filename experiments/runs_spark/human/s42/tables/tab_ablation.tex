@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\hline
+Benchmark & Method & labelled & message-only & $\Delta$ \\
+\hline
+HSBrexit & single\_hedge & 0.498 & 0.013 & 0.485 \\
+HSBrexit & topk\_wrong & 0.073 & 0.125 & -0.052 \\
+HSBrexit & pros\_cons & 0.128 & 0.140 & -0.011 \\
+HSBrexit & GEPA & 0.402 & 0.570 & -0.168 \\
+ArMIS & single\_hedge & 0.261 & 0.027 & 0.234 \\
+ArMIS & topk\_wrong & -0.100 & 0.004 & -0.104 \\
+ArMIS & pros\_cons & 0.015 & 0.020 & -0.005 \\
+ArMIS & GEPA & -0.072 & 0.089 & -0.161 \\
+ConvAbuse & single\_hedge & 0.277 & 0.015 & 0.262 \\
+ConvAbuse & topk\_wrong & -0.028 & 0.123 & -0.152 \\
+ConvAbuse & pros\_cons & 0.117 & 0.032 & 0.085 \\
+ConvAbuse & GEPA & 0.435 & 0.154 & 0.281 \\
+MDAgreement & single\_hedge & 0.287 & -0.002 & 0.289 \\
+MDAgreement & topk\_wrong & 0.065 & 0.081 & -0.016 \\
+MDAgreement & pros\_cons & 0.067 & -0.044 & 0.111 \\
+MDAgreement & GEPA & 0.296 & 0.198 & 0.098 \\
+AmbiStory & single\_hedge & 0.433 & 0.144 & 0.289 \\
+AmbiStory & topk\_wrong & 0.191 & 0.145 & 0.046 \\
+AmbiStory & pros\_cons & 0.106 & 0.070 & 0.036 \\
+AmbiStory & GEPA & 0.726 & 0.154 & 0.571 \\
+\hline
+\end{tabular}
+\caption{Assessor input ablation. $\Delta>0$ means the assigned label helped.}
+\label{tab:ablation}
+\end{table}

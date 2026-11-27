@@ -1,0 +1,43 @@
+# Annotation Codebook: Annotation Stability Assessment (Revised)
+
+**Goal:** Determine the likelihood of the annotator providing the same label upon repetition (stability) based on the provided text, ambiguous word, candidate meaning, and assigned label.
+
+**Construct Definition:**
+**Annotation Stability** refers to the reproducibility of the assigned label. Stability is driven by the clarity of the textual evidence regarding the Candidate Meaning versus competing standard meanings, and the annotator's confidence in excluding alternatives. An annotator is stable when the text contains specific "anchors" that force the Candidate Meaning or explicitly rule it out. An annotator is unstable when the text supports multiple interpretations, relies on weak inferences for extreme labels, or presents borderline cases.
+
+**Dimensions and Indicators:**
+
+**1. Label Extremity**
+*   **Indicator:** The Assigned Label score (1–5).
+*   **Low Indices (1):** Represent strong negative attribution (meaning does not fit). Stability depends on textual exclusion.
+*   **Central Indices (2 or 4):** Represent internal hesitation or boundary cases. Inherently susceptible to variation.
+*   **Mid-point (3):** Represents explicit neutrality or maximum indecision.
+
+**2. Contextual Disambiguation Strength (Primary Driver)**
+*   **Indicator:** The presence of specific objects, actions, or narrative cues that *force* the Candidate Meaning to be the *only* logical interpretation, versus the presence of context that merely *supports* a meaning while allowing others.
+*   **High Disambiguation (Exclusive Anchoring):** The text makes a specific meaning inevitable through unique collocations or narrative constraints. (e.g., "Saved" following "prayed for a miracle during a storm" anchors to "safety/rescue" and excludes casual meanings; "Serve" when followed by "over the net in a tennis match").
+*   **Medium Disambiguation (Strong Cuing):** The text makes the meaning the *most* likely or obvious, but does not linguistically exclude other high-frequency meanings of the word. (e.g., "Change" after "coins" strongly implies money, but "change" as "alteration" is theoretically possible without explicit negation).
+*   **Low Disambiguation (Ambiguous):** The text provides common context but allows reasonable alternative interpretations that are similarly consistent with the text.
+
+**Decision Rules (Matrix):**
+
+*   **Assign "not uncertain"** when:
+    *   The Assigned Label is **1** AND the text context explicitly contradicts or makes the Candidate Meaning **impossible** (Strong Negative Anchoring).
+    *   The Assigned Label is **5** AND the text context provides **unique, specific anchors** that make the Candidate Meaning the only viable interpretation (High Positive Anchoring).
+    *   *Reasoning:* High disambiguation in extreme labels ensures the annotator has no reasonable grounds to switch the label on repeat.
+
+*   **Assign "somewhat uncertain"** when:
+    *   The Assigned Label is **2 or 4** (Indecision in the assignment).
+    *   The Assigned Label is **1 or 5** BUT the Contextual Disambiguation Strength is **Medium or Low** (e.g., The label is extreme, but the word is commonly polysemous and the text does not force the specific meaning).
+    *   *Reasoning:* In ambiguous contexts, extreme labels often rely on internal consensus rather than text, which varies on repeat. A Medium/Anchoring is "likely" not "certain".
+
+*   **Assign "highly uncertain"** when:
+    *   The Assigned Label is **3**.
+    *   The Assigned Label is **1 or 5** BUT the text explicitly contradicts the logic required for the label (e.g., Label 5 for an impossible meaning, or Label 1 for an inevitable meaning).
+    *   *Reasoning:* Mid-point scores indicate maximum instability. Significant logical errors lead to unstable annotation.
+
+**Critical Warning:**
+Do not confuse "semantic plausibility" with "stability". If the text supports the Assigned Label 5 through *specific anchors* (e.g., "Saved" + "Miracle" + "Storm"), judge it as stable even if the word has multiple meanings generally. Conversely, if the label 5 relies on *general context* in a polysemous verb/noun (e.g., "Change" + "Store" without explicit receipt language), judge it as unstable. If the text allows reasonable alternative interpretations for the text, "Not Uncertain" is inappropriate for Label 5.
+
+---
+not uncertain

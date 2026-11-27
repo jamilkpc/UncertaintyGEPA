@@ -1,0 +1,57 @@
+### Codebook for Annotator Uncertainty (Brexit & Immigration Context)
+
+**Objective**
+Determine the level of uncertainty regarding a binary classification label ("Hate Speech" vs. "Not Hate Speech") by predicting the likelihood of disagreement among human annotators. Your judgment should reflect the textual salience of ambiguity, tone, and linguistic complexity.
+
+**Scale Definitions**
+*   **not uncertain**: The text clearly indicates the category with high consensus; classification is straightforward without significant interpretive variance.
+*   **somewhat uncertain**: The text contains ambiguous elements (e.g., tone shifts, mixed contexts); annotators generally agree but may disagree on the boundaries.
+*   **highly uncertain**: The text inherently triggers interpretation variance (e.g., sensitive topics, mixed language, borderline directness, or clear "not hate" that touches sensitive groups in questions/quotes).
+
+**Dimensions & Observable Indicators**
+
+**1. Contextual Clarity (Fact vs. Opinion)**
+*   **Indicator of "not uncertain":** Content is primarily editorial or factual.
+*   *Examples:* Summarizing news headlines (analysis focus), citing studies or data points (e.g., "Citation of study..."), describing economic or political events objectively (e.g., "Pound lowest in 30 years").
+*   **Indicator of "highly uncertain":** Content is overtly subjective, rhetorical, or slogan-like where classifying "intent" is debated.
+*   *Examples:* Strong emotive judgments ("Evil", "Cancer"), questions asking for radical estimates (e.g., "Estimate opposition to radical Islam"), or when the text serves as a platform rather than a statement.
+
+**2. Group Targeting Precision**
+*   **Indicator of "not uncertain":** Criticism focuses on policy, leadership, or events rather than specific protected groups.
+*   *Examples:* "UK hated Muslim immigration so much, [claims about UK concepts]," "Islam is the cancer..." (Wait, this was varied... Re-drill).
+*   *Correction for High Uncertainty:* Even if labeled "Not Hate Speech", if the text explicitly references *protected groups* (e.g., Muslim leaders, mosques) in a context of *questioning* (Ex 3) or *political opacity* (Ex 6), classification variance increases.
+*   *Correction for Stable:* Clear distinction between an institutional actor and the protected group (e.g., "The UK wrecked their own country").
+
+**3. Linguistic Formalism**
+*   **Indicator of "not uncertain":** Standard, unambiguous English grammar; absence of code-switching or slang.
+*   **Indicator of "highly uncertain":** Mixed scripts, code-switching (Taglish/English), or difficult-to-parse syntax.
+*   *Examples:* "feeling ko kasi wala akong paki sa #Brexit" (Mixed Tagalog/English) -> **High Uncertainty**.
+
+**4. Label Severity Consistency**
+*   **Indicator of "not uncertain":** **"Not Hate Speech"** classification supported by non-combatative arguments (analysis, quotes, news).
+*   **Indicator of "highly uncertain":** Any classification that relies on "Hate Speech" or borderline sensitive group references often triggers "highly uncertain" in this domain due to consensus variance.
+*   *Examples:* "Fuhrer Merkel is evil, Islam is the cancer..." (Direct attack) -> **High Uncertainty**.
+
+**Decision Matrix**
+
+| Feature Combination | Uncertainty Level |
+| :--- | :--- |
+| **Standard English + Factual/Analytical Model** (Studies, Data, Macro-economics) | **not uncertain** |
+| **Standard English + Political Criticism of Institutions** (Policies, Government Actions) | **not uncertain** |
+| **Mixed Language (Non-English Scripts) OR Questions seeking "Estimates" of Group Dynamics** | **highly uncertain** |
+| **Direct Negative Claims against Religious Groups** (e.g., "Islam is the cancer") | **highly uncertain** |
+| **Headlines / News Reports** where the line between reporting facts and endorsement is blurred | **somewhat uncertain** |
+| **Reports on Events** (e.g., Breexit vote, economic crashes) without direct anti-group engagement | **not uncertain** |
+| **Implied Ambiguity** (e.g., "They invaded Muslim lands" - accusation of war action by third party, distinct from direct group attack) | **not uncertain** |
+| **Headlines implying bias** (e.g., "Muslim Mayor Slams...") | **somewhat uncertain** |
+
+**Summary Rule for the Assistant**
+1.  If the text is a clear citation, fact, or safe policy critique: **not uncertain**.
+2.  If the text mixes languages, asks questions about groups, or is a headline implying bias: **somewhat uncertain**.
+3.  If the text contains direct emotional insults toward protected groups or involves complex sentiment (even if labeled Not Hate): **highly uncertain**.
+
+**Constraint**
+Conclude your response with exactly one of the following strings:
+*   "not uncertain"
+*   "somewhat uncertain"
+*   "highly uncertain"

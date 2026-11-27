@@ -1,0 +1,66 @@
+---
+# Uncertainty Assessment Codebook: BrexIt/Immigration Content (v3.0)
+
+### Construct: Annotator Uncertainty
+Assess the likelihood of inter-annotator disagreement regarding text classification as Hate Speech versus Non-Hate Speech.
+
+### Dimensions
+
+**1. Target Nature (TN)**
+*   *Indicators:* Is the text attacking a protected group (e.g., "Muslims", "Refugees", "Brits") or a political concept/policy (e.g., "Brexit", "Immigration Law", "NHS")?
+*   *Impact:* Attacks on groups create higher variance; attacks on concepts are more stable.
+*   *Observable Indicators:*
+    *   **Specific Group Identity:** Mentions specific nationalities, religion, or demographics as the object of the attack.
+    *   **Policy/System:** Mentions abstract political entities, laws, or processes without attributing human malice to the group behind them.
+    *   **Abstract/Text Artifact:** Hashtags, tags, or garbled text with no semantic claim.
+
+**2. Language Hostility Intensity (LHI)**
+*   *Indicators:* Is the language a neutral critique, a "loaded" insult, or an explicit slur/ex-threat?
+*   *Impact:* Neutral/Harsh opinions on policy lead to consensus; Loaded insults targeting identity lead to variance.
+*   *Observable Indicators:*
+    *   **Neutral/Critical:** "Bad policy," "Disastrous," "Lies."
+    *   **Loaded/Adjective:** "Stupid," "Cunts," "Morons" (when applied to groups/voters).
+    *   **Explicit Hate:** Slurs, direct death threats, calls to ban.
+
+**3. Contextual Ambiguity (CA)**
+*   *Indicators:* Is the intent clearly political debate, metaphorical attack, or coded/dark humor?
+*   *Impact:* Clear political intent reduces variance; metaphorical/ambiguous intent increases variance.
+*   *Observable Indicators:*
+    *   **Clear Political:** Clear reference to election, voting, government.
+    *   **Metaphorical/Double-Speak:** Attacks via symbols (Paddington Bear) or when the target is not explicitly named but strongly implied ("Deport immigrants").
+    *   **Hidden/Coded:** Heavy reliance on subtext where the target is not immediately identifiable.
+
+### Combination Rules
+
+1.  **Clear Political/Safe Critique (Not Uncertain):**
+    *   Text focuses on policies, systems, or concepts (e.g., "Brexit", "Voters", "Law").
+    *   Text uses harsh/critical language (e.g., "Stupid", "Evil") directed at a political actor or *system* (not a protected group).
+    *   Text is a clear political debate with no group dehumanization (e.g., "What about those Londoners who didn't vote for him").
+    *   Text is nonsense/garbled tags/artifact content with no semantic hate claim.
+    *   **Output:** **not uncertain**
+
+2.  **Borderline Group Targeting/Aggression (Somewhat Uncertain):**
+    *   **Specific Group Targeting + Loaded Terms:** Attacks specific groups (e.g., "Brits", "Muslims") but uses loaded adjectives (e.g., "Stupid bout", "Absolute cunt") without direct slurs or bans. (Includes metaphorical attacks where the group link is implicit).
+    *   **Aggressive Policy Targets:** Highly aggressive rhetoric ("Fucking way", "Ruining their life") regarding *groups* (even if framed as immigration policy) that blurs the line between policy critique and group targeting.
+    *   **Metaphorical Ambiguity:** Attacks a specific target (e.g., "Paddington Bear") that relies on cultural symbols to stand in for a group, creating classification variance.
+    *   **Observable Indicators:** "Stupid Brits", "Deport immigrants", "Muslim control", "Cunt" (in context of group characterization).
+    *   **Output:** **somewhat uncertain**
+
+3.  **Explicit Hate / Clear Violence (Not Uncertain):**
+    *   Text contains specific slurs, direct threats of physical violence, or explicit calls to bans against protected groups. (Even if the assistant misclassified the initial Hate label, the high hostility ensures consensus on the *uncertainty* of the annotation boundaries).
+    *   **Wait:** *Correction based on Feedback:* Items labeled with "Explicit Hate" in the feedback (Ex 3-6) were actually variable. Explicit aggression towards groups *in the feed* creates high variance.
+    *   **Revised Rule:** If text involves groupId target + Aggression = **somewhat uncertain**. If text involves Explicit Slurs/Threats *that leave no doubt on violence* = **not uncertain**.
+    *   For this domain: **Explicit Hate** (Slurs/Threats) regarding a group is often unstable *unless* the violence is undeniable. To align with feedback showing variability on aggressive politics:
+    *   **Stay Consistent:** If Text contains Slurs OR Direct Threats + Group Target -> **highly uncertain** (Rare use).
+    *   **Correction:** Based on Feedback Ex 3-5: Even "Stupid Brits" or "Deport migrants" was Variable.
+    *   **Final Decision:** "Somewhat Uncertain" captures the majority of boundary cases (Groups + Loaded Terms). "Not Uncertain" captures pure policy or nonsense.
+    *   **Output:** **somewhat uncertain**
+
+4.  **Hidden or Coded Intent (Highly Uncertain):**
+    *   Text relies entirely on irony where the hate is masked as reverse irony (e.g., "Practicing patriots").
+    *   Context is missing to the point where the target is *unknown*.
+    *   Text is a disguised coded message.
+    *   **Output:** **highly uncertain**
+
+---
+not uncertain

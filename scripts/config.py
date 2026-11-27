@@ -4,13 +4,15 @@ Os outros modulos leem tudo por `import config as C` e `C.NOME`, nunca `from con
 para que `configure()` (troca de backend no meio da sessao) valha em todo lugar.
 """
 import os
+import time
 from pathlib import Path
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTDIR = ROOT / "paper_materials"
-LLM1_DIR = str(OUTDIR / "inputs" / "llm1")   # entrada: llm1_<tag>_<benchmark>.csv ja gerados
+# $GEPA_OUTDIR muda so onde ficam os experimentos (ex.: um volume persistente na Spark); as entradas continuam no repo
+OUTDIR = Path(os.environ.get("GEPA_OUTDIR", ROOT / "paper_materials"))
+LLM1_DIR = str(ROOT / "paper_materials" / "inputs" / "llm1")   # entrada: llm1_<tag>_<benchmark>.csv ja gerados
 WORKDIR = PAPERDIR = RESDIR = None
 
 
@@ -78,7 +80,9 @@ FIXED_OUTPUT_LINE = ("On the LAST line, write EXACTLY one of the following and n
                      + " | ".join(HEDGES) + ".")
 
 # ---- desenho experimental ---------------------------------------------------------------------
-SEED             = 42
+SEED             = 42      # folds de treino/validacao e bootstrap: fixo entre as buscas
+GEPA_SEED        = SEED    # semente da busca do GEPA e da amostragem do mestre; run_pipeline --gepa-seed
+VARIANT          = "codebook"   # "generic": o mestre reescreve o prompt sem a estrutura de codebook (ablation)
 R                = 20
 TEMP_RESAMPLE    = 1.0
 DEFAULT_WORKERS  = 12
@@ -96,7 +100,7 @@ URLS = None
 WORKERS = DEFAULT_WORKERS
 
 
-def derive_experiment_name(llm1_tag, backend, target="resampling"):
+def derive_experiment_name(llm1_tag, backend, target="resampling", gepa_seed=None, variant="codebook"):
     """Nome padrao: <llm1>__<modelo>__<raciocinio do mestre>, ex.: gpt56luna__qwen3.5-9b__think8k.
     O nome descreve a CONFIGURACAO, nao o benchmark: todos os benchmarks rodados com a mesma configuracao
     ficam na mesma pasta (e a trava de configuracao impede misturar configuracoes diferentes)."""
@@ -111,7 +115,10 @@ def derive_experiment_name(llm1_tag, backend, target="resampling"):
         think = "think-free"
     src = f"{llm1_tag or 'llm1-gerada'}" + ("-logprob" if target == "logprob" else "")
     suffix = os.environ.get("EXP_SUFFIX")      # ex.: hedgefix -> pasta nova, sem reaproveitar cache de runs anteriores
-    return f"{src}__{model}__{think}" + (f"__{suffix}" if suffix else "")
+    name = f"{src}__{model}__{think}" + (f"__{suffix}" if suffix else "")
+    if gepa_seed is not None:      # buscas repetidas: uma pasta por semente, mesma configuracao
+        name += f"__s{gepa_seed}"
+    return name + ("" if variant == "codebook" else f"__{variant}")
 
 
 def configure(backend=None):
@@ -142,10 +149,14 @@ def configure(backend=None):
     elif backend == "vllm":
         HEADERS = {"Content-Type": "application/json"}
         URLS = {k: VLLM_URL for k in ("annotator", "assessor", "master")}
-        try:
-            r = requests.get(VLLM_URL.split("/chat/")[0] + "/models", timeout=5); r.raise_for_status()
-            served = [m["id"] for m in r.json().get("data", [])]
-        except Exception as e:
+        for attempt in range(6):      # sob carga (varios processos no mesmo servidor) a resposta pode demorar
+            try:
+                r = requests.get(VLLM_URL.split("/chat/")[0] + "/models", timeout=20); r.raise_for_status()
+                served = [m["id"] for m in r.json().get("data", [])]; break
+            except Exception as e:
+                err = e; time.sleep(10)
+        else:
+            e = err
             raise RuntimeError(f"BACKEND='vllm', mas o servidor nao responde em {VLLM_URL} ({e}). "
                                "Suba o `vllm serve` e abra o tunel SSH (ver scripts/README).")
         if VLLM_MODEL not in served:
@@ -170,8 +181,9 @@ def chat_payload(role, messages, temperature, max_tokens, reasoning=None):
         return p
     if BACKEND == "vllm":
         # raciocinio por requisicao via chat_template_kwargs (o assessor nunca raciocina; o mestre sim)
+        # o mestre amostra com a semente da busca; o assessor (temperatura 0) fica com a fixa
         p = {"model": VLLM_MODEL, "messages": messages, "temperature": temperature,
-             "max_tokens": max_tokens, "seed": OR_SEED,
+             "max_tokens": max_tokens, "seed": GEPA_SEED if role == "master" else OR_SEED,
              "chat_template_kwargs": {"enable_thinking": bool(reasoning)}}
         if reasoning and role == "master" and MASTER_THINKING_BUDGET:
             p["thinking_token_budget"] = MASTER_THINKING_BUDGET     # campo de topo, nao extra_body

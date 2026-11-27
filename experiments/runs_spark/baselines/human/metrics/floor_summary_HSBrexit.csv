@@ -1,0 +1,2 @@
+benchmark,condition,method,k,n_items,rho_mean,rho_sd,rho_range,items_flip,max_abs_diff,diff_ci_lo,diff_ci_hi
+HSBrexit,labelled,single_hedge,3,168,0.45539093728312946,0.052003350466380605,0.0939029812301414,0.2976190476190476,0.0939029812301414,-0.010550571822007518,0.20997686579843006

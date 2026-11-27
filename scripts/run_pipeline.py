@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config as C                      # noqa: E402
 from benchmarks import BENCHMARKS       # noqa: E402
 
-STAGES = ["gepa", "eval", "paper", "floor", "noise"]
+STAGES = ["gepa", "eval", "assemble", "paper", "floor", "noise"]
 
 
 class Tee:
@@ -57,6 +57,17 @@ def parse_args(argv=None):
     ap.add_argument("--conditions", nargs="+", choices=["labelled", "blind"], default=None,
                     help="padrao: as duas. 'blind' e a condicao das tabelas principais")
     ap.add_argument("--stages", nargs="+", choices=STAGES, default=["gepa", "eval", "paper"])
+    ap.add_argument("--gepa-seed", type=int, default=None,
+                    help="semente da busca do GEPA e da amostragem do mestre (folds e teste nao mudam). "
+                         "Com ela, o experimento ganha o sufixo __s<semente>")
+    ap.add_argument("--variant", default="codebook", choices=["codebook", "generic"],
+                    help="'generic': o mestre reescreve o prompt sem a estrutura de codebook (ablation; sufixo __generic)")
+    ap.add_argument("--eval-methods", default="all", choices=["all", "gepa", "baselines"],
+                    help="o que o estagio eval roda: 'baselines' uma vez num experimento proprio e 'gepa' nos de cada "
+                         "semente; depois 'assemble' junta os dois")
+    ap.add_argument("--baselines-from", nargs="+", default=None,
+                    help="estagio assemble: experimento(s) com os baselines, em ordem de preferencia por condicao "
+                         "(ex.: o de rotulos humanos antes do da LLM 1, para o alvo human)")
     ap.add_argument("--floor-k", type=int, default=3, help="passadas do estagio floor (piso de ruido)")
     ap.add_argument("--floor-methods", nargs="+", default=["single_hedge", "GEPA"],
                     help="metodos do estagio floor; os sem prompt ainda (ex.: GEPA sem codebook) sao pulados")
@@ -76,7 +87,8 @@ def _design_settings(args):
             "master_effort": C.MASTER_EFFORT, "master_thinking_budget": C.MASTER_THINKING_BUDGET,
             "master_max_tokens": C.MASTER_MAX_TOKENS, "server_context": C.SERVER_CONTEXT,
             "seed": C.SEED, "R": C.R, "n_train_folds": C.N_TRAIN_FOLDS, "n_val_folds": C.N_VAL_FOLDS,
-            "max_metric_calls": C.MAX_METRIC_CALLS, "coverage_floor": C.COVERAGE_FLOOR, "llm1_tag": args.llm1_tag, "target": args.target}
+            "max_metric_calls": C.MAX_METRIC_CALLS, "coverage_floor": C.COVERAGE_FLOOR, "llm1_tag": args.llm1_tag, "target": args.target,
+            "gepa_seed": C.GEPA_SEED, "variant": C.VARIANT}
 
 
 def check_experiment_config(base, args):
@@ -85,14 +97,16 @@ def check_experiment_config(base, args):
     path = f"{base}/experiment_config.json"; now = _design_settings(args)
     if os.path.exists(path):
         old = json.load(open(path))
-        old.setdefault("target", "resampling")      # experimentos antigos nao tinham a chave
+        old.setdefault("target", "resampling")      # experimentos antigos nao tinham estas chaves
+        old.setdefault("gepa_seed", old.get("seed")); old.setdefault("variant", "codebook")
         diff = {k: (old.get(k), now[k]) for k in now if old.get(k) != now[k]}
         if diff:
             raise SystemExit("este experimento foi criado com outra configuracao (antes -> agora):\n  "
                              + "\n  ".join(f"{k}: {a} -> {b}" for k, (a, b) in diff.items())
                              + "\nUse outro --experiment para nao misturar resultados.")
-    else:
-        json.dump(now, open(path, "w"), indent=1, ensure_ascii=False)
+    else:      # atomico: dois processos do mesmo experimento (uma condicao cada) podem criar o arquivo juntos
+        tmp = f"{path}.{os.getpid()}"
+        json.dump(now, open(tmp, "w"), indent=1, ensure_ascii=False); os.replace(tmp, path)
 
 
 def stage(name):
@@ -102,6 +116,7 @@ def stage(name):
 def preflight():
     """Uma chamada ao assessor e uma ao mestre, para falhar cedo (chave, modelo, timeout, content vazio)."""
     import gepa_search, llm
+    llm.CONTEXT.update(key=None, phase="preflight", method=None)
     t = time.time()
     h, raw = llm.run_assessor("An English tweet was labelled for OFFENSIVE LANGUAGE. Judge how uncertain "
                               "a coder deciding this item's label would be.",
@@ -116,15 +131,18 @@ def preflight():
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.gepa_seed is not None:
+        C.GEPA_SEED = args.gepa_seed
+    C.VARIANT = args.variant
     if not args.experiment:
-        args.experiment = C.derive_experiment_name(args.llm1_tag, args.backend, args.target)
+        args.experiment = C.derive_experiment_name(args.llm1_tag, args.backend, args.target, args.gepa_seed, args.variant)
     unknown = [b for b in args.benchmarks if b not in BENCHMARKS]
     if unknown:
         raise SystemExit(f"benchmarks desconhecidos: {unknown}. Disponiveis: {list(BENCHMARKS)}")
 
     base = C.set_experiment(args.experiment)
     os.makedirs(f"{base}/logs", exist_ok=True)
-    log = f"{base}/logs/run_{dt.datetime.now():%Y%m%d_%H%M%S}.log"
+    log = f"{base}/logs/run_{dt.datetime.now():%Y%m%d_%H%M%S}_{os.getpid()}.log"   # pid: processos em paralelo no mesmo experimento
     sys.stdout, sys.stderr = Tee(sys.stdout, log), Tee(sys.stderr, log)
     print(f"log: {log}\nexperimento: {args.experiment}\nargs: {vars(args)}")
 
@@ -168,23 +186,34 @@ def main(argv=None):
         stage("avaliacao no teste e no dev")
         codebooks = codebooks or paper.load_codebooks()
         missing = [f"{b}__{c}" for b in run for c in C.CONDITIONS if f"{b}__{c}" not in codebooks]
-        if missing:
+        if missing and args.eval_methods != "baselines":
             raise SystemExit(f"faltam codebooks para a avaliacao: {missing}. Rode o estagio 'gepa'.")
         for b in run:
             if os.path.exists(f"{C.RESDIR}/summary_{b}.csv") and not args.force_eval:
                 print(f"{b}: summary_{b}.csv ja existe, pulando (use --force-eval para refazer)")
             else:
-                evaluation.evaluate_test(frames, codebooks, [b])
+                evaluation.evaluate_test(frames, codebooks, [b], methods=args.eval_methods)
                 evaluation.data_stats(frames, b)
                 evaluation.paired_comparisons(b)
-            if len(C.CONDITIONS) < 2:      # uma condicao so (ex.: human e logprob, so blind): nada a escolher
+            # o dev serve para escolher a condicao; os baselines o guardam mesmo com uma condicao so, porque
+            # entram por `assemble` em experimentos que tem as duas
+            if len(C.CONDITIONS) < 2 and args.eval_methods != "baselines":
                 continue
             if os.path.exists(f"{C.RESDIR}/dev_summary_{b}.csv") and not args.force_eval:
                 print(f"{b}: dev_summary_{b}.csv ja existe, pulando")
             else:
                 stage(f"avaliacao no dev (escolha da condicao): {b}")
-                evaluation.evaluate_test(frames, codebooks, [b], split="dev")
-            evaluation.select_condition(b)
+                evaluation.evaluate_test(frames, codebooks, [b], split="dev", methods=args.eval_methods)
+            if len(C.CONDITIONS) > 1:
+                evaluation.select_condition(b)
+                evaluation.select_condition(b, by="g")
+
+    if "assemble" in args.stages:
+        stage("baselines avaliados uma vez + GEPA deste experimento")
+        if not args.baselines_from:
+            raise SystemExit("o estagio assemble precisa de --baselines-from")
+        for b in run:
+            evaluation.assemble(b, [str(C.OUTDIR / e / "results") for e in args.baselines_from])
 
     if "floor" in args.stages:
         stage("piso de ruido: mesma avaliacao repetida no teste")

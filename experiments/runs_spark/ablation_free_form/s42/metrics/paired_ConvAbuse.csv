@@ -1,0 +1,5 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+ConvAbuse,method_vs_seed,blind,GEPA,GEPA,single_hedge,0.08205920708530565,-0.01918471421931649,0.18129616989917643,833
+ConvAbuse,method_vs_seed,blind,pros_cons,pros_cons,single_hedge,0.014768608696124532,-0.08400549014597827,0.1154401140903865,829
+ConvAbuse,method_vs_seed,blind,topk_wrong,topk_wrong,single_hedge,0.10898012545679188,0.013153361594537354,0.20008710352006484,833
+ConvAbuse,hedge_vs_g,blind,GEPA,hedge,g_m,-0.13371939266126776,-0.23410778498761123,-0.03177778116276195,840

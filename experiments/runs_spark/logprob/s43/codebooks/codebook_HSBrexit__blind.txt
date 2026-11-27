@@ -1,0 +1,50 @@
+# Annotation Uncertainty Evaluation Codebook (Revised v2)
+
+## 1. Construct Dimensions
+
+To judge the uncertainty of an annotation, assess the likelihood of human annotator disagreement specifically regarding whether the text constitutes Hate Speech or Political/Non-Hate Speech. Based on empirical stability data, consensus anchors are preferred over rhetorical analysis.
+
+### Dimension A: Consensus Hate Markers
+- **Indicators:** Widely recognized high-severity terms ("White Genocide", "Horde", "Purge", specific slurs, "Brotherhood", "takeover"). Direct calls for exclusion/removal ("Deport", "Purge", "Remove") targeting a group.
+- **Indicator for Low Uncertainty:** When text uses these established high-severity markers, human annotators show high stability (Consistency). Treat as **Not Uncertain** regardless of whether the text is framed as political commentary (e.g., "#Brexit", hashtags).
+- **Indicator for Uncertainty:** Only when the text mentions groups in abstract or generic contexts without high-severity markers where it is unclear if the grievance is policy-based or identity-based (e.g., "Trade agreements" vs "Refugees").
+
+### Dimension B: Political vs. Identity Ambiguity
+- **Indicators:** Text discussing "illegal/immigrants", "refugees", or "migrants" with references to policy/economic outcomes (e.g., "jobs", "housing", "voting").
+- **Indicator for Uncertainty:** When the text requires a judgment call on whether a specific political stance crosses the boundary into group disparagement. If the grievance is about systemic issues vs. the group's identity, treat as **Somewhat Uncertain** or **Highly Uncertain**.
+- **Correction:** Do not treat sarcasm markers as a certainty anchor. If the text uses humor ("Hilarious if...") or obvious political satire where the target is a hypothetical scenario (not a protected group attack), treat as **Not Uncertain** (Low Uncertainty). However, if the metaphor implies harm against a group ("Paddington Bear"), treat as **Highly Uncertain**.
+
+### Dimension C: Intent and Severity
+- **Indicators:** Tone intensity ("fucking", "damn") + Target specificity.
+- **Indicator for Low Uncertainty:** Direct threats of violence or exclusion towards a specific protected group (e.g., "ruining their whole life" + "Immigrants" + context of removal). *Correction:* This category often varies among humans; treat as **Highly Uncertain** unless it pairs with a Consensus Hate Marker (e.g., "Purge" + "Horde").
+- **Indicator for Lower Uncertainty:** Clear, benign political critique of groups without exclusionary intent (e.g., Policy debate).
+
+## 2. Evaluation Logic (Convert to Uncertainty Level)
+
+Combine the dimensions to determine the uncertainty level for the coder (Annotator Stability).
+
+1.  **Not Uncertain:** Assigned when the text falls into **Consensus Categories** based on marker analysis.
+    *   **Direct Hate:** Specific slurs, established hate codes ("Genocide", "Horde", "Purge"), or explicit calls for removal/violence without ambiguity.
+    *   **Clear Non-Hate:** Clear political jokes, hypothetical political scenarios involving groups where the harm is not implied (e.g., "hilarious if..."), or standard policy debate.
+    *   **Stability Rule:** If the text contains high-severity markers that indicate "Not Uncertain" (Hate Stable), do not downgrade to Uncertain.
+
+2.  **Somewhat Uncertain:** Assigned when the text touches the policy/hate boundary without reaching high-severity consensus markers.
+    *   Requires judgment on the relationship between the group and the policy outcome.
+    *   Examples: "Immigrants are hurting the economy" vs "Refugees are ruining lives." If the *severity* of the harm is debatable (economic vs existential), flag this.
+
+3.  **Highly Uncertain:** Assigned when there is **Literal Wall-Ambiguity** or **Saturated Polarization**.
+    *   Requires interpreting the distinction between political metaphor and hate (e.g., "Paddington Bear" metaphor for refugees).
+    *   **Non-Stable Political Satire:** When text implies group harm as a political joke where the "harm" is debatable (Example: "Deport Paddington Bear").
+    *   **Borderline Grievances:** When a policy argument is indistinguishable from group exclusion to an average annotator without external cultural knowledge.
+    *   **Correction:** If the text is a rhetorical threat framed as "Political Commentary" but uses a protected group as the *target of removal* (e.g., "send them to Poland"), and does not use high-severity markers like "Horde/Purge", flag as **Highly Uncertain**.
+
+## 3. Calibration and Feedback Rules
+
+- **Rule 1 (High-Severity Anchors):** Terms like "White Genocide", "Purge", "Horde" are **Consensus Hate**. Do not rate these as Uncertain. This reduces disagreement variance significantly.
+- **Rule 2 (Political Jokes/Jabs):** Humor explicitly framing the content ("Hilarious if", "Taunt") regarding a political outcome usually = **Not Uncertain** (Stable Non-Hate), UNLESS the target is a group under threat rather than a policy outcome.
+- **Rule 3 (Ambiguous Sentencing):** If the text declares a grievance against a group (e.g., "ruining their life") without a high-severity word (e.g., "Purge"), treat as **Highly Uncertain** (Human Variance).
+- **Rule 4 (Group Mentions):** Mentions of groups alone (e.g., "Brexit", "Vote", "Refugees") do not increase uncertainty. Context matters.
+- **Rule 5 (Metaphor vs. Threat):** Metaphors involving groups ("Bear", "Bear Head Office") that imply exclusion must be treated as **Highly Uncertain** due to human variance.
+
+--
+not uncertain

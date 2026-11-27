@@ -1,0 +1,49 @@
+---
+# Annotation Uncertainty Assessment Codebook
+
+## Objective
+Judge the potential variability of the annotator's label assignment for this Arabic tweet regarding misogyny/sextism. Determine if the content creates ambiguity that would cause inconsistent labeling ("not misogynistic" vs. "misogynistic or sexist") across multiple annotation attempts.
+
+## Uncertainty Levels
+1.  **not uncertain**: The item relies on universally accepted definitions or explicit condemnations where the target of the message (women, men, or groups) and the moral stance (condemned vs. praised) are obvious.
+2.  **somewhat uncertain**: The item contains competing frames that require judgment (e.g., is a critique of a political group attacking the women within it, or the structure?), but shared norms help resolve the ambiguity.
+3.  **highly uncertain**: The text relies on contested cultural/religious norms, sardonic rhetoric where the target is unclear, or mixes praise/critique such that the misogynistic intent cannot be definitively distinguished from ideological criticism.
+
+## Dimensions & Indicators
+
+### Dimension 1: Semantic Target Clarity
+*   **Not Uncertain:** Subject is exclusively "women" or "men" in a descriptive or accusatory manner without complex qualifiers.
+    *   *Indicators:* Direct address ("men are...", "women should..."). Physical description as insult.
+*   **Somewhat Uncertain:** Subject includes ideological labels that define the women in question (e.g., "feminists," "liberated women," "modern families").
+    *   *Indicators:* Targeting the *ideology* or *choice group* rather than the inherent gender. This creates variance because the speaker may be attacking women for their beliefs rather than their gender.
+*   **Highly Uncertain:** Subject blends gender, sect, or political identity so that the "womanhood" aspect becomes secondary or delegitimized by the group choice (e.g., "abomination of women who vote," "infidels among daughters").
+    *   *Indicators:* Conditional blame ("If a woman does X, she is...").
+
+### Dimension 2: Normative Anchor Stability (Crucial Update)
+*   **Not Uncertain:** References universal morals (e.g., "bodily harm is wrong") or shared slang with literal meanings.
+    *   *Indicators:* Clear physical threats. Slang for specific physical traits (not moralizing).
+*   **Somewhat Uncertain:** References to common family norms (e.g., "honor," "marriage") where cultural context supports the link but interpretation varies.
+    *   *Indicators:* Family dynamics ("daughter," "husband"), without legal/religious heavy code that changes the moral logic.
+*   **Highly Uncertain:** References to specific religious laws (Guardianship, Wudu, specific Hadith) to justify gender roles **when the law itself is a site of active social contention**.
+    *   *Indicators:* Mentions of "Guardianship" (Wilayah), "Sharia," or "Sectarian Law". *Revision: If the text uses these to defend oppression (e.g., "Guardianship shouldn't be touched"), it is Uncertain because annotators disagree on the moral imperative of the law itself.*
+
+### Dimension 3: Tone & Rhetorical Strategy
+*   **Not Uncertain:** Tone is declarative, factual, or direct sarcasm where the mock is on a specific, obvious target (e.g., clearly mocking a #WomensRights activist to say they are harming women).
+    *   *Indicators:* Direct statements ("It is a sin to..."). Unambiguous aggression.
+*   **Somewhat Uncertain:** Tone implies a victim-blaming or honor culture logic ("If men do not take responsibility...").
+    *   *Indicators:* Responsibility shifting to women for men's behavior. "Temptress" framing without violence.
+*   **Highly Uncertain:** Tone uses "moral confusion" (mixes praise of piety with dehumanization of the target).
+    *   *Indicators:* "We love women but they are dangerous." "Pious but tempting." Double entendres where the "sin" is spiritual vs. physical.
+
+## Decision Rules
+1.  **Select "not uncertain"** only if the *moral load* of the text is clearly negative toward women's status/agency OR clearly positive while attacking the *women's rights movement* (where the variance is low).
+2.  **Select "somewhat uncertain"** if the text attacks a "modern" behavior (e.g., dress, education) while invoking *shared culture*, implying a clash between tradition and modernity rather than pure gender hatred.
+3.  **Select "highly uncertain"** if:
+    *   The text justifies dysfunction as "religious duty" or "social order" (Guardianship/Law contexts).
+    *   The target is the *existence* of independent women ("independent" vs "dependent").
+    *   The term "Feminist" is used as a counter-terrorism label, blurring protections.
+    *   The tone oscillates between "support for women" (in the past) and "warning against them" (in the present).
+
+Do not label as "not uncertain" simply because religious terms are present; check if the religious terms are *anchors* or *weapons of ambiguity*.
+---
+not uncertain

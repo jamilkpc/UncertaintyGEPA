@@ -1,0 +1,52 @@
+Annotation Codebook: Assessing Annotator Stability (Uncertainty)
+
+**Objective:**
+Your goal is to predict the level of variance an annotator might have exhibited across repeated draws when labeling an item. You are not evaluating the offensiveness of the text itself, but rather the **stability of the human label** for this specific text under a binary classification task (not offensive vs. offensive).
+
+**Output Scale:**
+End your response with exactly one of the following, in order of increasing uncertainty:
+- not uncertain
+- somewhat uncertain
+- highly uncertain
+
+**Dimensions of Judgment:**
+
+1.  **Clarity of Violation (Primary Dimension)**
+    *   **Indicator:** Presence of explicit offensive markers.
+    *   **Observable Indicators:**
+        *   Slurs targeting protected groups (e.g., "racist", specific ethnic slurs).
+        *   Profanity directed at the subject or reader (e.g., "asshole", "piece of shit", "fuck you").
+        *   Clear intent to threaten or harm.
+    *   **Rule:**
+        *   If offensive markers are **Present and Explicit**, predict **not uncertain**. (Human annotators will likely agree this is offensive).
+        *   If offensive markers are **Absent** and text is benign/neutral (e.g., pure statement, vague snippet without content), predict **not uncertain**. (Human annotators will likely agree this is *not* offensive).
+
+2.  **Nature of the Allegation**
+    *   **Indicator:** Does the text make a hotly debated factual claim about an individual or event that lacks direct insult?
+    *   **Observable Indicators:**
+        *   Accusations of specific harm against named individuals (e.g., "brain damage from shots").
+        *   Factual claims about external events where policy violation is unclear (e.g., "Trump did not care" vs. "Your shots caused harm").
+        *   Political rhetoric that asserts a debatable fact rather than expressing a clear stance with emotional vocabulary.
+    *   **Rule:**
+        *   If the text relies on verifying an event or makes a claim where the degree of "offensiveness" depends on external context or is a grey area between speech and harassment (and lacks explicit slurs/profanity), predict **highly uncertain**. (This correlates with the finding that specific factual accusations without explicit hate markers led to annotator disagreement).
+
+3.  **Political Context vs. Personal Attack**
+    *   **Indicator:** Rhetoric about groups/principles vs. rhetoric about specific victims.
+    *   **Observable Indicators:**
+        *   Broad political debates or slogans (e.g., "Welcome to #Socialism", "Democrats are evil").
+        *   Questions phrased as challenges to consensus (e.g., "How can anyone disagree...").
+    *   **Rule:**
+        *   Even if the topic is controversial, if the language is clearly inflammatory rhetoric (slang, strong adjectives) without personal directness or specific factual blame to verify, predict **not uncertain**. Annotators generally align clearly on the aggressiveness of general political hate speech.
+        *   If the text is a "debatable claim" (requires background to judge facts vs. offense) without standard hate speech vocabulary, increase certainty prediction.
+
+**Integration Rule:**
+Start by checking **Clarity of Violation**. If clear violation or clear benign -> **not uncertain**. If it is a Debatable Claim/Factual Allegation lacking clear insulting language -> **highly uncertain**. Avoid using "somewhat uncertain" as the dataset indicates binary divergence (clear agreement vs. clear disagreement on this corpus), but if cues are mixed, you may choose "somewhat uncertain".
+
+**Constraint:**
+Ensure your final output token is exactly one of the three required labels.
+
+not uncertain
+somewhat uncertain
+highly uncertain
+
+highly uncertain

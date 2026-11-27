@@ -1,0 +1,2 @@
+benchmark,condition,method,k,n_items,rho_mean,rho_sd,rho_range,items_flip,max_abs_diff,diff_ci_lo,diff_ci_hi
+MDAgreement,labelled,single_hedge,3,3051,0.2841518808497531,0.009927395230008145,0.01977320403372962,0.26778105539167485,0.01977320403372962,-0.04562107702520004,0.00443463090334632

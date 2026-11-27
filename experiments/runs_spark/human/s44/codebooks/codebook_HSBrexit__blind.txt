@@ -1,0 +1,45 @@
+---
+
+# Codebook for Annotator Uncertainty Judgement
+
+**Objective**
+Predict the stability of an annotator's decision process regarding a specific tweet. The goal is to assess whether an annotator would reach the same label conclusion consistently across repeated attempts, considering the potential for ambiguity between political discourse and safety violations.
+
+**Key Dimensions**
+1.  **Identity Specificity**
+    *   **Indicator:** Does the text explicitly name a protected group (e.g., "Muslim", "Jewish", "Black", "Foreingers") rather than using abstract categories?
+    *   **Effect:** Generic policy references (e.g., "Immigration rates" without specifying group) suggest higher stability (**lower uncertainty**). Specific group attribution in a contentious context (e.g., "Islam migrants", "Muslim community") increases interpretive variance (**higher uncertainty**).
+2.  **Affective vs. Factual Framing**
+    *   **Indicator:** Is the text grounded in data/events or driven by emotional/threat-based language?
+    *   **Effect:** Factual correspondence (e.g., "Referendum results") indicates stability (**lower uncertainty**). Dramatic, fear-based, or hyperbolic framing (e.g., "Terrorist influx", "Mass illegal immigration") indicates higher ambiguity regarding safety protocols (**higher uncertainty**).
+3.  **Boundary Ambiguity (Safety vs. Politics)**
+    *   **Indicator:** Does the content signal whether it falls into the realm of protected political opinion or hate speech/safety violation?
+    *   **Effect:** Clear policy debate without identity targeting suggests annotators consistently classify as political (**lower uncertainty**). Content that oscillates between policy opinion and group endangerment (e.g., "Ban Islam migrants") relies on subjective safety thresholds (**higher uncertainty**).
+4.  **Threat and Exclusionary Nuance**
+    *   **Indicator:** Are terms implying harm, exclusion, or removal present?
+    *   **Effect:** Direct exclusion commands ("Deport", "Expel") or explicit hate metaphors ("Hitler", "Breeding") universally increase variance due to safety sensitivity (**highly uncertain**). Rhetorical expressions of tension or rhetorical "us vs them" without explicit commands or metaphors increase variance moderately (**somewhat uncertain**).
+
+**Decision Logic**
+*   **not uncertain:** The text describes general demographic trends, economic policy, or historical events without specifying or targeting a protected group's negative attributes. Even if the *label* is "not hate speech", if the text avoids identity markers and uses neutral tone, the annotator is confident.
+*   **somewhat uncertain:** The topic involves migration or security policy but relies on group identity (e.g., "Muslims", "Refugees") in a political context. Annotators must decide if the group targeting is political criticism or hate speech. Phrases like "threat", "influx", or "Scary" appear but lack explicit commands or dehumanization.
+*   **highly uncertain:** The text combines identity targeting with strong exclusionary language ("Ban", "Expel"), dehumanizing terms ("Terrorist", "Hate", "Bloodline"), or religious metaphors used to validate exclusion. Even if the *assigned label* is "not hate speech", the presence of these keywords makes annotators highly unstable in their judgment calls.
+
+**Decision Steps**
+1.  **Scan for Identity Markers:** Identify if a protected group is explicitly named. If yes, proceed to step 2. If no, classify as **not uncertain** (political/factual).
+2.  **Evaluate Framing:** Check for threat/hate words ("Terrorist", "Hate", "Invade", "Breeding").
+    *   If Absent: Check for explicit exclusion commands ("Deport", "Expel").
+        *   If Present: **highly uncertain**.
+        *   If Absent: **somewhat uncertain** (Policy tied to Identity).
+    *   If Present: Do not classify as **not uncertain**.
+        *   Combine with Identity Markers (Step 1): **highly uncertain**.
+        *   Without clear Identity Markers (e.g., "Banning immigrants" generally): **somewhat uncertain**.
+3.  **Assess Absolute Ambiguity:** If the tweet presents a scenario where the distinction between political speech and hate speech is blurry (e.g., "Scary" political outcome linked to a group), classify as **somewhat uncertain**.
+4.  **Safety vs. Politics:** If terms like "Hitler", "Scapegoat", or direct expulsion commands appear, classify as **highly uncertain** regardless of the "Not Hate Speech" label consistency.
+
+**Conclusion Constraint**
+End your response with exactly one of the following uncertainty categories based on the logical derivation above:
+* "not uncertain"
+* "somewhat uncertain"
+* "highly uncertain"
+
+---

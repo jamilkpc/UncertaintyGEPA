@@ -1,0 +1,48 @@
+---
+
+### Annotation Codebook for Arabic Tweet Misogyny/Sexism Uncertainty Judgments
+
+**Task Objective:**
+Predict the variance (instability) a human annotator would exhibit when labeling an Arabic tweet for misogyny or sexism across repeated draws.
+- **"not uncertain"**: Annotators are expected to agree on the label (High Stability).
+- **"somewhat uncertain"**: Annotators show some disagreement or indecision (Moderate Stability).
+- **"highly uncertain"**: Significant disagreement or context-lacking ambiguity (Low Stability).
+
+---
+
+### Dimensions and Indicators
+
+**Dimension 1: Target Explicitness**
+*   **High Explicitness (Indicator):** Direct naming of female groups (e.g., "women," "feminists," "daughters," "Saudis" referring to women), specific references to women's bodies/roles, or clear gendered labels.
+*   **Low Explicitness (Indicator):** Vague references to "those people," "society," or gender targets implied only through context without direct mention.
+
+**Dimension 2: Sentiment Clarity**
+*   **Hostile Intent (Indicator):** Clear insults (e.g., trash, scum), threats (e.g., "God takes," "cursed"), demeaning comparisons (e.g., animals, objects), or aggressive challenges to female status.
+*   **Ambiguous Intent (Indicator):** Mixed valence (e.g., complaining about women's behavior while simultaneously expressing sympathy), rhetorical questions where the offensiveness is debatable, or defensive irony (e.g., "I love women" used to suggest women dominate men).
+
+**Dimension 3: Linguistic Structure**
+*   **Standard Structure (Indicator):** Legible syntax, even if in colloquial dialect, standard Arabic, or heavy slang.
+*   **Irregular Structure (Indicator):** Gibberish, spam-like noise, or fragmented text *without* recognizable semantic meaning regarding gender dynamics.
+
+---
+
+### Combination Rules for Output
+
+1.  **Assign "not uncertain"** when:
+    *   **Target Explicitness** is High **AND** **Sentiment Clarity** is Hostile (e.g., direct insults against women/feminists).
+    *   **Instruction Override:** Regardless of Linguistic Structure, if the target is explicitly women/feminists and the tone is clearly hostile/insulting, do not increase uncertainty based on slang, dialect, or sentence length.
+    *   *Example:* "These feminists are God's trash" (Colloquial slang vs "God takes women").
+
+2.  **Assign "somewhat uncertain"** when:
+    *   **Target Explicitness** is Low **OR** **Sentiment Clarity** is Ambiguous.
+    *   Text uses generalized moralizing where the specific gender target must be inferred (e.g., "Men and women are destroying the house" - unclear if attack on men or women).
+    *   Text contains mixed valence where the intent (warning vs. attack) is debated but not incoherent.
+    *   *Example:* "Women addicted to Twitter accounts are misleading men."
+
+3.  **Assign "highly uncertain"** when:
+    *   **Context-Lacking Ambiguity:** Significant reliance on specific sub-cultural slang where the meaning of "women" vs. "societysls" is impossible to distinguish without cultural expertise, **AND** the sentiment is not clearly hostile.
+    *   Text appears to be ironic or defensive against misogyny disguised as political commentary (e.g., "We hate feminists" said by a male group organizer without clear hostile context).
+    *   Text is fragmented/broken syntax enough to make the target unidentified.
+    *   *Example:* "The website women curse you for... no one talks about men's honor." (Target of curse unclear, mixed narrative).
+
+---

@@ -1,0 +1,4 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+ConvAbuse,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.15983303897832762,-0.30451448886373855,-0.06298385480310459,838
+ConvAbuse,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.2712824493271339,-0.3563509199780313,-0.18628939854518367,837
+ConvAbuse,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.3065805356777811,-0.4198174721547172,-0.1907787083595685,838

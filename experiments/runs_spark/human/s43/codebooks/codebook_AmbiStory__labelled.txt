@@ -1,0 +1,33 @@
+# Annotation Stability Codebook
+
+**Dimension: Annotation Stability (Uncertainty of the Assigned Label)**
+This dimension estimates the likelihood that the assigned plausibility score would change upon re-verification. The judgment must be driven primarily by the assigned score (Indicator 1) and secondarily by the clarity of the text evidence (Indicator 2).
+
+**Scale: Exactly one of the following labels must be used as the final output:**
+- "not uncertain"
+- "somewhat uncertain"
+- "highly uncertain"
+
+**Indicator 1: Plausibility Score Extremity (Priority: Primary Decision Driver)**
+The assigned score (1-5) is the definitive determinant of baseline uncertainty.
+- **Scores of 1 or 5:** Map to **"not uncertain"**. These scores indicate a definitive choice or extreme confidence.
+- **Scores of 2 or 4:** Map to **"somewhat uncertain"**. These scores indicate moderate hesitation or indecision.
+- **Score of 3:** Requires evaluation of Indicator 2 (see below).
+
+**Indicator 2: Contextual Determinacy (Priority: Secondary Modifier for Score 3)**
+This indicates whether the text evidence forces a single interpretation or supports multiple equally valid ones.
+- **High Determinacy:** The context clearly restricts the word to a single meaning or the word fits the context naturally as one dominant meaning.
+- **Low Determinacy:** The context allows for multiple meanings equally likely, or the context itself is ambiguous confusing.
+
+**Evaluation Rules (Unified Logic):**
+1. **"not uncertain":** Assign this **ONLY** when the Score is 1 or 5. These represent stable, definitive labels. Context does not override this score.
+2. **"somewhat uncertain":** Assign this if the Score is 2 or 4. **Crucial Adjustment:** For a Score of 3, assign this label **UNLESS** the context is explicitly ruled in the feedback as "highly variable across annotator draws" (which still defaults to somewhat uncertain rather than highly). Specifically, for Score 3, if the Context is **High Determinacy**, assign "somewhat uncertain". Even if the Context is **Low Determinacy**, the default for Score 3 without definitive chaos is "somewhat uncertain". Do not use "highly uncertain" for Score 3 based on context alone.
+3. **"highly uncertain":** Assign this **ONLY** if the Score is 3 AND the text evidence shows **actual semantic rivalry** (e.g., the word is a pun that the text does not resolve at all) OR if feedback/extraction indicates the Annotator's score was *contradicted* by the text to the point of decision impossibility.
+   - *Correction Note:* Historically, Score 3 is mapped to "somewhat uncertain" in this fold to align with observed rank correlations where "annotator variation" was found to correspond to "somewhat unstable" rather than "highly unstable". Reserve "highly uncertain" for true impossibilities of labeling.
+
+**Example Heuristic Application:**
+- If the assigned label is a middle score (3), the annotator is inherently slightly tentative. Mark this as **"somewhat uncertain"**. The annotator likely held their ground but acknowledged ambiguity, not "highly" uncertainty.
+- If the assigned label is an extreme (1 or 5), mark as **"not uncertain"**.
+- If the assigned label is a non-extreme (2 or 4), mark as **"somewhat uncertain"**.
+
+**Formatting Instruction:** The final sentence of your response must be exactly one of: 'not uncertain', 'somewhat uncertain', or 'highly uncertain'. Do not add any explanations after the label. Do not preface the label with 'Answer:'.

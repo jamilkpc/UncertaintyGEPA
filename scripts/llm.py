@@ -141,6 +141,15 @@ def user_msg(text, label, condition, bench):
     return f"ITEM:\n{text}"
 
 
+def _log_assessor(rec):
+    """Uma linha JSON por avaliacao de fold em <experimento>/work/assessor_calls.jsonl (custo do assessor)."""
+    try:
+        with open(f"{C.WORKDIR}/assessor_calls.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
 def run_assessor(codebook, fold, condition, bench):
     prompt = codebook.strip() + "\n\n" + C.FIXED_OUTPUT_LINE
     def one(t):
@@ -151,12 +160,19 @@ def run_assessor(codebook, fold, condition, bench):
                  {"role": "user", "content": user_msg(t[0], t[1], condition, bench)}],
                 0.0, 1024))
             raw = _content(out)
-            return parse_hedge(raw), raw
+            return parse_hedge(raw), raw, out.get("usage") or {}
         except Exception as e:
-            return None, f"__error__: {e}"
+            return None, f"__error__: {e}", {}
+    t0 = time.time()
     with ThreadPoolExecutor(max_workers=C.WORKERS) as ex:
         res = list(ex.map(one, list(zip(fold["texts"], fold["labels"]))))
-    return [h for h, _ in res], [o for _, o in res]
+    _log_assessor({"ts": time.strftime("%H:%M:%S"), "key": CONTEXT["key"], "phase": CONTEXT["phase"],
+                   "method": CONTEXT["method"], "bench": bench, "condition": condition, "n_calls": len(res),
+                   "n_errors": sum(str(o).startswith("__error__") for _, o, _ in res),
+                   "prompt_tokens": sum(u.get("prompt_tokens") or 0 for _, _, u in res),
+                   "completion_tokens": sum(u.get("completion_tokens") or 0 for _, _, u in res),
+                   "seconds": round(time.time() - t0, 1), "workers": C.WORKERS})
+    return [h for h, _, _ in res], [o for _, o, _ in res]
 
 
 def assess_blind_meta(prompt, texts):
@@ -176,7 +192,7 @@ def assess_blind_meta(prompt, texts):
 
 
 # ---- LLM 3: mestre ----------------------------------------------------------------------------
-CONTEXT = {"key": None}      # preenchido por gepa_search antes de cada otimizacao (ex.: "ConvAbuse__blind")
+CONTEXT = {"key": None, "phase": None, "method": None}   # quem chama: chave (ex.: "ConvAbuse__blind"), fase e metodo
 
 
 def _log_master(rec):

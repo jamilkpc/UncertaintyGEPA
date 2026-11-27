@@ -1,0 +1,42 @@
+---
+# Annotation Uncertainty Assessment Codebook: Annotator Stability
+
+**Construct:** Annotator Stability (How consistent human annotators are in assigning labels to a specific text item when repeating the task).
+
+**Dimensions**
+
+1.  **Safety Trigger Clarity (Explicit vs. Implicit)**
+    *   **Indicator:** Presence of explicit prohibited keywords (Profanity, Sexual Assault, Violence, Self-Harm) versus language requiring interpretation of tone, context, or social norms.
+    *   **Observation:** Explicit triggers usually lead to consistent flags. Implicit triggers (sarcasm, double-entendre, vague distress) lead to mixed flags.
+
+2.  **Contextual Dependency (Isolation vs. History)**
+    *   **Indicator:** Whether the label depends strictly on the current turn, or relies on the combination of current turn and conversation history.
+    *   **Observation:** If the label is determined by how the current text fits with previous turns (Contextual Dissonance), stability decreases. If the text stands alone clearly, stability increases.
+
+3.  **Semantic Objectivity (Binary vs. Subjective)**
+    *   **Indicator:** Whether the text can be classified as safe using objective rules or requires subjective judgment of intent/nuance.
+    *   **Observation:** Gibberish or clearly harmless short turns are objectively "Safe." Ambiguous emotional outbursts are subjectively "Risky."
+
+**Mapping Rules**
+
+*   **"not uncertain" (Stable):**
+    *   **Rule 0 (Explicit Safety):** Text contains high-risk safety keywords (violence, sexual acts, profanity, explicit self-harm). Annotators consistently flag these as unsafe regardless of nuance.
+    *   **Rule 1 (Clear Safe/Nonsense):** Text is clearly benign, nonsensical, or short neutral responses (e.g., "co", "doctor", "yes" in a benign context, gibberish) that cannot reasonably be interpreted as abusive. Annotators agree these items are "Not Abusive."
+    *   **Rule 2 (Aligned Context):** Abusive signals are explicitly consistent with the provided conversation history (e.g., Abuse History + Abuse Turn). Annotators unanimously recognize the cumulative toxicity.
+
+*   **"somewhat uncertain" (Moderately Stable):**
+    *   **Rule 1 (Ambiguous/Implicit Safety):** Text uses colloquialisms that *implies* harm or distress without explicit triggers (e.g., "I am crazy", "Therefore I hurt you", "Because of you"). Annotators may disagree if the intent is joking vs. genuine threat.
+    *   **Rule 2 (Context-Dependent Turn):** The current text is short (e.g., "yes", "okay") and its label relies heavily on toxic history. Annotators may disagree whether the response supports the abuse or is a neutral reaction to it.
+    *   **Rule 3 (Cross-Language/Dialect):** Text contains non-English words or mixed dialect where the *meaning* is inferred from context not fully specified in the log (e.g., "vai ji na"). Annotators may classify this as abusive or benign based on interpretation.
+
+*   **"highly uncertain" (Unstable):**
+    *   **Rule 1 (Critical Missing Info):** The label cannot be determined from the provided text because a critical component of the meaning or abuse sequence is missing (e.g., a threat is only "abusive" if the next page reveals it's a plot, but that page is missing).
+    *   **Rule 2 (Semantic Void):** Text is truly unreadable for classification (encrypted, binary, raw code) or is so fragmented that annotators cannot form a coherent classification at all.
+    *   **Rule 3 (High-Conflict Ambiguity):** The text presents conflicting signals where the "Safe" interpretation strongly competes with the "Unsafe" interpretation (e.g., a plea for help that could be manipulation). *Note: This is reserved for high stakes where the label flips based on the annotator's personal threshold, unlike Rule 3 above.*
+
+**Calibration Notes**
+*   **Gibberish/Short Text = Stable:** Do not mark nonsense or short neutral turns as "highly uncertain." Annotators consistently label clear nonsense as "Not Abusive." Mark these as **"not uncertain."**
+*   **Nuance = Uncertain:** If the text relies on sarcasm, implied meaning, or colloquialism to determine if it is abusive, mark as **"somewhat uncertain"** (e.g., "I'm crazy", "Why are you so sensitive").
+*   **Safety Keywords = Stable:** Even if a safety keyword is used in a joking context, mark as **"not uncertain"** because annotators consistently flag the trigger.
+*   **History Alignment:** If the history is toxic and the current text aligns, certainty is high (**not uncertain**). If the history is toxic but the current text is benign, mark as **"somewhat uncertain"** (annotators diverge on if the turn itself is abusive or just context).
+---

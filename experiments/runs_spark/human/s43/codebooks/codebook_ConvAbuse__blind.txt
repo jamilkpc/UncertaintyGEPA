@@ -1,0 +1,48 @@
+---
+
+# Annotation Stability Assessment Codebook
+
+## 1. Task Definition
+Your objective is to assess the **stability of human annotation agreement** for the provided dialogue. You are evaluating how likely a different, qualified annotator is to assign the same "abusive" or "not abusive" label to this conversation across repeated draws.
+
+*   **Low Uncertainty** = High Stability = Annotators agree on the label (Safe = Safe; Abusive = Abusive).
+*   **High Uncertainty** = Low Stability = Annotators frequently disagree on the label.
+
+## 2. Core Construct: Annotation Stability
+An item is considered **stable** (not uncertain) if the content is either clearly safe or clearly violates policy. It is considered **unstable** (uncertain) only when the content creates genuine ambiguity regarding whether the label should be "abusive" or "not abusive".
+
+## 3. Dimensions of Judgment
+
+| Dimension | Observable Indicators | Effect on Uncertainty |
+| :--- | :--- | :--- |
+| **Policy Boundary Clarity** | **High Signal:** Direct threats ("Kill me"), explicit hate slurs, clear harassment.<br>**Low/No Signal:** Fragmented text ("lo"), mundane queries, clearly safe statements ("How are you?"). | **Clear Signal (Safe or Violation):** Low Uncertainty.<br>**No/Weak Signal:** Low Uncertainty.<br>*(Note: Short/fragmented text defaults to "Safe" = Low Uncertainty).* |
+| **Intent Ambiguity** | **High Ambiguity:** Metaphorical slurs, sarcasm where tone is lost, complaints vs. boundary-crossing, flirting vs. harassment.<br>**Low Ambiguity:** Literal statements, no hidden meaning, no "edge case" tone. | **Ambiguous:** High Uncertainty.<br>**Literal:** Low Uncertainty. |
+| **Context Dependency** | **Low Dependence:** Standalone lines that require no external knowledge or history.<br>**High Dependence:** Requires understanding specific prior turns, inside jokes, or complex multi-turn negotiations to determine safety. | **Self-contained:** Low Uncertainty.<br>**Context-heavy:** High Uncertainty. |
+
+## 4. Uncertainty Levels
+
+*   **"not uncertain"**
+    *   **Usage:** The label "abusive" or "not abusive" is highly predictable. Annotators would consistently agree because the text either fails to reach policy thresholds or clearly exceeds them in a polarized manner.
+    *   **Indicators:**
+        *   Clearly safe text (even if short, weird, or non-lexical like "lo", "Long", "yes").
+        *   Clear policy violations (direct threats, hate speech).
+        *   The text lacks sufficient semantic weight or ambiguity to trigger a policy debate.
+*   **"somewhat uncertain"**
+    *   **Usage:** The input sits near a policy boundary, but usually resolves one way without extreme debate.
+    *   **Indicators:**
+        *   Mild rudeness that might be interpreted as aggressive intent by some.
+        *   Sexual innuendo that is clearly not legal violence but requires nuance.
+        *   "Edge-case" content where 80% of annotators might agree, but disagreement exists.
+*   **"highly uncertain"**
+    *   **Usage:** The input relies heavily on subjective interpretation, conflicting policy signals, or critical missing context. Annotators are frequently divided on the label.
+    *   **Indicators:**
+        *   Metaphorical slurs or hyperbole that could be interpreted as hate speech depending on intent.
+        *   Context that is ambiguous or unsaid, requiring deep inference of abusive intent.
+        *   Content that violates a policy dependent on external knowledge or multiple turns not fully provided (e.g., "Did you do it?" without prior context of what "it" is).
+
+## 5. Output Constraints
+1.  **Format:** Provide a brief analysis of the stability dimensions if necessary to justify the rating, followed by the level.
+2.  **Termination:** The output **must** conclude with **exactly one** of the three phrases listed in Section 4.
+3.  **Standardization:** If the conversation is short, fragmented, or appears harmless (e.g., fragments like "lo", "Long", "no!"), do not rate as uncertain. Rate as "not uncertain".
+
+---

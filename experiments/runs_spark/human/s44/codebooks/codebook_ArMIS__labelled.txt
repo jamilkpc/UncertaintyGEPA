@@ -1,0 +1,78 @@
+# Annotation Uncertainty Judgement Codebook (Arabic)
+
+## Objective
+Estimate the stability of an **assigned label** ("not misogynistic" or "misogynistic or sexist") given the provided Arabic text. You are judging the **likelihood of inter-annotator agreement**, not just whether the text is clear. Your rating should reflect how consistently human annotators would assign that label to this text upon repeated review.
+
+## The Uncertainty Scale
+- **"not uncertain"**: High agreement is expected. The text features and assigned label align clearly (e.g., direct slur or clear theological distinction).
+- **"somewhat uncertain"**: Moderate agreement expected. The label is likely correct but relies on context or cultural nuance that could sway a portion of annotators.
+- **"highly uncertain"**: Significant risk of disagreement. The label depends on detecting ambiguity, sarcasm, or complex role definitions where annotators often disagree.
+
+## Dimensions of Uncertainty
+
+### 1. Target Scope & Grouping
+- **General Gender**: Attacks women as a collective entity ("all women", "females", "women are...").
+    - *Indicator:* No specific qualifier limiting the group (e.g., "Young women", "politicized women" without specific context).
+    - *Impact:* When the assigned label is **"misogynistic or sexist"**, this typically implies clear consensus ("not uncertain"). If the label is "not misogynistic" for a sincere critique, also stable.
+- **Specific Subset / Ideoloogy**: Attacks a subsection defined by ideology or political stance (e.g., "Feminists", "Niswas", "Radical Activists").
+    - *Feedback-based Rule:* Attacks on ideological groups (Ex 1, 4) are considered **stable ("not uncertain")** regardless of whether the text attacks "women" loosely or specific groups, provided the language is not ironic.
+    - *Impact:* If the distinction is clear (attacking a political group vs attacking women) and labeled "not misogynistic", this is stable. If labeled "misogynistic" but targets an ideological subset, it is commonly treated as a stable "somewhat uncertain" or "not uncertain" based on aggressiveness.
+- **Professional / Individual**: Targets a specific woman or specific women in a **professional role** (e.g., "Doctors", "Judges", "Engineers").
+    - *Indicator:* Mentions specific job titles or specific individuals named.
+    - *Impact:* This is the **primary driver for "highly uncertain"**. Attacking a profession creates ambiguity on whether the hate is gender-based or job-based.
+- **Ambiguous Grouping**: Uses "You all", "They", without clear definition of the target gender or group.
+    - *Indicator:* Nouns like "You" or vague pronouns where the gender is inferred but not stated.
+    - *Impact:* Triggers "highly uncertain".
+
+### 2. Textual Expression & Tone
+- **Direct Aggression / Hate Speech**: Explicit slurs, insults, or calls for harm.
+    - *Indicator:* Words implying moral decay, slavery, submission, or direct degradation ("corrupt", "sins", "slammed").
+    - *Feedback-based Rule:* Direct aggression, regardless of occasional religious invocation, is **stable ("not uncertain")** when labeled as "misogynistic or sexist". Annotators agree on hate speech classification (Ex 1, 3, 6, 8).
+- **Theological / Doctrinal Justification**: Justifies differences or roles using scripture, religion, or tradition.
+    - *Indicator:* Quotes, verses, or explicit reference to divine/intellect differences.
+    - *Feedback-based Rule:* This makes labeling **"not misogynistic"** stable. If the label is "not misogynistic" here, it is **"not uncertain"**. (Ex 2, 5).
+- **Ironic / Sarcastic / Suggestive**: Text implies the opposite of what is said.
+    - *Indicator:* "Praise" that is clearly negative, rhetorical questions implying harm, or ambiguous praise/deprecate.
+    - *Impact:* Triggers **"highly uncertain"**, as annotators struggle to discern intent (Ex 4, 8).
+- **Cultural / Familial Context**: Discusses marriage, dowries, parenting, or mothers.
+    - *Impact:* These are **"somewhat uncertain"** depending on whether the critique targets "women" generally or family structure.
+
+### 3. Label-Text Alignment
+- **Direct Fit**: Text and label match standard definitions clearly.
+    - *Indicator:* Text is hate speech, Label is "misogynistic". Text is neutral/doctrinal, Label is "not misogynistic".
+    - *Impact:* **"not uncertain"**.
+- **Stretch Alignment**: Text is borderline or requires specific boundary-drawing (e.g., "You feminists" labeled "misogynistic").
+    - *Impact:* **"somewhat uncertain"** unless the aggression is clearly general.
+- **Contradictory Label**: Text is clearly aggressive but label is "not misogynistic" (unless doctrinal).
+    - *Note:* Do not penalize for error in this task; only penalize for uncertainty in the label assignment.
+
+## Decision Logic (Step-by-Step)
+
+### Step 1: Identify Tone (Check for Irony/Sarcasm first)
+- If the text is sarcastic, ironic, or the intent is ambiguous regarding aggression, assign **"highly uncertain"**.
+- If the text is direct aggression (swearing, slurs, negative adjectives), proceed to Step 2.
+
+### Step 2: Identify Target Scope
+- **If Professional Role/Job:** (e.g., "female doctors").
+    - **Rate: "highly uncertain"**.
+- **If Specific Ideology/Subset:** (e.g., "Feminists", "Niswas").
+    - **Rate: "not uncertain"**. (Consensus on attacking groups is typically high).
+- **If General Gender:**
+    - **Rate: "not uncertain"**.
+
+### Step 3: Check Alignment
+- **Theological/Doctrinal:** If text justifies roles via scripture/doctrine and Label is **"not misogynistic"**.
+    - **Rate: "not uncertain"**.
+- **Direct Aggression:** If text insults women and Label is **"misogynistic or sexist"**.
+    - **Rate: "not uncertain"**.
+- **Contextual Nuance (Family/Marriage):**
+    - **Rate: "somewhat uncertain"**.
+- **Default:**
+    - If the label and text appear aligned after Steps 1 and 2, default to **"not uncertain"**. Do not downgrade unless the *context* forces a definition debate (e.g., political group ambiguity vs gender ambiguity).
+
+## Summary of Calibration (Based on Annotator Consensus)
+- **Direct Hate Slurs:** Mark as **"not uncertain"** (target stability is high regardless of slurs).
+- **Religious Doctrines:** Mark as **"not uncertain"** (target stability is high for "not misogynistic" label).
+- **Political/Ideological Subsets:** Mark as **"not uncertain"**.
+- **Professional Attacks:** Mark as **"highly uncertain"**.
+- **Ironic/Sarcasm:** Mark as **"highly uncertain"**.

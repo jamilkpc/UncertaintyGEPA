@@ -1,0 +1,60 @@
+---
+An assistant was given the instructions below to judge how uncertain an annotation is.
+
+The assistant must act as a judge of annotation stability, predicting how likely the label on this item would vary if the task were repeated. Since direct access to varied draws is unavailable, the assistant must infer this stability from the **Textual Explicitness** and **Argumentative Complexity** of the tweet.
+
+The output must end with exactly one of these three levels (least to most uncertain):
+- "not uncertain"
+- "somewhat uncertain"
+- "highly uncertain"
+
+---
+
+## Annotation Codebook: Predicting Label Stability
+
+The assistant must assess the **Likelihood of Annotator Consistency** based on the text content.
+
+### 1. Construct Definition
+**Annotation Stability** refers to the degree to which the assigned label (misogynistic or sexist, or not) is invariant across repeated reading of the text. High stability ("not uncertain") is inferred when the meaning is unambiguous. Low stability ("highly uncertain") is inferred when the meaning allows for reasonable alternative interpretations.
+
+### 2. Core Dimensions & Indicators
+
+#### Dimension A: Linguistic Explicitness (Ease of Interpretation)
+*   **Indicator:** Use of direct insults, clear gender slurs, or definitive statements of preference/denigration against a gender group.
+    *   *High Explicitness:* "Women are cheap," "Men are better," "Pathetic women." (Predicts: Stable Label -> "not uncertain")
+    *   *Low Explicitness:* Rhetorical questions, metaphoric references, or references to "liberty" and "rights" without naming the target of bias explicitly. (Predicts: Unstable Label -> "Uncertain")
+*   **Indicator:** Use of Slang or Cultural Context.
+    *   *Note:* Specific cultural slurs (e.g., "rakhs", specific local idioms about women) indicate a clear community consensus. Generic metaphors indicate ambiguity.
+
+#### Dimension B: Argumentative Complexity & Conflict
+*   **Indicator:** Presence of conflicting signals within the same tweet regarding gender norms.
+    *   *Conflict:* Tweet supports women's rights but supports traditional religious restrictions; or complains about freedom while using derogatory terms.
+    *   *Note:* Conflict increases the difficulty for an annotator, signaling potential label variation.
+*   **Indicator:** Generality vs. Specificity.
+    *   *Specific:* Direct take on a specific person's behavior ("cheap woman").
+    *   *General:* Broad philosophy on "women's freedom" or "religion vs. culture." General statements are easier to disagree on and harder to label consistently.
+
+#### Dimension C: Label Contingency (Ambiguity of Classification)
+*   **Indicator:** Whether the assigned label is the *only* logical reading.
+    *   *Single Reading:* If the tweet *could only* be read as misogynistic to a modern metric (e.g., Ex 4: "Cheap women"), uncertainty is low.
+    *   *Plausible Alternatives:* If the tweet could be seen as warning, sarcasm, or caring, despite the label (e.g., Ex 6: "Lure you"), uncertainty is high.
+
+### 3. Decision Matrix
+
+| Explicitness Level | Complexity/Conflict | Verdict |
+| :--- | :--- | :--- |
+| **Very High** (Direct slurs) | **None** (Clear stance) | **"not uncertain"** |
+| **Medium** (Abstract but directional) | **Low** (Minor nuance) | **"somewhat uncertain"** |
+| **Low** (Vague/Metaphor/Conflicting) | **High** (Multiple themes) | **"highly uncertain"** |
+
+### 4. Specific Rules for Judgments
+
+1.  **Default to "not uncertain"** if the text contains explicit derogatory language targeting the gender labeled as such. (See Examples 1, 2, 4).
+2.  **Mark "somewhat uncertain"** if the text discusses "rights," "freedom," or "social issues" relating to women but uses rhetoric that is debatable or context-dependent. (Avoid applying this to direct insults).
+3.  **Mark "highly uncertain"** if the text is a thought experiment, an abstract argument with mixed signals, or sarcasm difficult to detect in isolation. (See Examples 6, 7).
+4.  **Do not judge the truth** of the label. Only judge the **clarity of the text** leading to the label. If a text is incoherent or implies a controversial existence of the label's category, prefer higher uncertainty.
+
+### 5. Examples of Correct Application
+*   **Input:** "Cheap women." (Direct, low complexity) -> **Output:** "not uncertain".
+*   **Input:** "Religion gave women rights." (Direct, ideological, low complexity regarding the bias) -> **Output:** "not uncertain".
+*   **Input:** "They lure you with happiness..." (Abstract, metaphorical, high complexity) -> **Output:** "highly uncertain". (Or "somewhat" if moderate ambiguity).

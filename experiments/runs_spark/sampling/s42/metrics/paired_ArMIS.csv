@@ -1,0 +1,14 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+ArMIS,method_vs_seed,blind,GEPA,GEPA,single_hedge,0.15842358655599964,-0.04334722820310494,0.36714360252912553,144
+ArMIS,method_vs_seed,blind,pros_cons,pros_cons,single_hedge,-0.0057658126388384495,-0.24067124705575188,0.23080125720974884,142
+ArMIS,method_vs_seed,blind,topk_wrong,topk_wrong,single_hedge,-0.019133333894740402,-0.2505078569034284,0.20993907208376753,144
+ArMIS,method_vs_seed,labelled,GEPA,GEPA,single_hedge,0.011422931917570656,-0.2055427845003282,0.232897107210603,145
+ArMIS,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,0.019345481224084166,-0.1960928454334381,0.2249787069925707,145
+ArMIS,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.06004839348817244,-0.280292704018133,0.15308276823389466,144
+ArMIS,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.1528232288649573,-0.3805476847580083,0.06769114231996992,144
+ArMIS,label_effect,both,GEPA,GEPA labelled,GEPA blind,-0.07727538365519762,-0.2823854870086601,0.1361375640298861,145
+ArMIS,label_effect,both,pros_cons,pros_cons labelled,pros_cons blind,0.11190977182922261,-0.14222050712021583,0.3505214897258416,143
+ArMIS,label_effect,both,single_hedge,single_hedge labelled,single_hedge blind,0.06809581144661367,-0.13653577707105766,0.27186135560901975,144
+ArMIS,label_effect,both,topk_wrong,topk_wrong labelled,topk_wrong blind,-0.06559408352360324,-0.30654377644456804,0.17474430830824278,144
+ArMIS,hedge_vs_g,blind,GEPA,hedge,g_m,0.18761809218747347,-0.053828836599538125,0.42798779056754555,145
+ArMIS,hedge_vs_g,labelled,GEPA,hedge,g_m,0.11034270853227586,-0.13519422005312576,0.33916979507702777,145

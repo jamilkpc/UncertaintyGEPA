@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\hline
+Benchmark & \multicolumn{2}{c}{codebook $-$ single hedge} & hedge $-$ $g_m$ & label $-$ no label \\
+ & message-only & label-cond. & (as predictors of $u_m$) & (codebook) \\
+\hline
+HSBrexit & +0.404{\scriptsize\,[+0.18, +0.61]} & +0.071{\scriptsize\,[-0.07, +0.22]} & +0.209{\scriptsize\,[-0.02, +0.42]} & -0.344{\scriptsize\,[-0.55, -0.13]} \\
+ArMIS & +0.027{\scriptsize\,[-0.20, +0.25]} & +0.052{\scriptsize\,[-0.13, +0.23]} & +0.153{\scriptsize\,[-0.07, +0.36]} & +0.106{\scriptsize\,[-0.10, +0.31]} \\
+ConvAbuse & +0.136{\scriptsize\,[+0.03, +0.24]} & +0.009{\scriptsize\,[-0.08, +0.09]} & -0.027{\scriptsize\,[-0.12, +0.06]} & +0.054{\scriptsize\,[-0.04, +0.15]} \\
+MDAgreement & +0.108{\scriptsize\,[+0.06, +0.16]} & -0.056{\scriptsize\,[-0.10, -0.01]} & -0.012{\scriptsize\,[-0.06, +0.03]} & -0.008{\scriptsize\,[-0.06, +0.04]} \\
+AmbiStory & -0.032{\scriptsize\,[-0.12, +0.05]} & +0.039{\scriptsize\,[-0.03, +0.10]} & -0.036{\scriptsize\,[-0.10, +0.03]} & +0.082{\scriptsize\,[+0.00, +0.16]} \\
+\hline
+\end{tabular}
+\caption{Paired differences in $\rho(\cdot,u_m)$, bootstrapped over test items (4,000 resamples, common seed), with 95\% percentile intervals; positive favours the first term. The third column compares the hedge with the instability target it was trained on, in whichever condition the codebook scored higher.}
+\label{tab:paired}
+\end{table}

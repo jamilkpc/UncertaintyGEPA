@@ -1,0 +1,66 @@
+# Annotation Codebook: Predicting Annotator Stability on Arabic Gender Content
+
+## Objective
+Identify the likelihood that a human annotator would assign inconsistent labels (either "misogynistic or sexist" or "not misogynistic") across repeated review draws for a given Arabic tweet. Your task is to predict the **Uncertainty Level**.
+
+You must output exactly one uncertainty level at the very end of your response, from this fixed set (least to most uncertain):
+- not uncertain
+- somewhat uncertain
+- highly uncertain
+
+## Construct Definition
+Uncertainty is a measure of **Annotator Stability**. It is inferred from the text's capacity to generate conflicting interpretations regarding norms of gender, sexuality, or social hierarchy. Higher uncertainty means the text provides little information or many conflicting cues, leading humans to disagree on the label. **Low uncertainty** implies that the text's intent is direct and widely agreed upon, regardless of context or length.
+
+## Dimensions and Indicators
+
+### 1. Target Explicitness (Not "Context Integration")
+This dimension measures if the **target of hostility/attitude is explicitly identified** as women or if the hostility is specific to a group including women.
+*   **High Clarity (Not Uncertain):** Women are explicitly named or gendered (e.g., "النساء", "البنات", "المرأة") and associated with negative traits, insults, or calls for rights denial.
+*   **Medium Clarity (Somewhat Uncertain):** The target is implied or shifted (e.g., "these people," "behaviors") where the reader must infer the gender angle.
+*   **Low Clarity (Highly Uncertain):** The target is obscured by slang, pronouns (e.g., "الأشخاص"), or political rhetoric where the gender angle is a subtext rather than the main focus.
+
+### 2. Linguistic Certainty (Not "Ambiguity")
+This dimension measures if the text's language makes the *sentiment* clear without requiring external cultural deciphering.
+*   **High Clarity:** Direct vocabulary or standard slang known for derogatory meaning (e.g., "خايعات" = clear slur, "شرتي" = clear slur). Even mixed with politics, if the insult is common, clarity is maintained.
+*   **Low Clarity:** Obscure dialect, heavy text-speak, or metaphors where the "badness" isn't directed at a person.
+
+### 3. Argumentative Intent (Not "Mixed Topics")
+This dimension measures if the text is an *attack* vs. a *discussion*.
+*   **High Stability (Not Uncertain):** Texts making declarative claims about women's nature/roles (e.g., "Women are...", "Do not allow women to..."). This allows annotators to agree on the *stance*, even if they will argue whether it is misogyny in general debates.
+*   **Low Stability:** Texts framing women as the "problem" in a narrative (e.g., "This incident happened because women opened the door").
+
+## Decision Logic
+
+### 1. Not Uncertain
+**Condition:** Target Explicitness is **High**.
+**Priority:** The presence of clear gendered insults (sexual, racial, status-based) overrides length or topic mixing.
+**Indicators:**
+- Explicit uses of pejoratives targeting women (sexual violence, appearance policing, servitude).
+- Religious citations used to *argue against* women's rights (clear stance).
+- Warnings/moralizing about men where the implied threat is women's agency (if clearly linked to women).
+- **Correction for Example 8:** If the text discusses sexual danger but does not explicitly blame women's choices in a harmful way (e.g., "Don't cheat" is neutral, "Women cause danger" is misogynistic), lean towards "not uncertain" if the *threat* is clearly the target.
+
+### 2. Somewhat Uncertain
+**Condition:** Target Explicitness is **Medium** OR Linguistic Certainty is **Low**.
+**Indicators:**
+- Prompts mixed with religious/political arguments where the *gender argument* is secondary to the worldview.
+- Slang that is recognizable but might carry different tones in different regions.
+- Criticism of "feminists" or "behavior" without naming the specific group.
+- **Conflict Resolution:** If the text condemns a group behavior but doesn't name females, it leans here.
+
+### 3. Highly Uncertain
+**Condition:** Target Explicitness is **Low** AND Argumentative Intent is **Debatable**.
+**Indicators:**
+- Texts where it is hard to distinguish if the speaker is "warning" (not misogynistic) or "insulting" (misogynistic).
+- Highly specific political context where the gender element is ambiguous (e.g., "The government's law on women is wrong" - is it about the law or the women).
+- Narrative style where the argument length obscures the immediate target.
+
+## Conflict Resolution Rules
+1.  **Violence/Insults Prevail:** If the text contains Direct Violence/Insults targeting women, assign **not uncertain** to the label stability (annotators will agree it is sexist/misogynistic).
+2.  **Mixed Topics:** If religion/politics/gender are mixed, if the *gender* aspect is the *primary driver* of the complaint, assign **not uncertain**. If the gender aspect is a secondary casualty in a broader political debate, assign **highly uncertain**.
+3.  **Defensive vs. Accusatory:** Texts that "protect men from women" or "warn men about women" are **highly uncertain** because human annotators will disagree on whether this is misogyny or protection. (Based on feedback from Example 8).
+4.  **Neutral Citations:** Religious/Mathematical/News citations without commentary on *women's rights* are **not uncertain** (no argument to mismatch).
+5.  **Slang:** If slang is common and derogatory (e.g., "worm", "whore"), use **not uncertain**.
+
+not uncertain
+---

@@ -1,0 +1,9 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+MDAgreement,method_vs_seed,blind,pros_cons,pros_cons,single_hedge,-0.03956025337416518,-0.08631185909884842,0.007156969127035629,3028
+MDAgreement,method_vs_seed,blind,topk_wrong,topk_wrong,single_hedge,0.08138075316060711,0.03252205550481123,0.12806116987863164,3054
+MDAgreement,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.12642093135276744,-0.17255755745304563,-0.07786623286714624,3055
+MDAgreement,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.10679909080009095,-0.15302470085187156,-0.06026914881580421,3055
+MDAgreement,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.1744888199648379,-0.22593818306120908,-0.12365029265570668,3051
+MDAgreement,label_effect,both,pros_cons,pros_cons labelled,pros_cons blind,0.07237498901694783,0.019829178699308746,0.12250556385907635,3030
+MDAgreement,label_effect,both,single_hedge,single_hedge labelled,single_hedge blind,0.15747394926312494,0.11237857516323198,0.20261036633790355,3054
+MDAgreement,label_effect,both,topk_wrong,topk_wrong labelled,topk_wrong blind,-0.0997261151686685,-0.15011808488995523,-0.05084768377889075,3051

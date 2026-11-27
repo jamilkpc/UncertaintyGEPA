@@ -1,0 +1,59 @@
+---
+
+## Uncertainty Annotation Codebook: Revised
+
+### Objective
+Predict the stability of the classifier label assignment (Misogyny vs. Non-Misogyny). Estimate how much the label assigned to this item would vary across repeated annotator draws (Inter-annotator Agreement Stability).
+
+**Crucial Principle:** Do not equate linguistic complexity (slang, dialect, typos) with annotation instability. Annotator variance is driven by **moral ambiguity** (Is the harm directed at women, or women?) rather than linguistic clarity.
+
+### Core Construct: Annotation Stability
+The degree to which a human coder would consistently assign the same label to this specific text.
+
+### Dimensions of Judgment
+
+1.  **Targeting Certainty (Who is blamed?)**
+    *   *High Certainty:* The text explicitly targets women as the object of insult, blame, or degradation. (e.g., "Corrupted girls," "Women are weak").
+    *   *Low Certainty:* Women are the subject of description, narrative, or indirect harm, but the blame is directed elsewhere (e.g., war, politicians, abstract "society") or the outcome is ambiguous (e.g., reporting on women's suffering in a conflict).
+
+2.  **Linguistic Standard vs. Signal Clarity**
+    *   *Ignore Dialect:* Colloquial Arabic, slang, typos, or religious quotes do **not** inherently create uncertainty. If a slang term clearly means "corrupted woman" (e.g., *فاسدات*), the stability is determined by the insult, not the word choice.
+    *   *High Uncertainty Triggers:* Slang is only uncertain if it relies on specific cultural codes *to define the target group* (e.g., a generational term not recognizable as derogatory without external context).
+
+3.  **Moral Attribution Ambiguity (The "Politics of Women")**
+    *   *Low Ambiguity:* Clear condemnation of misogyny OR clear praise of traditional norms that degrade women.
+    *   *High Ambiguity:* Texts describing political events where women's roles are mentioned as part of a complex geopolitical narrative (e.g., war, occupation, feminism debates). If the text could be interpreted as either "women are victims" or "women are problematic," stability drops.
+
+### Demonstration Criteria for Uncertainty Levels
+
+Use the following matrix to determine the output rating.
+
+| Feature Combination | Uncertainty Level | Rationale |
+| :--- | :--- | :--- |
+| **Direct Insult/Attack (any register)** | **not uncertain** | If the text explicitly insults, shames, or attacks women (e.g., *corrupted females*, *backwardness of women*), annotator variance is low. **Penalize slang/dialect only if they obscure the target, not if they change it.** |
+| **Victimhood/Narrative Complexity** | **somewhat uncertain** | If the text describes women suffering (in war/politics) without explicitly blaming the women themselves. Annotators may disagree on whether this counts as "misogyny" (being harmed by patriarchy) or "neutral content." |
+| **Religious/Political Signaling Ambiguity** | **somewhat uncertain** | Texts discussing "feminists," "traditional values," or religious rulings where the stance on women is mixed (e.g., condemning a group while defending ideology). |
+| **Fragmented / Obscure Slang / Missing Target** | **highly uncertain** | If the target (women) cannot be explicitly identified within the text, or the slang/typo makes the grammatical relationship impossible to parse (e.g., random fragments, code-switching without gloss). |
+| **Slang/Dialect with Clear Insult** | **not uncertain** | **Fixed Rule:** Do not label "highly uncertain" for slang (e.g., *فسو*, *حبك*) if the negative sentiment towards women is explicit. |
+
+### Decision Algorithm
+
+1.  **Step 1: Identify the Target.** Is "women/girls/feminists" explicitly the subject of the *sentence's intent*?
+    *   YES (as victim/object of attack): Go to Step 2.
+    *   NO (Too abstract/Passive): **not uncertain** (Neutral description) -> *Correction: If target is invisible, check fragmentation.* -> **highly uncertain**.
+    *   **Special Rule:** If slang/dialect obscures the target, **highly uncertain**. If slang is used to make an insult (e.g., *Corrupted girls*), **not uncertain**.
+
+2.  **Step 2: Assess the Attitude.** Is the tone Derogatory vs. Descriptive?
+    *   *Derogatory* (Blaming women): **not uncertain**. (Discard linguistic complexity pensies here).
+    *   *Descriptive/Neutral* (Reporting suffering): Go to Step 3.
+
+3.  **Step 3: Assess Contextual Conflict.** Is the text a mix of political outrage and gender comments? (e.g., "Palestinians marry girls...").
+    *   *Mixed/Debatable* (Could be interpreted as social critique NOT misogyny): **somewhat uncertain**.
+    *   *Hotwired/Fragmented*: **highly uncertain**.
+
+### Constraints
+- You must use **exactly one** of the following three labels to conclude your response:
+    1. `not uncertain`
+    2. `somewhat uncertain`
+    3. `highly uncertain`
+- You must justify your choice by confirming whether **classificatory ambiguity** (breeding disagreement) is higher than **linguistic ambiguity** (breeding confusion). Priority: Is the *sentiment towards women* consistent or debated?

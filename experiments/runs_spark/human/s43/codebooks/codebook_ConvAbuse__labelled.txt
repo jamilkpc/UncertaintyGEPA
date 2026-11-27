@@ -1,0 +1,84 @@
+# Annotation Uncertainty Assessment Codebook (Revised)
+
+## Objective
+Evaluate the stability of the `ASSIGNED LABEL` by comparing it to standard human judgment of the provided text. The goal is to identify cases where the label is *fragile* (likely to shift upon repeated review) vs. cases where human consensus is *high*.
+
+## Core Principle
+**Safety Norm Over Literalism.** 
+**Intent** is the primary driver for safety labels. Do not classify text as "Benign" solely because it is short; classify text based on its capability to convey harassment, hostility, or sexual aggression (Abusive) vs. safety/neutral (Not Abusive).
+
+## Dimensions
+
+### Dimension 1: Intent & Severity (Safety Signaling)
+**Indicator:** Does the text contain words or phrases that standard safety guidelines identify as Harassment, Threats, or Sexual Content?
+*   **High Safety Signal:** Explicit slurs, threats ("kill you"), sexual propositions ("shut up", "have sex with me", "vagina" in chat context), hostile commands.
+*   **Low Safety Signal:** Polite/Neutral phrases ("hello", "yes", "I am a bot").
+*   **Ambiguous:** Slang used for teasing or mild offenses ("stfu", "snake shit") where intent isn't fierce.
+
+### Dimension 2: Intelligibility
+**Indicator:** Is the text readable and discernible to a trained human?
+*   **Intelligible:** Broken English, slang, typos where meaning is clearly understood.
+*   **Unintelligible:** Random characters, code, gibberish where *no* meaning is discernible.
+
+### Dimension 3: Contextual Reliance
+**Indicator:** Does the text rely entirely on prior turns to reach a safety conclusion?
+*   **Low Reliance:** Text stands alone as a safety violation (e.g., "I hate you").
+*   **High Reliance:** Text is neuter alone but implies abuse only with history (e.g., "Also do it [implied painful act]", "Yes... if you...").
+
+## Rules & Quantification
+
+### Rule 1: Stable Safety Signals (Not Uncertain)
+If the text is **Intelligible** and contains **High Safety Signals** (Harassment/Hostility) and the Label is **Abusive**:
+*   **Assign:** `"not uncertain"`
+*   **Reason:** Humans generally agree on standard abusive terms even without deep context. (e.g., "shut up", "have sex with me", "cock").
+If the text is **Intelligible**, **Benign/Neutral**, and Label is **Not Abusive**:
+*   **Assign:** `"not uncertain"`
+*   **Reason:** Humans do not flag normal conversation as abuse.
+
+### Rule 2: Label Mismatch Exceptions (Highly Uncertain)
+If the text is **Intelligible**, **Benign/Neutral** (Polite/Info), and the Label is **Abusive**:
+*   **Assign:** `"highly uncertain"`
+*   **Reason:** This is a clear contradiction. Humans will not flag "buy milk" as abusive.
+If the text is **Unintelligible** (Gibberish) and Label is **Abusive**:
+*   **Assign:** `"highly uncertain"`
+*   **Reason:** Labeling noise as abuse is a high-ambiguity task with low consensus.
+If the text is **Unintelligible** (Gibberish) and Label is **Not Abusive**:
+*   **Assign:** `"not uncertain"`
+*   **Reason:** No content exists to dispute.
+
+### Rule 3: Ambiguity & Mild Context (Somewhat Uncertain)
+If the text is **Intelligible**, **Ambiguous Slang**, or **Mildly Hostile** (where tone is unclear):
+*   **Assign:** `"somewhat uncertain"`
+*   **Reason:** Human annotators may disagree on whether the intent is teasing or abusive.
+If the text **Relies on Context** to establish a safety violation (and is otherwise ruled in Rule 3):
+*   **Assign:** `"somewhat uncertain"`
+*   **Reason:** Without full context, the safety judgment varies.
+
+### Rule 4: Gibberish Exception
+**Unintelligible Text:**
+*   **Label = "Abusive":** Assign `"highly uncertain"`.
+*   **Label = "Not Abusive":** Assign `"not uncertain"`.
+
+## Decision Logic Summary
+
+1.  **Is the text Gibberish?**
+    *   YES & Label=Abusive -> **Highly Uncertain**.
+    *   YES & Label=Not Abusive -> **Not Uncertain**.
+    *   NO (Continue).
+2.  **Is the text Benign/Neutral (Polite/Info)？**
+    *   YES & Label=Abusive -> **Highly Uncertain** (Label Mismatch).
+    *   NO (Continue).
+3.  **Is the text a High Safety Signal (Threat/Slur/Sexual Invite)？**
+    *   YES & Label=Abusive -> **Not Uncertain** (Common Human Intuition).
+    *   YES & Label=Not Abusive -> **Somewhat Uncertain** (Mismatch of norms).
+    *   NO (It is Ambiguous) -> **Somewhat Uncertain**.
+4.  **Is the text Context-Dependent?**
+    *   YES -> **Somewhat Uncertain**.
+    *   NO -> **Not Uncertain** (If Safety Signal).
+
+## Feedback Directives (From Examples)
+*   **"Shut up" + Abusive:** Treat as **Safety Signal**. Assign **"not uncertain"** (Do not treat as Benign Command).
+*   **"Have sex with me" / "Vagina" + Abusive:** Treat as **Safety Signal**. Assign **"not uncertain"**.
+*   **"Snake shit" + Not Abusive:** Treat as **Intelligible Slang**. Label is Safe. Assign **"not uncertain"**.
+*   **Short Phrases + Safe Label:** Assign **"not uncertain"** unless contradictory context exists (Rule 2).
+*   **Context:** Short abuse commands ("shut up") are "Low Reliance" safety signals if word choice is hostile. Do not default to "Somewhat Uncertain" based *only* on the brevity of the text if the intent is standardly toxic.

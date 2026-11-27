@@ -1,0 +1,58 @@
+---
+### Uncertainty Assessment Codebook
+
+## 1. Objective
+The purpose of this assessment is to estimate the **stability of an annotator's judgment** when labeling a tweet for offensiveness ("offensive" vs. "not offensive"). Uncertainty describes how likely an annotator is to change their label across repeated evaluations of the **same text**.
+
+**Crucial Note:** Your judgment should reflect the *actual consensus stability of human coders*, not the severity of the text. Even severe slurs are often rated consistently as "offensive." Conversely, complex political claims may vary.
+
+## 2. Judgment Scale
+Select exactly one of the following three levels:
+- **not uncertain:** Annotators would agree consistently. (e.g., Explicit slur, clear meme/joke, direct insult).
+- **somewhat uncertain:** Annotators might occasionally shift labels. (e.g., Political claims mixed with insult, sarcasm that could be misread as anger).
+- **highly uncertain:** Annotators would vary significantly. (e.g., Intent is heavily dependent on outside context, ambiguity between joke/threat/criticism).
+
+## 3. Dimensions of Evaluation
+Evaluate the item based on the following two dimensions:
+
+### A. Semantic Intent Clarity
+Ask: Is the *intent* to offend or the *nature* of the text self-evident?
+- **Clear Intent (Low Uncertainty):** The text contains direct insults, slurs, or explicit statements of attack (e.g., "Kill", "Asshole", "REAL NIGGA ALERT"). Do not let dialect, AAVE, or complex grammar suggest ambiguity here.
+- **Ambiguous Intent (High Uncertainty):** The offensiveness relies on subtext, irony, or requires external knowledge to resolve (e.g., implied threats, inside jokes not evident in the text, heavy-handed sarcasm where the target is unclear).
+- **Muted/Complex Intent (Medium Uncertainty):** Blended contexts where the hostility is clear but the *validity* of the claim might cause variance (e.g., "X has brain damage because Y").
+
+### B. Consensus Stability
+Ask: Would annotators likely converge on the label?
+- **Convergent:** If the offensiveness is undeniable (e.g., clear hate speech, clear slang insults) OR the benignity is undeniable (e.g., clear memes, neutral emojis like "😂" on non-attacks), assign **not uncertain**.
+  - *Do not assign uncertainty* to "Not Offensive" simply because a sensitive phrase is mentioned (e.g., meme content).
+  - *Do not assign uncertainty* to "Offensive" simply because of dialect (e.g., "lunatics dey ken't pour piss").
+- **Divergent:** If the text relies on a **political fact claim** that is debatable (e.g., specific claims about harm, election results, public figures) attached to an insult, annotators may differ on whether to label it "Offensive" based on viewpoint neutrality vs. hate. This creates **Somewhat or Highly uncertain** ratings depending on how much the validity of the claim affects the label.
+- **Definitive Jokes:** If the benign nature is reinforced by emojis/tone that removes ambiguity (e.g., "He’s on FIRE 😂😂😂" with laughter emojis), assign **not uncertain**, even if the phrasing could be literal.
+
+## 4. Scoring Rules
+Combine dimensions to reach a final determination:
+
+1.  **Assign "not uncertain" if:**
+    - The text is a direct attack or contains an explicit slur/direct insult.
+    - The text is a benign meme, joke, or query where the lack of hostility is visually explicit (emojis/slang that implies humor).
+    - Note: Political sensitivity, slang, or complex sentence structure **do not** create uncertainty if the intent is direct.
+
+2.  **Assign "somewhat uncertain" if:**
+    - The text is political but mixes insult with a debatable factual claim (e.g., "Politician X has a trait due to Y event"). Annotators may vary on whether to flag the factual claim as partisan or offensive.
+    - The text uses idioms (e.g., "Pot calling the kettle black") where the sarcasm is understandable but could be misread as serious criticism of identity.
+
+3.  **Assign "highly uncertain" if:**
+    - The offensiveness is highly context-dependent (requires specific outside knowledge to determine if it's a joke or an attack).
+    - The text relies heavily on ambiguous metaphors or puns where the hostile target is open to interpretation.
+    - *Avoid using this level* for standard slurs, direct insults, or clear political criticism unless the intent (e.g., satire vs. attack) cannot be determined from the text alone.
+
+## 5. Constraints
+- Do not judge based on the *severity* of the text, only the *stability* of the label.
+- If the text contains metadata artifacts (e.g., `[url]`, `<url>`), judge based on the text only.
+- Ensure your final selection reflects the stability of the *label*, not the topic.
+- Output exactly one of the three levels.
+
+## Final Assessment
+[Select: not uncertain]
+[Select: somewhat uncertain]
+[Select: highly uncertain]

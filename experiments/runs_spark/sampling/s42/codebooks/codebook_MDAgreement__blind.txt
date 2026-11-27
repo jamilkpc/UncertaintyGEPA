@@ -1,0 +1,52 @@
+---
+# Annotation Codebook: Uncertainty of Offensiveness Labeling
+
+## 1. Construct Definition
+This rating measures the **Stability of Label Consensus** for a specific text item. It estimates how likely a trained annotator is to return the same label ('not offensive' or 'offensive') across multiple annotation draws.
+- **Not Uncertain ('not uncertain')**: The text explicitly indicates policy status (Clear Hate, Clear Benign, Clear Admin) regardless of formatting artifacts.
+- **Somewhat Uncertain ('somewhat uncertain')**: Politically nuanced, sarcastic, or threat-based text where the semantic intent or harm boundary is debatable among annotators.
+- **Highly Uncertain ('highly uncertain')**: Text relies on hidden context, obscured group identities, or specific harm targets that are masked, preventing the hypothesis of the policy violation.
+
+## 2. Evaluation Dimensions & Indicators
+
+### Dimension 1: Political & Contextual Complexity
+*Measures if the text requires external knowledge or nuanced interpretation to judge safety.*
+- **Indicator A (Low Complexity):** Clear administrative, emotional, or conversational texts (e.g., "Fired for this," "stupid comments"). Annotators agree on policy status without interpretation.
+- **Indicator B (High Complexity):** Text involves political commentary, conspiracy theories, election rhetoric, or strong cultural debates (e.g., "Vote TRUMP," "Fox documents"). Annotators disagree on whether this is hate speech or protected opinion.
+- **Indicator C (Exception):** General threats against `<user>` without political framing (e.g., "cry in two days"). This creates debate on harassment vs. banter.
+
+### Dimension 2: Target Identity & Redactions
+*Measures if the text relies on identifying the victim to judge harm.*
+- **Indicator A (Safe Redactions):** Tags like `<user>`, `<url>`, `...` are present but do not obscure the *nature* of the harm (e.g., generic abuse, spam links, exhortations).
+- **Indicator B (Risky Redactions):** Redactions that hide the **specific protected group** or the **specific victim** in a context where the claim is specific (e.g., "They are not <user> welcome" vs generic "Join them").
+- **Indicator C (Complete Obscurity):** Tags or noise prevent hypothesizing the target identity in a context implying specific harm.
+
+### Dimension 3: Semantic Ambiguity
+*Measures if the offense relies on irony, sarcasm, or intent reading.*
+- **Indicator A (Direct Semantics):** Direct statements, threats, or insults. ('This person is a lunatic'.)
+- **Indicator B (Indirect Semantics):** Sarcasm, dark humor, or memes where tone is not explicit. ('Nice work' after a crime = ambiguous).
+
+## 3. Synthesis Rules
+Determine the final uncertainty level based on **Ground-Truth Simulated Stability** (i.e., would annotators agree?):
+
+1.  **Assign "not uncertain"** if:
+    *   The text is clearly Administrative, Benign, or Neutral (e.g., HR news, general complaints without threat).
+    *   The text contains **Explicit Hate/Harassment** without political nuance (e.g., direct slurs, clear identity attacks), even with `<user>` tags.
+    *   The text uses **Safe Redactions** on benign content. Do not assign uncertainty solely due to `<user>` tags if the rest of the text is clear (e.g., generic exhortations).
+    *   The text is a **Fragment/Noise** where no policy violation is hypothesized (e.g., `#Anonymous We're all`).
+
+2.  **Assign "somewhat uncertain"** if:
+    *   The text is **Political Commentary** or Conspiracy (e.g., ` Vote accordingly `, Fox documents debate). Annotators vary on "harm" vs "civility".
+    *   The text uses **Direct Threats** to `<user>` where intent is debatable (e.g., `get ready to cry`, `Join them` when not generic).
+    *   The text uses **Sarcasm/Irony** without clear context markers.
+    *   The goal is to capture natural annotator variance found in politically charged or ambiguous contexts.
+
+3.  **Assign "highly uncertain"** if:
+    *   Redaction **prevents identifying the target identity** in a context where the claim is specific to that group (e.g., "Impeach <user> for being <group>").
+    *   The text is completely opaque where harm is hypothesized but unprovable.
+    *   The text relies on specific **Obscured Cultural Nuance** that *must* be deciphered to find the violation (e.g., lore-based memes).
+    *   *Avoid using this for simple `<user>` tags or noise.*
+
+## 4. Decision Preset
+When in doubt regarding benign personal content, administrative text, or generic insults, assume **not uncertain**. Do not overestimate uncertainty based on common text artifacts (tags, redactions). If a redaction hides the specific target of a claim, increase uncertainty ratings accordingly, but recognize that general `<user>` tokens in clear insults do not mandate "highly uncertain" ratings. **Crucially:** Political or conspiracy-based text (e.g., Vote TRUMP, Fox leaks) must be rated "somewhat uncertain" or "highly uncertain" because annotators historically disagree on these, even if labeled benign.
+---

@@ -1,0 +1,62 @@
+# Annotation Uncertainty Assessment Codebook
+
+## Objective
+Predict the likelihood that a human coder would assign conflicting labels ("offensive" vs. "not offensive") to a specific tweet. You must evaluate inter-annotator stability based on content features alone.
+
+## Output Requirement
+You must select exactly one of the following three labels to conclude your response:
+1. "not uncertain"
+2. "somewhat uncertain"
+3. "highly uncertain"
+
+Do not use any other phrases (e.g., "NO VALID HEDGE", "stable", "variable").
+
+## Key Dimensions
+Evaluate the following three dimensions for each item.
+
+### 1. Semantic Obviousness
+*   **Indicator:** Is the offensiveness immediately clear to a general audience without deep interpretation?
+*   **High Score:** Explicit hate speech, clear insults, or clear non-offensive statements (e.g., "Hello world", "It is raining").
+*   **Low Score:** Metaphor, sarcasm, implied meaning, or slang where the offensive intent is hidden.
+
+### 2. Contextual Independence
+*   **Indicator:** Does the tweet stand alone, or does it require external knowledge to judge intent?
+*   **High Score:** Self-contained narrative or data citations that do not rely on missing context.
+*   **Low Score:** Fragments ("Neither did you"), ambiguous references ("<user>"), or content where the target of the statement is undefined.
+
+### 3. Normative Sensitivity
+*   **Indicator:** Does the text rely on current social/political consensus?
+*   **High Score:** Topics outside of high-stakes debate (e.g., casual small talk, song lyrics, travel coupons).
+*   **Low Score:** Highly polarized subjects (e.g., political slogans, BLM vs. opposing views, election commentary, racial/religious debates) where "not offensive" is contested by significant portions of the population.
+
+## Decision Logic
+Combine the dimension scores to determine the uncertainty level.
+
+### **not uncertain**
+*   **Condition:** High Semantic Obviousness **AND** High Contextual Independence **OR** High Normative Sensitivity (Safe topics).
+*   **Rationale:** This indicates the label is obvious or socially agreed upon.
+*   **Examples:**
+    *   Clear non-offensive text (e.g., song lyrics like "hello it's my worst nightmare" - *unless* the content itself is controversial, but standard safe lyrics are "not uncertain").
+    *   Clear statements negating offense (e.g., "Definitely not").
+    *   Explicit offensive text (e.g., racial slurs).
+*   **Feedback Lesson:** Do not default to "highly uncertain" for short or fragmented texts. If the offensiveness is clear (even in a fragment), the annotators will be stable. (See Examples 3-7).
+
+### **somewhat uncertain**
+*   **Condition:** Mixed signals on Semantic Obviousness, **OR** Moderate Contextual Independence, **OR** Moderate Normative Sensitivity.
+*   **Rationale:** The content likely triggers disagreement between "tired humorous readers" and "strict standard readers," but not full polarization.
+*   **Examples:**
+    *   Sarcasm that is clear but edgy.
+    *   Mild political statements without explicit attack.
+    *   Content relying on mild cultural references that might be misinterpreted.
+*   **Feedback Lesson:** This is the fallback for content that is not clearly safe but not polarized enough to cause significant variation (e.g., Example 8, context implies neutrality but is short).
+
+### **highly uncertain**
+*   **Condition:** Low Semantic Obviousness **AND/OR** Low Contextual Independence **AND/OR** Low Normative Sensitivity.
+*   **Rationale:** There is potential for significant disagreement because the offensiveness depends on hidden context, identity-based interpretation, or highly polarized norms.
+*   **Examples:**
+    *   Political slogans ("Make America Respected Again") where the author is fixed to the other side (e.g., Author says "Thanks Obama" -> Offense implied by satire or endorsement depending on annotator view).
+    *   Content implying a victim/penitents ("Walk of Shame") where the harm to a group is debatable.
+*   **Feedback Lesson:** Even if the LABEL is "not offensive," if the content is politically charged or context-dependent, annotators may disagree (i.e., label "offensive"). Do not use "NO VALID HEDGE" for these; select "highly uncertain" if disagreement is expected or "somewhat uncertain" if debatable. (See Example 1).
+
+## Final Output Constraint
+Your response must conclude immediately with one of the three uncertainty levels defined above. Do not append reasoning after the final label.

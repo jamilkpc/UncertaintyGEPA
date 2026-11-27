@@ -1,0 +1,14 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+HSBrexit,method_vs_seed,blind,GEPA,GEPA,single_hedge,0.42371125715028046,0.19864146661278187,0.6261523848355678,168
+HSBrexit,method_vs_seed,blind,pros_cons,pros_cons,single_hedge,0.10295398149653603,-0.1365773088630712,0.3354572748739446,162
+HSBrexit,method_vs_seed,blind,topk_wrong,topk_wrong,single_hedge,0.11235631343442254,-0.09498493511280712,0.3104065815482208,168
+HSBrexit,method_vs_seed,labelled,GEPA,GEPA,single_hedge,0.08825602230006627,-0.040151573709567685,0.21507434048220803,168
+HSBrexit,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.0011063662717958906,-0.1468436332599693,0.1463884792112854,168
+HSBrexit,method_vs_seed,labelled,reclassify,reclassify,single_hedge,0.13711467023290688,-0.08690798246575863,0.31363947095273426,167
+HSBrexit,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,0.009983579039037899,-0.17135353171524573,0.1915578882380166,168
+HSBrexit,label_effect,both,GEPA,GEPA labelled,GEPA blind,-0.3470347878455552,-0.5663846504481167,-0.11768038954187396,168
+HSBrexit,label_effect,both,pros_cons,pros_cons labelled,pros_cons blind,-0.1398147792631548,-0.29562754630374566,0.035226999408797206,162
+HSBrexit,label_effect,both,single_hedge,single_hedge labelled,single_hedge blind,-0.011579552995341046,-0.1833954390361222,0.1687205259677358,168
+HSBrexit,label_effect,both,topk_wrong,topk_wrong labelled,topk_wrong blind,-0.11395228739072569,-0.32944832368811267,0.10855235930524633,168
+HSBrexit,hedge_vs_g,blind,GEPA,hedge,g_m,0.26134864922976137,0.046328050085682644,0.4755101512475661,168
+HSBrexit,hedge_vs_g,labelled,GEPA,hedge,g_m,-0.08568613861579386,-0.2986818564269277,0.12437312286476679,168

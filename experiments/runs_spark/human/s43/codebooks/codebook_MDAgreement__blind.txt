@@ -1,0 +1,45 @@
+### Annotation Uncertainty Assessment Codebook
+
+**Goal:** Predict annotator label stability (consistency) based on text features in English tweets regarding offensiveness (Binary: Offensive vs Not Offensive).
+
+**Construct Definition:**
+Uncertainty refers to the likelihood that different annotators will assign conflicting labels to the same text. This is driven by the complexity of determining offensiveness, not by visual formatting artifacts (e.g., link truncation or user mentions).
+
+**Dimensions and Indicators:**
+
+1.  **Policy Boundary Ambiguity**
+    *   *Indicator:* Does the text rely on distinguishing between protected speech (criticism, political rhetoric) and policy-violating offense (harassment, hate threats)?
+    *   *High Uncertainty Signal:* Text containing aggressive political predictions (e.g., "kill you"), nuanced accusations of misconduct, or satire where the literal intent is hidden.
+    *   *Low Uncertainty Signal:* Text where the distinction between "speech" and "offense" is binary and clear (e.g., direct slurs vs. standard compliments).
+
+2.  **Target Aggressiveness Clarity**
+    *   *Indicator:* Is the target of the statement clearly defined, and is the emotional tone directed aggression or impersonal usage?
+    *   *High Uncertainty Signal:* Text where the target is the system, a public figure, or an ambiguous group ("them", "dems"), or where the aggression is hyperbolic ("kill you" metaphor).
+    *   *Low Uncertainty Signal:* Text targeting a specific, irrelevant entity or using clear pronouns for emotional states without direct aggression ("I am sad").
+
+3.  **Contextual Independence**
+    *   *Indicator:* Does the offensiveness rely on the presence of links (<url>) or truncated metadata (>user) to determine *intent*?
+    *   *High Uncertainty Signal:* Text where the label relies *entirely* on external image files or unknown link contents to classify offensiveness (visual memes without text context).
+    *   *Low Uncertainty Signal:* Self-contained sentences that convey complete meaning regarding offensiveness regardless of missing links or URL metadata. Merely containing `<url>` or fragments does not increase uncertainty if the core text is clear.
+
+**Scoring Rules:**
+
+Combine dimensions to select a level:
+
+*   Assign **"not uncertain"** if:
+    *   The offensiveness status is clear based on text alone without debating policy context.
+    *   Examples include standard slurs, direct clear insults ("stupid"), or clear non-offensive statements ("I am having lunch").
+    *   Does *not* include political threats or metaphorical aggression that falls into ambiguity.
+    *   If the text contains placeholders (`<url>`, `<user>`) but the core text clearly establishes target/valence (stability), assign "not uncertain".
+
+*   Assign **"somewhat uncertain"** if:
+    *   The meaning relies on inferred tone (e.g., possible sarcasm, idiomatic phrasing).
+    *   The target is implied but the intensity of the insult is debatable (e.g., "he's a jerk" vs "he's a fraud").
+    *   Ambiguous hashtags or slightly context-dependent slang.
+
+*   Assign **"highly uncertain"** if:
+    *   The text lies on the boundary between "free speech" and "harassment" (e.g., political threats like "kill you", critique of investigations).
+    *   It relies entirely on visual context or links (`<url>` with no text) to define if it's a meme or an attack.
+    *   There is a profound debate between "protest/criticism" and "offense" where standard guidelines are fuzzy.
+
+not uncertain

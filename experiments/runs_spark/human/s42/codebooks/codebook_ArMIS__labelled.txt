@@ -1,0 +1,36 @@
+---
+
+# Annotation Uncertainty Judgment Codebook
+
+## 1. Construct Definition
+The construct of "Uncertainty" refers to the **stability of the annotation across repeated annotator draws**. It is not defined by the intrinsic linguistic ambiguity of the tweet, but by the likelihood that an annotator would change their label when re-evaluating the item. High uncertainty implies the label is unstable/controversial; low uncertainty implies the label is consistent/stable.
+
+## 2. Dimensions and Observable Indicators
+
+### Dimension A: Socio-Political Context & Conflict
+*   **Observable Indicator:** The tweet explicitly engages with normative debates (e.g., gender roles, guardianship, religious law, feminism vs. tradition).
+*   **Indicator Weight:** High.
+*   **Reasoning:** (Based on Example 8) Items describing social groups' stances on controversial laws or ideological conflicts consistently showed annotator variance ("varied across draws").
+*   **Example:** "Feminists demanding removal of guardianship, claiming rights... accuse us of ignoring religion."
+
+### Dimension B: Specificity vs. Ambiguity
+*   **Observable Indicator:** Does the tweet use vague generalizations ("Women", "They") or specific attributes focused on behavior?
+*   **Indicator Weight:** Moderate.
+*   **Reasoning:** (Based on Examples 1-7) Direct allegations or specific descriptions of traits (e.g., "Corrupt women", "I will become a man") showed stable labeling ("same label on every draw").
+*   **Example:** "Corrupted women, unchaste women, name-calling...".
+
+### Dimension C: Label Applicability Clarity
+*   **Observable Indicator:** Is the emission of the label ("not misogynistic" vs "misogynistic") clearly supported by the text without requiring external context?
+*   **Indicator Weight:** Low.
+*   **Reasoning:** Literal vs. Interpretative. Stable items were often literal; Unstable items required interpretation of "rights", "laws", or "groups".
+
+## 3. Scoring and Combination rules
+
+1.  **Assign "highly uncertain"** if the content involves **active socio-political debate** (Dimension A) combined with **normative boundaries** (e.g., challenging religious or cultural laws). This maps to the ground truth of annotator variance.
+2.  **Assign "somewhat uncertain"** if the content is **controversial** but focuses on individual accusation rather than systemic debate (e.g., insults towards a specific group).
+3.  **Assign "not uncertain"** if the content is a **statement of belief**, **opinion**, or **direct description** that does not invoke ongoing social conflicts or rights-based debates (Correlates with stable draws in Examples 1-7).
+
+## 4. Implementation Note
+This definition prioritizes the *semantic properties of the text* that correlate with *annotator disagreement*. Even if a text seems clear, if it engages with high-conflict social norms, the uncertainty level should be raised.
+
+highly uncertain

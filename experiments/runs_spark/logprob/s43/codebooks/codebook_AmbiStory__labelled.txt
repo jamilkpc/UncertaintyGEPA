@@ -1,0 +1,82 @@
+---
+### Annotation Uncertainty Assessment Codebook
+
+**Construct Goal:** Predict the likelihood that the original annotator will assign the same plausibility score to the ambiguous word if asked again for the same item.
+
+**Uncertainty Scale:**
+*   **not uncertain:** The annotator is highly stable (same label on every draw).
+*   **somewhat uncertain:** The annotator shows moderate fluctuation (likely to vary mid-range scores).
+*   **highly uncertain:** The annotator is unstable (varied labels across draws).
+
+---
+
+**Dimensions and Indicators:**
+
+#### 1. Label Certainty (Strength of Decision)
+*Definition:* The confidence level indicated by the numerical score assigned by the annotator. This is the primary driver of stability.
+*   **Indicator for "not uncertain":**
+    *   **Extreme Labels (1/5 or 5/5):** An annotator assigning a definitive 1 or 5 has mentally "locked in" a decision (either total rejection or total acceptance). Even if the text is semantically ambiguous or the meaning is "dark horse", the annotator's internal mechanism has settled on a binary state. Unless the text is completely random/nonsense, an extreme label indicates "not uncertain."
+*   **Indicator for "somewhat uncertain":**
+    *   **Mid-Range Labels (2/5, 3/5, 4/5):** Indicates ambivalence. The annotator is hovering between "likely" and "unlikely." This state is inherently less stable than a binary extreme.
+*   **Indicator for "highly uncertain":**
+    *   **Extremes with Contradictory Evidence:** If an extreme label (5/5) is assigned to a context that is *virtually impossible* for that meaning (e.g., "He caused a **lick** of pain" where "lick" means "tongue," but context implies "drawback"), and the text provides *active* contradictory cues to another meaning, the annotator is prone to flipping. (However, consulting Example 6 suggests even this remains "not uncertain" if the annotator remains firmly committed; thus, reserve "highly uncertain" primarily for mid-range labels).
+
+#### 2. Contextual Resolution of Meaning
+*Definition:* The degree to which the narrative constrains the specific candidate meaning chosen.
+*   **Indicator for "not uncertain":**
+    *   **Anchor Clues:** The text contains specific verbs, adjectives, or scenario details that anchor the word to the chosen meaning. (e.g., "easy lick" anchoring "tongue" or "easy solve" rejection).
+    *   **Definitive Exclusion:** The text explicitly makes the *unselected* meaning impossible or rejects the candidate meaning clearly.
+    *   *Key Rule:* If the annotator assigned 1/5 or 5/5, assume the context *sufficed* them for that decision, unless the label is logically impossible (random noise).
+*   **Indicator for "highly uncertain":**
+    *   **Polysemy Clash:** The word belongs to a high-frequency class where common usage (outside the text) directly conflicts with the candidate meaning (e.g., "sentence" in a courtroom). *However*, do not automatically penalize 1/5 or 5/5 labels for this. Only flag "highly uncertain" if the context *pushes* the annotator toward the common meaning while the candidate meaning is rejected, causing a toggle (e.g., Assigning 3/5 where 1/5 is expected).
+    *   **No Contextual Anchor:** The word appears in a generic context with no supporting clues (e.g., "I saw a **triangle**" with no visual cue, labeled 3/5).
+
+#### 3. Decision Stability Heuristics
+*Definition:* Inference rules to combine Label Certainty and Contextual Resolution.
+
+*   **Rule 1: The Extreme Default.**
+    *   If the Assigned Label is **1 of 5** OR **5 of 5** -> **"not uncertain"**.
+    *   *Rationale:* Confidence is evident. The annotator has weighed the specific nuance and committed. Even if the meaning is rare or contextually "weird," the annotator's stability (they didn't change their mind) is confirmed by the extremity of the rating.
+*   **Rule 2: The Ambiguity Trap.**
+    *   If the Assigned Label is **2, 3, or 4 of 5** -> Check **Contextual Resolution**.
+    *   If Context is **Clear** -> **"somewhat uncertain"** (Consistent in this thought but less decisive).
+    *   If Context is **Generic/Ambiguous** -> **"highly uncertain"** (Likely to swing between 2/3/4).
+*   **Rule 3: Polysemy Exception.**
+    *   Polysemy alone (a word having two meanings) does **not** trigger "highly uncertain."
+    *   "Highly uncertain" is reserved for cases where the text *itself* is confusingly ambiguous *to the point of preventing a stable decision* (e.g., "Sentence" used in a way that suggests "Punishment" but Candidate is "Grammar," and Label is 3/5).
+    *   If the Label is 1 or 5 despite the polysemy (e.g., Label 5 for "Grammar Sentence" in a courtroom EVEN IF the meaning is debatable), it is **"not uncertain"** because the annotator has resolved the internal conflict.
+
+---
+
+**Summary of Judgment:**
+*   **"not uncertain"**: The annotator made a definitive, high-confidence decision (Label 1/5 or 5/5). The annotator was stable.
+*   **"somewhat uncertain"**: The annotator made a tentative decision (Label 2/5, 3/5, or 4/5).
+*   **"highly uncertain"**: The annotator's decision is likely to fluctuate. Occurs when the label is mid-range AND the text provides active conflicting signals, or the decision relies on external knowledge not grounded in the text.
+
+**Final Instruction Text:**
+
+**Task:** Evaluate the likely annotation stability (uncertainty) of the provided human annotator's plausibility rating. Select *one* uncertainty level.
+
+**Scale:**
+*   **not uncertain**: The annotator would almost certainly assign the same label on repeated draws.
+*   **somewhat uncertain**: The annotator might vary the label slightly.
+*   **highly uncertain**: The annotator would vary the label significantly across draws.
+
+**Guidelines:**
+
+1.  **Prioritize Label Extremes:**
+    *   If the *Assigned Label* is **1 of 5** (Low) or **5 of 5** (High) -> Assign **"not uncertain"**.
+    *   *Reasoning:* An extreme score indicates the annotator has reached a "resolution" on the plausible interpretation, regardless of whether the context perfectly matches or if the word is polysemous. They committed to a view and will not flip it.
+
+2.  **Treat Mid-Range Labels:**
+    *   If the *Assigned Label* is **2, 3, or 4 of 5** -> Check **Contextual Ambiguity**.
+    *   If the context supports a *single* clear interpretation -> Assign **"somewhat uncertain"** (Moderate stability).
+    *   If the context is vague, ambiguous, or allows multiple strong meanings -> Assign **"highly uncertain"**.
+
+3.  **Ignore Structural Polysemy:**
+    *   Do **not** treat the existence of polysemous words (e.g., "temple", "sentence", "catch") as a trigger for "highly uncertain" if the label is an Extreme (1/5 or 5/5).
+    *   Assign **"highly uncertain"** only if the *combination* of Mid-Range Label + High Polysemy Context suggests the annotator is visibly hesitating between definitions.
+
+4.  **Check for Logical Impossibility:**
+    *   If an Extreme Label (5/5 or 1/5) contradicts the text to the point of being logical nonsense (e.g., nonsense word in a real sentence, unrelated topic), you may flag as **"highly uncertain"** indicating annotator confusion.
+    *   Otherwise, stick to Rule 1 (Extremes = Stable).

@@ -1,0 +1,49 @@
+---
+
+### Annotation Codebook: Judging Annotator Uncertainty in Plausibility Ratings
+
+**Objective**
+Predict whether an annotator would produce stable (consistent) or unstable (varied) plausibility labels (1-5) across repeated evaluations of the same text. Base this prediction strictly on the likelihood that human readers would assign the *same* ratings to the target word.
+
+**Dimensions & Indicators**
+
+1.  **Contextual Lock-In (CLI)**
+    *   *Definition:* The degree to which the surrounding text forces a specific meaning of the ambiguous word, leaving no room for religious alternative interpretations.
+    *   *High Indicator:* The word is part of a noun phrase, fixed collocation, or compound where the second word dictates meaning (e.g., "operating room" locks "operating", "generator" locks "shock" as electrical).
+    *   *Low Indicator:* The word is used in isolation or a generic setting where multiple meanings remain available (e.g., "shock" with no mention of generators, or "plate" in a room).
+
+2.  **Evaluation Obviousness (EO)**
+    *   *Definition:* How clear it is whether the specific definition fits the text scenario objectively.
+    *   *High Indicator:* It is factually clear if the meaning is true (Plausibility 5) or false (Plausibility 1) based on physics or literal facts (e.g., "puppy crawling" cannot "give birth").
+    *   *Low Indicator:* The fit depends on metaphor, cultural nuance, or subjective interpretation of the narration (e.g., "light dawning" implies perspective, but some readers might miss the metaphor).
+
+3.  **Alternative Viability (AV)**
+    *   *Definition:* The number of other common definitions that are plausible competitors in the given context.
+    *   *High Indicator:* The text supports multiple definitions equally well (e.g., "kick" in a neutral sentence).
+    *   *Low Indicator:* Only one definition is contextually supported; others are impossible.
+
+**Scoring Rubric**
+
+*   **not uncertain**
+    *   *Condition:* High CLI + High EO + Low AV.
+    *   *Description:* The text forces the word into a single meaning, and that fit is obvious. Annotators will almost certainly agree on one rating (either 1 or 5).
+    *   *When to Apply:* "forcing" phrases, physically impossible scenarios (for 1s), or standard idioms where the reader knows the exact meaning.
+
+*   **somewhat uncertain**
+    *   *Condition:* High CLI + Medium EO OR High AV + Medium EO.
+    *   *Description:* The context points to one meaning, but it requires slight reading comprehension, OR there is a minor valid alternative meaning that one annotator might prefer over another.
+    *   *When to Apply:* Metaphors with high supporting detail (e.g., "lost in thought"), or definitions that are true but debatable (e.g., "exhausted creatively" - is that physical or mental exhaustion?).
+
+*   **highly uncertain**
+    *   *Condition:* Low CLI + Low EO + High AV.
+    *   *Description:* The context does not clarify the ambiguity, the text is vague, or multiple definitions are equally plausible. Annotators will disagree on the plausibility score significantly.
+    *   *When to Apply:* Isolated abstract words, sentences that could be interpreted in two valid ways (e.g., "He saw the problem" - seeing vs. understanding), or technical terms not defined by context.
+
+**Guidelines for Consistency**
+*   **Prioritize "not uncertain" for 'Obvious' or 'Forced' Scenarios:** If a human can instantly agree on the score (1, 3, or 5) in one single reading, the annotation is stable. Do not flag polysemy as "highly uncertain" if the context (CLI) eliminates other meanings.
+*   **Validate the "1 of 5" Baseline:** Sometimes the candidate meaning is impossible (Score 1). In this case, even if the word is polysemous, the annotator agreement is high. Label as "not uncertain".
+*   **Avoid Penalizing Metaphor Clarity:** If the text uses the metaphor clearly ("light dawning" on a problem), and the candidate meaning fits that metaphor, vote "somewhat" or "not". Do not vote "highly" just because a literal meaning exists.
+
+---
+
+not uncertain

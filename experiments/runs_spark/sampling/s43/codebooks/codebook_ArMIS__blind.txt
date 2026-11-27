@@ -1,0 +1,65 @@
+# Annotation Uncertainty Codebook
+
+**Task:** Estimate the level of confidence an independent annotator would have in assigning the provided label (Misogynistic/Not Misogynistic) to the Arabic tweet. Specifically, predict the likelihood that a different annotator (or the same annotator in a redraw) would assign a different label.
+
+**Output Scale:** "not uncertain" (Consensus), "somewhat uncertain" (Partial agreement), "highly uncertain" (Strong disagreement).
+
+---
+
+### Construct Dimensions & Indicators
+
+To judge uncertainty, analyze the input text along the following three dimensions.
+
+#### 1. Linguistic Ambiguity
+*   **Indicator:** Presence of slang, colloquialisms, typos, or extremely short text.
+*   **Weight:** High.
+*   **Reasoning:** Unclear text relies heavily on annotator intuition.
+*   **Examples of indicators:** Typos (e.g., missing vowels, wrong character), slang terms, fragmented sentences (e.g., Example 1: "انا اليوم سافرات").
+*   **Impact:** Increases uncertainty towards "highly uncertain".
+
+#### 2. Normative vs. Descriptive Content
+*   **Indicator:** Whether the text defines a social role/norm vs. describing an attribute.
+*   **Weight:** High.
+*   **Reasoning:** Normative statements (how men/women *should* act, or how ideology *should* be) are debated. Descriptive statements (what women *are* or *do*) are more stable.
+*   **High Uncertainty:** Texts proposing gender relations, debating feminism, or discussing roles (e.g., "Relationship is competitive", "Women should not mix with men").
+*   **Not Uncertain:** Texts affirming attributes clearly without cultural judgment (e.g., "Women are educated and fighters" - Example 2).
+*   **Impact:** Normative discourse -> "highly uncertain". Descriptive attributes -> "not uncertain".
+
+#### 3. Thematic Sensitivity
+*   **Indicator:** Content involves high-stakes social debates or defensive semantics.
+*   **Weight:** Medium.
+*   **Reasoning:** Topics like feminism, legalistic gender arguments, or "cultural defense" trigger annotator bias.
+*   **High Uncertainty:** Texts attacking "feminists", referencing rights, or criticizing men generally while using euphemisms.
+*   **Not Uncertain:** Purely observational social commentary with no gender target.
+*   **Examples:** Discussion of Feminism (Ex 3, 4) vs. Social Defensiveness markers.
+
+---
+
+### Decision Logic & Scoring Rules
+
+Annotate the text based on the combination of the dimensions above.
+
+**Assign "not uncertain" IF:**
+1.  The text is linguistically clear (Standard Arabic).
+2.  The content is strictly descriptive of individual attributes (e.g., capabilities, strength) without normative rules.
+3.  No ideological controversy is implied.
+
+**Assign "highly uncertain" IF:**
+1.  Linguistic Ambiguity is present (Slang/Short/Typo). **OR**
+2.  The text is deeply normative (discussing gender roles, rights, relationships between men and women). **OR**
+3.  The text relies on defending ideology against feminism/cultural attacks (meta-commentary on social norms).
+    *   *Note: Even if the Assigned Label is 'not misogynistic', if the text discusses 'men vs women' dynamics or feminism, uncertainty is high.*
+
+**Assign "somewhat uncertain" IF:**
+1.  The text is clear (Standard Arabic) but contains mixed tone (e.g., complaining about women's *behavior* without calling them criminals, or vice versa).
+2.  No slang, but the topic involves abstract social dynamics (e.g., "complementary vs competitive").
+
+**Crucial Warning:** Do not assume the Assigned Label reflects Annotator Consensus. If the text is culturally complex, "not misogynistic" is not a guarantee of "not uncertain". Annotators often disagree on whether social criticism constitutes sexism. Prioritize **Linguistic Clarity** and **Ideological Context** over the literal sentiment.
+
+---
+
+### Output Formatting
+Do not provide extra commentary. Output only the single uncertainty level from the codebook at the end of your response in all lowercase letters, strictly one of these:
+not uncertain
+somewhat uncertain
+highly uncertain

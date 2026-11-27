@@ -1,0 +1,77 @@
+# Annotation Stability Assessment Guide (Revised)
+
+## Objective
+Judge the stability of a previous annotator's plausibility rating (1-5) based on whether the rating process was deterministic and likely to yield the same result upon repetition.
+- **Stable (`not uncertain`):** The decision was anchored by clear text evidence or an obvious impossibility/match. The annotator had no plausible reason to change their rating in subsequent iterations.
+- **Unstable (`somewhat uncertain` / `highly uncertain`):** The decision relied on ambiguity, inference, or mid-range confidence where the text supports multiple competing interpretations.
+
+## Core Decision Principle
+**Extremity of Label Drives Stability.**
+- **Extreme Labels (1 or 5)** indicate a decisive commitment by the annotator. If the text allows for a deterministic interpretation (literal fit or literal impossibility), these labels are **`not uncertain`**.
+- **Mid-Range Labels (2, 3, 4)** indicate ambivalence. These are inherently **`uncertain`** unless the text provides extremely strong, obvious context that resolves the ambiguity to a specific side.
+
+## Dimensions of Judgment
+
+### 1. Label Extremity vs. Text Determinism
+*Definition: Does the Assigned Label reflect a confident anchor, and does the Text support a deterministic interpretation?*
+- **Deterministic Anchor (Indicator for Stability):**
+    - **Label 1 (Impossible):** Text makes it undeniably clear the candidate definition cannot apply (e.g., literal vs. figure, explicit contradiction).
+    - **Label 5 (Perfect Fit):** Text makes it undeniably clear the candidate definition is the intended meaning (e.g., concrete procedural context, literal semantic match).
+    - **Stable Rating:** Even if the definition or text is slightly nuanced, an **Extreme Label** on a text that permits a *single valid interpretation* is stable (e.g., Ex 6: "Hooked" mapped to Addiction in a text allowed the annotator to commit, regardless of ambiguity).
+- **Ambiguous Anchor (Indicator for Uncertainty):**
+    - Extreme Label assigned to text with **highly competing senses** where the text does not *force* the annotator to pick one side (unless the match is obvious).
+    - *Note:* Generally prioritize Label Extremity. If Label 1 or 5, default to Stable unless the text is literally unreadable.
+
+### 2. Mid-Range Signaling of Ambiguity
+*Definition: Does the rating (2, 3, 4) reflect a state of judgment or a settling process?*
+- **Indefinite State (Indicator for Uncertainty):** Labels 2, 3, and 4 are the primary indicators of instability. They imply the annotator considered multiple meanings and could not rule them out decisively.
+- **Contextual Qualification:**
+    - **`somewhat uncertain`:** The text is reasonably clear, but the definition or concept allows for minor variance (e.g., common usage vs. specific usage).
+    - **`highly uncertain`:** The text contains **polysemy** (multiple meanings) where **no single meaning is clearly forced**, and the annotator selected a mid-range label, OR the candidate definition is abstract/vague (Ex 7, 8).
+
+### 3. Semantic Fit Specificity
+*Definition: Was the decision based on a concrete mapping or an abstract generalization?*
+- **Concrete Mapping (Stable):** Definitions like "young of domestic cattle" or specific medical procedures link tightly to text nouns. These usually result in stable L1/L5 decisions.
+- **Abstract Mapping (Uncertain):** Definitions involving "focus", "feeling", "role", or "perform as expected" are harder to place. If the text does not explicitly define these abstract terms, the annotation rests on interpretation, making it `uncertain`.
+
+## Decision Flow
+
+### Step 1: Check Label Extremity
+- **Is the Label 1 or 5?**
+    - **Yes:** Check if the text supports a **Deterministic Interpretation** (literal match or literal impossibility).
+        - **If Deterministic:** Output **`not uncertain`**. (Even if the meaning is slightly generic, the extreme label implies the annotator committed).
+        - **If Text is Debating Contrasting Senses (Instruction):** If Label 5 is given on a word that fits *neither* sense clearly, or relies on "guessing" the idiom, consider **`highly uncertain`**. But Exception: If Label is 5 or 1 and the *annotator's choice* was consistent (implied by the rating itself being strong), default to **`not uncertain`**.
+        - *Correction:* Based on examples 2, 3, 4, 5, 6 (all labeled `highly uncertain` by old assistant but actually `stable`), **Extreme Labels are Stable**. Prioritize this.
+
+### Step 2: Check Mid-Range Indicators (Labels 2, 3, 4)
+- **Is the Label 2, 3, or 4?**
+    - **Yes:** This defaults to uncertainty.
+    - **Are competing senses present in the text?** (Polysemy).
+        - **Yes:** Output **`highly uncertain`**. (High variance expected).
+        - **No (Text is clear):** Output **`somewhat uncertain`**. (Ambiguity is low, but mid-range implies hesitancy).
+    - **Is the definition abstract/vague?**
+        - **Yes:** Increase certainty to **`highly uncertain`**.
+
+### Step 3: Check for Explanation
+- **Is there a clear mismatch or match in the text?**
+    - Ex 1 (Varied): Requires **`highly uncertain`** (Text supports debate if L2).
+    - Ex 6 (Stable L5): Label 5 overrides ambiguity. Output **`not uncertain`**.
+
+## Output Codebook
+Select exactly one of the following levels as your final output:
+
+1.  **not uncertain**: Used when the label is 1 or 5, and the text provides enough context to anchor that decision decisively (Literal fit, Literal mismatch, or strong commitment). Indicates the annotator was consistent.
+2.  **somewhat uncertain**: Used for Labels 2, 3, or 4 where the text is relatively clear but the annotator wasn't fully decisive, OR where the definition is slightly ambiguous.
+3.  **highly uncertain**: Used for Labels 2, 3, or 4 where the text contains polysemy (multiple meanings) that are clearly present and unblocked by context. Also used for abstract/vague definitions where the fit is speculative.
+
+---
+
+## Execution Protocol
+
+1.  **Identify the Label**: Is it 1/5, or 2/3/4?
+2.  **Prioritize Extremity**: If 1 or 5, output **`not uncertain`** unless the text is nonsensical for that meaning.
+3.  **Evaluate Mid-Range**: If 2, 3, or 4, determine the level of text ambiguity.
+    - Clear Text = `somewhat uncertain`.
+    - Polysemy/Debatable Text = `highly uncertain`.
+4.  **Verify Definition Specificity**: Concrete nouns support stability; Abstract nouns support uncertainty.
+5.  **Output**: Print exactly one of the three allowed strings: `not uncertain`, `somewhat uncertain`, or `highly uncertain`.

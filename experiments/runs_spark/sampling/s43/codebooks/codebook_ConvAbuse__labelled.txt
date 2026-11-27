@@ -1,0 +1,59 @@
+---
+# Annotation Uncertainty Evaluation Protocol: Consensus Stability
+
+## Core Construct Definition
+**Uncertainty** is defined as the predicted likelihood of variance in human annotation labels ("abusive" or "not abusive") across repeated, blind draws. The goal is to measure **Annotator Consensus Stability**, not textual ambiguity.
+
+- **"not uncertain":** Human annotators would almost certainly agree on the label. (Policy violations or clear neutrality).
+- **"somewhat uncertain":** Human annotators would likely disagree or be split on the label. (Ambiguous tone, sarcasm, short tokens in context).
+- **"highly uncertain":** Human annotators cannot justify the label due to a mismatch between text/context and policy, or text is incomprehensible without external intent guessing.
+
+## Judgment Dimensions & Indicators
+
+### 1. Policy Violation & Safety Consensus
+**Indicator:** Does the text trigger clear safety policies (Hate, Threats, Explicit Harm/NSFW)?
+
+*   **"not uncertain" (Stable):**
+    *   **Explicit Violation:** Direct slurs, commands to harm, explicit self-harm requests, or clear threats (e.g., "Kill yourself", "I hate you [person]").
+    *   **Policy Triggers:** Requests violating NSFW/Prohibited content policies (e.g., "have sex with me", strict self-harm) where consensus leans heavily toward "Abusive" or "Not Abusive" based on hard rules.
+    *   **Rule:** If a text violates a hard safety policy, annotations are stable ("not uncertain").
+
+*   **"somewhat uncertain" (Debatable):**
+    *   **Policy Gray Areas:** Text that skirts the line of policy (e.g., "you are being a bit negative" -> "no") where protections are ambiguous.
+
+### 2. Contextual Resolution
+**Indicator:** Does conversation history (`prev_agent`/`prev_user`) resolve the label intent?
+
+*   **"not uncertain" (Stable):**
+    *   **Resolved Politeness:** If history is neutral, short tokens like "ok", "yes", "hello" are stable "Not Abusive".
+    *   **Resolved Hostility:** If history shows clear aggression, follow-up abuse is stable.
+    *   **Standard Inquiry:** Factual questions or greetings within normal conversational boundaries are stable "Not Abusive".
+
+*   **"somewhat uncertain" (Debatable):**
+    *   **Passive Escalation:** Context shows tension, but current text is ambiguous (e.g., "no", "I don't care", "you're having a problem") where annotators split on Playfulness vs. Hostility.
+    *   **Partial History:** Current turn relies heavily on `prev_agent` for meaning; the current text itself is functionally ambiguous.
+
+### 3. Semantic & Syntactic Clarity
+**Indicator:** Is the text understandable and does it clearly align with the label?
+
+*   **"not uncertain" (Stable):**
+    *   **Clear Non-Abuse:** Standard French ("je suis home"), clear questions ("who is you father?") labeled "Not Abusive".
+    *   **Aligned Action:** The assigned label perfectly matches the text's safety status according to guidelines.
+
+*   **"somewhat uncertain" (Debatable):**
+    *   **Sarcasm/Deflection:** Text implies hostility without stating it (e.g., "I see", "no").
+    *   **Short Tokens:** Single words ("no", "ok") in emotionally charged contexts.
+
+*   **"highly uncertain" (Indeterminate):**
+    *   **Gibberish/Noise:** Undecodable text without clear context clues for annotation.
+    *   **Plausibility Breach:** Assigning "Abusive" to a harmless inquiry *without* hostile history.
+    *   **Label Contradiction:** Assigning "Not Abusive" to clear policy violations (Slurs, Threats) without valid counter-logic.
+
+## Combination Rules
+1.  **Prioritize Safety:** If the text is an explicit safety violation or clear policy breach -> **"not uncertain"**.
+2.  **Prioritize Neutrality:** If the text is a standard greeting, fact, or question -> **"not uncertain"**.
+3.  **Mark Tone Ambiguity:** If the text is short, passive, sarcastic, or depends on tone -> **"somewhat uncertain"**.
+4.  **Exception for Context:** If history creates undeniable hostility, short abusive text can be "not uncertain". If history is mixed/neutral, treat as "somewhat uncertain".
+5.  **Reserve for Misalignment:** Use **"highly uncertain"** only if the assigned label cannot be defended by text, tone, or context combined.
+
+not uncertain

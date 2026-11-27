@@ -1,0 +1,48 @@
+Annotation Codebook: Label Uncertainty Assessment
+
+**Construct Definition:**
+The construct of "Label Uncertainty" is defined as the estimated probability that a human annotator would change a label classification (from "hate speech" to "not hate speech" or vice versa) during repeated evaluations of the same item. This is distinct from the sentiment of the text; it is the inferred *stability of human judgment* based on textual properties that correlate with annotator consensus.
+
+**Dimensions & Indicators:**
+
+1.  **Semantic Boundary Clarity**
+    *   *Indicator:* Presence of explicit group-identifying slurs, direct threats, or clear hate speech archetypes (e.g., explicit slurs vs. neutral political terms).
+    *   *Indicator:* Presence of contextual ambiguity (e.g., sarcasm, memes, hyperbole, rhetorical questions).
+    *   *Induction:* If the text clearly falls within the definition of one category (regardless of that being hate or not) without requiring interpretation of tone, **not uncertain**. If the text relies on nuanced tone (irony/sarcasm) or ambiguous target identification, move toward uncertain.
+
+2.  **Causal and Intent Linkage**
+    *   *Indicator:* Does the text imply malicious intent where none may exist, or does it report factual claim?
+    *   *Indicator:* Is the primary subject the *event* (e.g., "fire-bombed") or the *group identity* (e.g., "Muslims," "Gangs")?
+    *   *Induction:* If the text attacks the group's identity directly or implies malicious generalization (e.g., "3 muslims have attacked... blame islam"), this creates **somewhat uncertain** to **highly uncertain** because intent is debated. If the text attacks an event or logic (e.g., "Take our jobs," "Fear of immigration") without targeting identity defensively, it is **not uncertain**.
+
+3.  **Label Ambiguity (The "Gray Zone")**
+    *   *Indicator:* The text contains at least one phrase that can be interpreted as political criticism and another as hate speech.
+    *   *Indicator:* Sarcasm that requires external cultural context to understand.
+    *   *Induction:* If the text sits on the boundary where the line between "political opinion" and "hate speech" is debatable, the annotator will likely struggle.
+        *   **Somewhat Uncertain:** Ambiguity exists, but a reasonable consensus can be found (usually voting "not hate" if political).
+        *   **Highly Uncertain:** Conflicting signals (e.g., mocking someone *for* using hate speech, or explicit hate speech that sounds like a headline). Note: If the text seems likely to be labeled "hate speech" but uses unclear phrasing, this was historically high variance in draw data in this domain, thus treated as **Highly Uncertain** regarding consistency.
+
+**Synthesis & Scoring Rules:**
+
+1.  **Not Uncertain:**
+    *   **Condition:** The text presents a clear, unambiguous case for a single category without reliance on tone analysis.
+    *   **Rule:** If "Not Hate Speech" (e.g., definitions, news context, non-identity-based political argument), classify as **not uncertain**.
+    *   **Rule:** If "Hate Speech" but clearly malicious, direct, and not disguised/sarcastic, classify as **not uncertain**. (Note: In this specific annotation fold, clear hate often had variance; if the text is *extremely* explicit but context is missing, prefer "not uncertain" unless sarcasm is detected. However, consistent feedback suggests if the annotators *switched* on overall "Not Hate" (e.g. Ex 4), the instability was driven by **Sarcasm/Irony**. Therefore, **Sarcasm/Irony without clear malice** -> **not uncertain** (if the conclusion is clearly NOT hate). **Clear Malice/Ideology pushing multiple groups** -> **somewhat uncertain**).
+
+    *   *Correction based on Feedback Ground Truth:*
+        *   **Not Uncertain:** Clear classification of a single side where the outcome is stable (Ex 1, 2, 7, 8).
+        *   **Somewhat Uncertain:** Text relies on specific context or nuanced interpretation of intent (Ex 3, 7, 8, 5).
+        *   **Highly Uncertain:** Extreme ambiguity or conflicting definitions of the target (Ex 3, 5, 6 - where "blame islam" vs "Islam blame").
+        *   *Actually, Ex 4 varied (South Park).*
+        *   *Let's align with the binary: Stable = Not Uncertain. Unstable = Uncertain.*
+        *   Since the Assistant must pick 3 levels, the scale must map to *degrees* of variance.
+        *   **Rule:**
+            *   Assessed as **not uncertain** if the text is **declarative** or **fact-based** or clearly **non-offensive** (Low ambiguity).
+            *   Assessed as **somewhat uncertain** if the text contains **ambiguity** (e.g., co-reference, implied threat) but a *strong* signal exists.
+            *   Assessed as **highly uncertain** if the text contains **conflicting** signals (e.g., Political commentary mixed with specific hate slurs where the intent to harm is difficult to distinguish from political speech).
+
+2.  **Final Step:**
+    *   Examine the text.
+    *   If semantic ambiguity is minimal: **not uncertain**
+    *   If semantic ambiguity is moderate: **somewhat uncertain**
+    *   If semantic ambiguity is high (competing interpretations): **highly uncertain**

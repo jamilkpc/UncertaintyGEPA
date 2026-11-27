@@ -1,0 +1,65 @@
+# Runs finais numa Spark: um servidor vLLM e a fila do shard $SHARD de jobs.json com $SLOTS processos.
+# Monte o staging (scripts/spark/stage.py) e aplique de la, um run por Spark:
+#   SHARD=0 dstack apply -f gepa-final.dstack.yml -n gepa-final-0 -y -d
+# As saidas ficam em /out, um volume da propria Spark: sobrevivem ao fim do run, e um run novo no mesmo shard
+# retoma de onde parou. Terminada a fila, o vLLM e encerrado e o container fica de pe para copiar /out.
+type: task
+name: gepa-final
+
+image: nvcr.io/nvidia/vllm:26.10-py3
+
+files:
+  - scripts:scripts
+  - inputs:paper_materials/inputs
+
+env:
+  - SHARD
+  - SLOTS=5
+  - GEPA_OUTDIR=/out
+  - BACKEND=vllm
+  - VLLM_URL=http://127.0.0.1:8000/v1/chat/completions
+  - MASTER_THINKING_BUDGET=8000
+  - MASTER_MAX_TOKENS=12000
+  - MASTER_TIMEOUT=2400
+  - SERVER_CONTEXT=16384
+  - EXP_SUFFIX=spark
+
+commands:
+  - vllm --version
+  - python3 -m pip install -q uv
+  - uv venv -q /opt/gepa --python 3.12
+  - uv pip install -q --python /opt/gepa/bin/python -r scripts/requirements.txt
+  # baixa os pesos antes do servidor: numa Spark sem cache o download pode travar, e o vllm serve espera para sempre
+  - >-
+    for i in 1 2 3 4 5; do timeout 1800 python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3.5-9B')"
+    && break; echo "download do modelo falhou (tentativa $i)"; sleep 30; done
+  - >-
+    vllm serve Qwen/Qwen3.5-9B --host 127.0.0.1 --port 8000
+    --quantization fp8 --max-model-len 16384 --language-model-only
+    --reasoning-parser qwen3
+    --reasoning-config '{"reasoning_start_str": "<think>", "reasoning_end_str": "I have to give the solution based on the reasoning directly now.</think>"}'
+    --gpu-memory-utilization 0.6 --max-num-seqs 96 --seed 42
+    > /out/vllm_shard$SHARD.log 2>&1 &
+  - for i in $(seq 1 180); do curl -sf http://127.0.0.1:8000/v1/models > /dev/null && break; sleep 10; done
+  # sem servidor, encerra o vllm antes de sair: senao ele segura o container e o run fica "running" sem fazer nada
+  - curl -sf http://127.0.0.1:8000/v1/models > /dev/null || { tail -n 80 /out/vllm_shard$SHARD.log; pkill -f "vllm serve"; exit 1; }
+  - python3 scripts/spark/queue_runner.py --shard $SHARD --slots $SLOTS --out /out
+  - pkill -f "vllm serve" || true
+  - echo "fila concluida; container de pe para copiar /out" && sleep infinity
+
+volumes:
+  - instance_path: /dstack-cache/gepa-final
+    path: /out
+  - instance_path: /dstack-cache/huggingface
+    path: /root/.cache/huggingface
+    optional: true
+
+max_duration: 96h
+
+# se o container nao subir (ex.: o download da imagem de 11 GB estoura o prazo), o dstack tenta de novo
+retry:
+  on_events: [error]
+  duration: 1h
+
+resources:
+  gpu: GB10:1

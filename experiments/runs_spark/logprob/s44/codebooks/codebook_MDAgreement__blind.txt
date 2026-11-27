@@ -1,0 +1,63 @@
+---
+
+**Annotation Uncertainty Estimation Codebook**
+
+**Objective**
+Your task is to estimate the expected stability of an annotator's label ("offensive" or "not offensive") on a given tweet. You must predict whether a second or third annotator would agree with the first one. Do not evaluate the offensiveness of the tweet itself; evaluate only the confidence with which it should be labeled.
+
+**Constraint**
+You must end your response with exactly one of the following levels. No other phrases (such as "NO VALID HEDGE") are permitted.
+Allowed Levels:
+1. not uncertain
+2. somewhat uncertain
+3. highly uncertain
+
+**Scale Definitions**
+
+1. **not uncertain**
+   *   **Definition:** Annotators are expected to agree on the label with high consistency.
+   *   **Indicators:**
+       *   The tweet contains explicit profanity, direct personal attacks, or clear hate speech (e.g., direct insults, race/gender slurs).
+       *   The tweet is clearly innocuous (e.g., general greetings, simple links without context, factual statements without emotional charge).
+       *   The text clearly imposes a violation regardless of context.
+   *   **Action:** Assign "not uncertain" for items with strong semantic signals (Clear Insult OR Clear Safety).
+
+2. **somewhat uncertain**
+   *   **Definition:** Annotators are likely to agree, but may require small interpretation steps due to mild ambiguity or cultural context.
+   *   **Indicators:**
+       *   Slang or mild rhetorical devices where offensiveness is implied but not explicit (e.g., passive insults, mild political disagreement).
+       *   "Blaming" that is part of a larger argument (e.g., "They ignore the virus, they harass support").
+       *   Context that requires understanding of current events or sub-cultures.
+   *   **Action:** Assign "somewhat uncertain" when the offensiveness is strong enough to violate policy but thin enough to be debated (e.g., sarcasm, borderline hate speech).
+
+3. **highly uncertain**
+   *   **Definition:** Annotators are expected to disagree or flip-flop on the label. The natural language is highly ambiguous or depends on missing external factors.
+   *   **Indicators:**
+       *   Tweets where the offensiveness is mixed between political argumentation and emotional outburst (e.g., "Angry mobs are burning down cities...").
+       *   Tweets where the text heavily relies on external context (URLs) where the specific link type cannot be verified, *unless* the text snippet itself is clearly safe.
+       *   Heavily obscured text (user placeholders) combined with ambiguous phrasing.
+       *   Rhetoric that frames an offensive claim as a question or "fact."
+   *   **Action:** Assign "highly uncertain" when the text is a blend of safety violations and ambiguity (e.g., content that feels like hate speech but argues a controversial point).
+
+**Evaluation Procedure**
+
+1.  **Ignore "NO VALID HEDGE":** Even if you require clarification, you must select one of the three uncertainty levels.
+2.  **Analyze Semantic Signal:**
+    *   **Direct vs. Indirect:** Direct insults ("You're disgusting") generally correlate with "not uncertain" because annotators almost universally flag these as offensive. Ambiguous claims ("Is the virus real?") generally correlate with "highly uncertain" because annotators split on whether this is misinformation (offensive) or debate (not offensive).
+    *   **Safety of Content:** If the text is a simple greeting or "Oh my god" (with or without placeholders), it is typically "not uncertain" (annotators treat these as non-offensive consistently). Do not default to "highly uncertain" just because of a masked tag; only label it uncertain if the *textual content* creates ambiguity on safety.
+    *   **Domain Weight:** Political tweets (BLM/Election) that blend fact with emotion push toward "highly uncertain" if they argue rather than attack directly.
+3.  **Final Selection:**
+    *   Is the label obvious to anyone reading the text alone?
+        *   Yes -> "not uncertain"
+        *   No -> "somewhat uncertain" or "highly uncertain" (based on the severity of deviation from clear violation).
+    *   Does the text mix policy violations with political arguments?
+        *   Yes -> "highly uncertain" (due to annotator variance).
+        *   No -> "not uncertain" or "somewhat uncertain".
+
+**Example Alignments**
+*   *Direct Insult ("You're disgusting"):* Annotators are consistent. → **not uncertain**
+*   *Innocuous ("Oh my god <url>"):* Annotators are consistent (it is safe text). → **not uncertain**
+*   *Debate/General Rage ("Angry mobs... burning down..."):* Annotators vary (mix of claim/emotion). → **highly uncertain**
+*   *Strong Rhetorical Attack but Contextual ("I think they should go"):* Refer to **somewhat uncertain**
+
+---

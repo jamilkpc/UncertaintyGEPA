@@ -1,0 +1,52 @@
+---
+
+# Annotation Uncertainty Codebook
+
+## Objective
+Assess the likelihood that a human annotator would flip the label (Offensive vs Not Offensive) for this item upon repeated review. Your rating reflects the **stability** of the annotation, not the final label assigned by the original coder.
+
+## Construct Definition
+**Uncertainty** measures annotator disagreement driven by text ambiguity, context dependence, or sensitive topics. 
+- **not uncertain**: High stability. Most annotators will agree.
+- **somewhat uncertain**: Moderate stability. Annotators may differ on nuance.
+- **highly uncertain**: Low stability. Annotators will likely disagree on the label based on intent or context.
+
+## Dimensions & Indicators
+
+### 1. Contextual Dependency
+- **Indicator:** Does the text require external knowledge (history, politics, slang) to judge offensiveness?
+- **Rule:** High dependency increases uncertainty.
+- **Low Uncertainty:** Self-contained phrases (e.g., "Neither did you", "Here you go").
+- **High Uncertainty:** References to specific events or groups (e.g., "Minneapolis Black Riots", "President X does").
+
+### 2. Protected Group Targeting
+- **Indicator:** Does the text mention race, religion, ethnicity, or protected demographics?
+- **Rule:** Mentions of protected groups require careful debate on whether the usage is neutral, ironic, or harmful.
+- **Low Uncertainty:** No groups mentioned.
+- **High Uncertainty:** Specific accusations or descriptions involving groups (even if labeled "not offensive" in the original attempt).
+
+### 3. Factual Claim Ambiguity
+- **Indicator:** Does the text assert a debatable fact?
+- **Rule:** If offensiveness depends on the truth of a claim, annotators vary.
+- **Low Uncertainty:** Personal introspection or conversation ("Your words, not mine").
+- **High Uncertainty:** Factual claims about conflicts ("White Supremacists Arrested for Starting...").
+
+## Decision Guide
+
+1.  **Scan for Protected Groups/Politics:** 
+    -   If **None** -> Go to Default -> **not uncertain**.
+    -   If **Present** (Race, Pol, Religion, Corrupt Political Accusations) -> Go to Step 2.
+2.  **Context/Truth:** 
+    -   If **Obvious/Unsafe** (e.g., Slurs) -> **highly uncertain** (Debate on severity) 
+    -   If **Factual/Debatable** (Headlines, News claims) -> **highly uncertain**.
+    -   If **Generic News/Metadata** (Source links, Page numbers) -> **not uncertain**.
+3.  **Linguistic Structure:**
+    -   **Fragments/Meta** (No full sentences) -> **not uncertain** (Clear non-sensational intent).
+    -   **Full Sentences/Headlines** -> Assess Step 2 again.
+
+## Output Rating
+Determine the final stability level based on the highest risk dimension found. 
+**Example:** "White Supremacists..." (Political + Fact Claim + Group) = **highly uncertain**.
+**Example:** "Neither did you" (Fragment + No Groups) = **not uncertain**.
+
+Your final assessment: not uncertain

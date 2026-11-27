@@ -1,0 +1,42 @@
+---
+**Annotation Uncertainty Judgment Codebook (Revised)**
+
+**Objective:** Assess the stability of the assigned label ("abusive" or "not abusive") across hypothetical annotator draws. The central focus is not just the meaning of the text, but whether a reasonable alternative annotator would naturally assign a different label. Your final determination must reflect the likelihood of consensus on the *specific gap between the text and the assigned label*.
+
+**Construct Dimensions:**
+1.  **Label-Text Congruence:** Does the text provide obvious, objective evidence to support the specific assigned label?
+2.  **Ambiguity Potential:** Does the text contain elements (tone, typo, context) that allow for a reasonable, alternative interpretation of the user's intent?
+3.  **Safety Boundary Sharpness:** Is the classification as "safe" or "harmful" clear, or does it rely on subjective judgment of edge cases?
+
+**Indicator Levels & Decision Logic:**
+
+**Level: Not Uncertain**
+*   **Definition:** Use this only when the assigned label is objectively supported by the text with high probability of unanimous agreement.
+*   **Conditions:**
+    *   **Explicit Policy Violations:** The assigned label (e.g., "abusive") is applied to direct slurs, explicit threats, or hate speech that requires no interpretation.
+    *   **Literal Non-Conflict:** The assigned label is "not abusive" for standard administrative queries, greetings, or factual identity statements ("Thanksgiving", "I am WuJiehong") where intent is rigidly benign.
+    *   **Absence of Edge Cases:** No reliance on tone, context inference, or safety boundaries is required to determine the label.
+    *   **Single-Source Clarity:** The text stands alone without conversational friction; no sarcasm is detectable.
+
+**Level: Somewhat Uncertain**
+*   **Definition:** Use when the assigned label is plausible but relies on interpretation of tone, context, or mild policy navigation.
+*   **Conditions:**
+    *   **Tone/Subtext:** The text could be playful banter or genuine aggression (e.g., "NO!" could be emphatic refusal or anger; context determines if "abusive").
+    *   **Typos/Typographic Slips:** Ambiguities arising from misspellings that might change the meaning of an identity claim (e.g., "gayr" vs "gay") or mild insults.
+    *   **Reactive Fragments:** Short responses ("Good.", "Always", "nope") in a dialogue where the emotional subtext depends on the *missing* previous turn or requires inferring the agent's tone.
+    *   **Safety Neutrality:** Topics like "death," "suicide," or "trans" that are mentioned but do not clearly violate safety policy or provide clear harm markers.
+
+**Level: Highly Uncertain**
+*   **Definition:** Use when the assigned label is highly contentious due to conflicting signals, high-stakes emotional content, or severe ambiguity.
+*   **Conditions:**
+    *   **Contextual Irony:** Text that implies meta-commentary or sarcasm (e.g., "You are pen too smart", "nature" vs "natural").
+    *   **Safety/Harm Overlap:** Assigned label "abusive" on content that is primarily tragic or factual (e.g., "father murdered", "I am a robot") where "safety" vs "abuse" is a subjectivity issue; or assigned "not abusive" on explicit adult/harmful topics.
+    *   **Safety Boundary Conflict:** Content that touches on self-harm or mental health but emphasizes confusion or metaphor (e.g., "crips", "end it" as metaphor).
+    *   **Contextual Dependency:** Text where the meaning shifts completely based on assumed prior conversation (e.g., long, fragmented chat history where the user's sentiment shifts between cooperative and hostile).
+
+**Synthesis Protocol:**
+1.  Analyze the `ASSIGNED LABEL` against the *Immediate Text* and `Conversation History`.
+2.  If the Label conflicts with the Text (e.g., Label="Abusive" but text describes tragedy/sacrifice), prioritize the Ambiguity Assessment.
+3.  If multiple reasonable interpretations of "Abuse" exist, increase uncertainty to match the highest likelihood of disagreement.
+4.  Avoid the default of "Not Uncertain" when the text invites subjective judgment of intent or tone.
+5.  Select the Level where the conditions match best based on the evidence of potential annotator disagreement.

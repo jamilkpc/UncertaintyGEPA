@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\hline
+Method & HSBrexit & ConvAbuse \\
+\hline
+\multicolumn{3}{l}{\emph{Message-only}} \\
+single\_hedge & 0.013{\scriptsize\,[-0.13, 0.16]} & 0.015{\scriptsize\,[-0.05, 0.08]} \\
+topk\_wrong & 0.125{\scriptsize\,[-0.04, 0.27]} & \textbf{0.123}{\scriptsize\,[0.06, 0.19]} \\
+pros\_cons & 0.140{\scriptsize\,[-0.04, 0.29]}$^\dagger$ & 0.032{\scriptsize\,[-0.05, 0.12]}$^\dagger$ \\
+GEPA & \textbf{0.244}{\scriptsize\,[0.08, 0.41]} & 0.094{\scriptsize\,[0.03, 0.18]} \\
+$\rho_{\max}(H{=}3)$ & 0.996 & 0.998 \\
+\hline
+\end{tabular}
+\caption{Spearman $\rho(h_m,u_m)$ between the emitted hedge and human disagreement on the held-out test split, with 95\% bootstrap intervals. Best per column and panel in bold; $^\dagger$ marks a method that emitted fewer than three hedges.}
+\label{tab:main}
+\end{table}

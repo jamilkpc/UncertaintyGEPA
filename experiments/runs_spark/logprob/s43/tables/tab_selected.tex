@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\hline
+ & \multicolumn{2}{c}{HSBrexit} & \multicolumn{2}{c}{ArMIS} & \multicolumn{2}{c}{ConvAbuse} & \multicolumn{2}{c}{MDAgreement} & \multicolumn{2}{c}{AmbiStory} \\
+Method & $\rho(h,u)$ & $\rho(h,g)$ & $\rho(h,u)$ & $\rho(h,g)$ & $\rho(h,u)$ & $\rho(h,g)$ & $\rho(h,u)$ & $\rho(h,g)$ & $\rho(h,u)$ & $\rho(h,g)$ \\
+\hline
+single\_hedge & 0.001{\scriptsize\,[-0.15, 0.15]}{\scriptsize\,(L)} & 0.174 & 0.111{\scriptsize\,[-0.06, 0.28]}{\scriptsize\,(L)} & \textbf{0.183} & 0.189{\scriptsize\,[0.11, 0.27]}{\scriptsize\,(L)} & 0.275 & \textbf{0.155}{\scriptsize\,[0.12, 0.19]}{\scriptsize\,(L)} & 0.220 & 0.144{\scriptsize\,[0.08, 0.21]}{\scriptsize\,(B)} & 0.152 \\
+reclassify & \textbf{0.143}{\scriptsize\,[0.08, 0.24]}{\scriptsize\,(L)} & 0.268 & 0.035{\scriptsize\,[-0.11, 0.19]}{\scriptsize\,(L)} & 0.053 & -0.017{\scriptsize\,[-0.03, -0.02]}$^\dagger${\scriptsize\,(L)} & -0.017 & 0.048{\scriptsize\,[0.01, 0.08]}{\scriptsize\,(L)} & 0.049 & 0.037{\scriptsize\,[-0.02, 0.09]}$^\dagger${\scriptsize\,(L)} & 0.071 \\
+topk\_wrong & 0.125{\scriptsize\,[-0.04, 0.27]}{\scriptsize\,(B)} & 0.092 & -0.058{\scriptsize\,[-0.22, 0.11]}{\scriptsize\,(L)} & 0.097 & 0.123{\scriptsize\,[0.06, 0.19]}{\scriptsize\,(B)} & 0.175 & 0.081{\scriptsize\,[0.04, 0.12]}{\scriptsize\,(B)} & 0.049 & 0.145{\scriptsize\,[0.09, 0.21]}{\scriptsize\,(B)} & 0.250 \\
+pros\_cons & 0.140{\scriptsize\,[-0.04, 0.29]}$^\dagger${\scriptsize\,(B)} & 0.070 & 0.020{\scriptsize\,[-0.14, 0.18]}$^\dagger${\scriptsize\,(B)} & -0.159 & 0.032{\scriptsize\,[-0.05, 0.12]}$^\dagger${\scriptsize\,(B)} & 0.077 & 0.029{\scriptsize\,[-0.01, 0.06]}{\scriptsize\,(L)} & 0.126 & 0.070{\scriptsize\,[0.00, 0.13]}{\scriptsize\,(B)} & 0.050 \\
+GEPA & 0.098{\scriptsize\,[-0.05, 0.25]}{\scriptsize\,(L)} & \textbf{0.329} & 0.045{\scriptsize\,[-0.12, 0.22]}{\scriptsize\,(B)} & 0.114 & \textbf{0.269}{\scriptsize\,[0.21, 0.33]}{\scriptsize\,(B)} & 0.269 & 0.048{\scriptsize\,[0.01, 0.08]}{\scriptsize\,(L)} & \textbf{0.263} & 0.124{\scriptsize\,[0.06, 0.18]}{\scriptsize\,(B)} & 0.232 \\
+\hline
+\end{tabular}
+\caption{Spearman correlations on the held-out test split, with the assessor input treated as a hyperparameter: for each method and benchmark, the condition (L: label-conditioned, B: message-only) with the higher $\rho(h_m,u_m)$ on the development split. $\rho(h,u)$ is the association with human disagreement, with 95\% bootstrap intervals; $\rho(h,g)$ is the association with the annotator's instability target, the objective the master optimised. Best per column in bold; $^\dagger$ marks a method that emitted fewer than three hedges.}
+\label{tab:selected}
+\end{table}

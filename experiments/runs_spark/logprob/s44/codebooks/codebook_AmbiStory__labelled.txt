@@ -1,0 +1,51 @@
+---
+# Annotation Uncertainty Assessment Codebook
+
+## Objective
+The goal is to assess the stability of an annotation label. Stability is defined as the likelihood that the annotator would return the **same** label if the task were repeated. "Uncertainty" is the probability of label deviation. You must output exactly one of: "not uncertain", "somewhat uncertain", or "highly uncertain".
+
+## Dimensions & Indicators
+
+### 1. Contextual Disambiguation Strength
+This measures how tightly the narrative binds the ambiguous word to a specific candidate meaning. *Crucially, do not use the existence of multiple word definitions as a proxy for uncertainty.*
+*   **High Signal:** The surrounding text (nouns, actions, unique settings, predicates) forces the candidate meaning. (e.g., "Saw" + "branches off" + "tree" strongly implies "cut with saw" in a specific instance or "saw" tool).
+    *   **Note:** A word having multiple dictionary definitions is irrelevant if the narrative forces one.
+*   **Low Signal:** The text is abstract, generic, or provides no unique clues to distinguish between valid candidate meanings. (e.g., "He served the crowd." does not specify food vs. support without further context).
+*   **Moderate Signal:** Context suggests a direction, but not definitive confirmation.
+
+### 2. Explicit Annotator Doubt Markers
+This checks for textual self-reports or indicators of decision difficulty in the annotation context (if available) or the Item text itself reflecting the annotator's state.
+*   **Present:** The text explicitly reflects difficulty, confusion, "hard to decide," or requires a difficult trade-off for the annotator. (e.g., "I struggled to categorize," "It was hard to tell").
+*   **Absent:** The text presents a straightforward narrative without indication of struggle.
+
+### 3. Label-Context Alignment
+This assesses whether the assigned Plausibility Score is rational given the Contextual Signal.
+*   **Aligned:** Label 5 (Plausible) with High Signal/Supporting Evidence, OR Label 1 (Improbable) with Contradictory Evidence (Annotator correctly identified low plausibility).
+*   **Misaligned:** Label 5 assigned when Context strongly contradicts the Candidate Meaning, OR Label 1 assigned when Context strongly supports the Candidate Meaning (implies the annotator ignored the text clues arbitrarily).
+
+## Decision Logic
+
+1.  **High Stability (not uncertain):** If the text has **High Contextual Signal** (Meaning forced by context) AND **Absent Explicit Annotator Doubt Markers**, the annotator has a clear path to the label.
+    *   *Condition:* High Signal + No Explicit Doubt.
+    *   *Output:* **not uncertain**.
+    *   *Rationale:* Even if a word is ambiguous in isolation, if context forces one meaning, the annotator's decision is likely stable.
+
+2.  **Moderate Instability (somewhat uncertain):** If the text has a **Low or Moderate Contextual Signal** (meaning currently supported but open to other interpretations) BUT there are **No Explicit Annotator Doubt Markers** and the **Label-Context Alignment is Aligned** (Label matches the best contextual inference).
+    *   *Condition:* Low/Moderate Signal + No Explicit Doubt + Aligned Label.
+    *   *Rationale:* The annotator made a best-effort guess or inference that they consistently repeat, despite the context not being definitive. This reflects moderate uncertainty, but not instability.
+    *   *Output:* **somewhat uncertain**.
+
+3.  **Maximum Instability (highly uncertain):** The definition of high uncertainty is strictly tied to conflict or lack of resolution, not just lexical potential.
+    *   **Condition A:** Explicit Annotator Doubt Markers are **Present** in text.
+    *   **Condition B:** Label-Context Alignment is **Misaligned** (e.g., Label 5 assigned to a meaning explicitly contradicted by context).
+    *   *Condition:* (Explicit Doubt Present) OR (Label Contradicts Context).
+    *   *Output:* **highly uncertain**.
+    *   *Rationale:* This is the only case where the annotation process itself was theoretically unstable (doubt existed) or the output contradicts the evidence (noise).
+
+## Summary of Changes from Previous Version
+*   Removed "Abstract Context" as an automatic trigger for "highly uncertain."
+*   Removed "Mix of Signals" as an automatic trigger for "highly uncertain."
+*   Replaced "Multiple Word Definitions" with "Contextual Disambiguation."
+*   Added strict definition of "Somewhat Uncertain" for ambiguous contexts where the annotator still showed consistency (Aligned Labels, No Doubt).
+---
+not uncertain

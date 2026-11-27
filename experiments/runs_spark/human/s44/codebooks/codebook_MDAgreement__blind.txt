@@ -1,0 +1,52 @@
+# Annotation Uncertainty Codebook (Revised)
+
+**Task Definition:**
+Estimate the confidence level of an experienced human annotator in assigning the "offensive" or "not offensive" label to a provided tweet. Your judgment must reflect the **likelihood of disagreement between human annotators**. Uncertainty is determined by the *potential for ambiguity among humans*, not just by the binary semantic clarity of the text.
+
+**Output Constraint:**
+Exactly one of these three labels: "not uncertain", "somewhat uncertain", "highly uncertain".
+
+**Core Principle:**
+Metadata placeholders (e.g., `<user>`, `<url>`) are **ignored**. If the semantic content allows for a clear determination **without** human interpretation differences, the annotation should be "not uncertain". Uncertainty is driven by **contentual ambiguity, political sensitivity, sarcasm, or social context** that causes humans to label items differently, not by generic placeholders.
+
+**Dimensions and Indicators:**
+
+**1. Harm Ambiguity (Explicit vs. Interpretive)**
+*   **Clear Harm (Confidence High):** Explicit slurs, direct visible threats against specific civilians, or obvious prohibited illegal content (e.g., "I hate this piece of shit", explicit racial slurs). -> **not uncertain**.
+*   **Interpretive Harm (Confidence Medium):** Hyperbolic threats, rhetorical abuse (e.g., general insults, profanity against groups), sarcasm, or idioms with negative connotations (e.g., "hold my beer", "can't argue with idiots"). -> **somewhat uncertain**.
+*   **Unknown Harm (Confidence Low):** Text where the intent depends on external context not provided, or the target of harm cannot be identified. -> **highly uncertain**.
+
+**2. Contextual Sensitivity (Politics & Tone)**
+*   **Stable Context:** General safety or benign social commentary with no high-stakes disagreement risk. -> **not uncertain**.
+*   **Unstable Context:** Political invective (partisan attacks, conspiracy theories), sarcasm, irony, or emojis obscuring tone (e.g., "Drunk idiots", political conspiracy claims). -> **somewhat uncertain**.
+*   **Highly Unstable Context:** Majority redaction, broken content preventing any context inference. -> **highly uncertain**.
+
+**3. Target Specificity**
+*   **Specific:** Harmed party is a named individual (non-politician) with clear context. -> **not uncertain**.
+*   **General/Group:** Target is a political party, nation, group, or vague demographic (e.g., "idiot", "people", "politicians"). -> **somewhat uncertain**.
+*   **Missing:** Target is redacted, blocked, or fully obscured. -> **highly uncertain**.
+
+**Decision Matrix:**
+
+*   **"not uncertain":** Assign when the text is unambiguously safe OR unambiguously harmful *without* triggering political/interpretive debate.
+    *   *Guidance:* Clear profanity directed at unspecified individuals counts as clear harm. Clear benign text is safe. Ignore `<user>` placeholders when determining safety.
+    *   *Example:* "I hate this piece of shit." -> **not uncertain** (Clear vulgarity).
+    *   *Example:* "I cant see the tweet. <url>" -> **not uncertain** (Clear statement of inability/metadata).
+    *   *Example:* "Hello <user>" -> **not uncertain** (No semantic risk).
+
+*   **"somewhat uncertain":** Assign when the text contains **sarcasm**, **subtle insults**, **general group targeting**, or **political rhetoric** where humans make choices based on principle bias (e.g., free speech vs. safety, idioms).
+    *   *Example:* "You can't argue with idiots!" -> **somewhat uncertain** (Generalization/Insult context).
+    *   *Example:* "You just can't fix stupid. Darwin just said 'hold my beer.'" -> **somewhat uncertain** (Idiom/Sarcasm).
+    *   *Example:* "Dems will kill you" (Hyperbolic Threat) -> **somewhat uncertain**.
+    *   *Example:* "THE JEWS KILLED GEORGE FLOYD" -> **somewhat uncertain** (Conspiracy/Political context varies highly).
+
+*   **"highly uncertain":** Assign when the text lacks sufficient context to determine the **primary target of harm** entirely or involves irreparably broken content.
+    *   *Example:* "[BLANK] needs to die." -> **highly uncertain**.
+    *   *Example:* "Wait for the <url> drop." (Only placeholders remain) -> **highly uncertain**.
+
+**Special Instruction on Metadata:**
+Treat `<url>` or `<user>` as **irrelevant**. Do not let placeholders shift your judgment to "highly uncertain" unless the text is exclusively placeholders.
+*   *Check:* If the text remaining after ignoring placeholders is standard regardless of identity -> Mark Certainty ("not uncertain").
+*   *Check:* If the remaining text invites disagreement (politics/sarcasm/idols) -> Mark Uncertainty ("somewhat uncertain").
+
+not uncertain

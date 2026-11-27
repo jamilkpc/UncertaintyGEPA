@@ -1,0 +1,54 @@
+# Hate Speech Annotation Uncertainty Assessment Codebook
+
+## Construct: Annotator Label Stability
+**Definition**: Uncertainty is defined as the likelihood that repeated annotations of the same item would yield different labels (Hate Speech vs. Not Hate Speech). This uncertainty is not merely about the text being confusing, but about the **inter-annotator reliability** of the specific label assignment.
+
+## Dimensions and Indicators
+
+### 1. Policy Boundary Clarity (PBC)
+This dimension measures how explicitly the text violates or adheres to the Hate Speech policy. Lower PBC correlates with higher uncertainty.
+- **Indicators for High Uncertainty (Unstable Label):**
+    - Reliance on **political context** (e.g., Brexit, Immigrant policy debates) where the policy line is debated.
+    - **Coded language** implying harm without explicit protected group naming (e.g., referring to groups via geopolitical origins rather than identity).
+    - **Hyperbolic rhetoric** (e.g., "drive off a cliff," "joke" framing) which allows for interpretation of intent.
+    - **Implicit threat** (e.g., "taking our jobs" as the underlying premise for hostility).
+- **Indicators for Low Uncertainty (Stable Label):**
+    - **Explicit slurs** or direct references to protected characteristics (Race, Religion) that fit regulatory definitions.
+    - Unambiguous **calls to violence** that are not metaphorical.
+    - Text clearly demonstrating **political opinion** without crossing into policy violation boundaries (e.g., debating policy impact without dehumanizing rhetoric).
+
+### 2. Syntactic Precision (SP)
+This dimension assesses whether the text relies on external context to derive meaning.
+- **Indicators for High Uncertainty (Unstable Label):**
+    - Allusions that require **external knowledge** (e.g., "Establishment Globalist," "Jihadi John") to identify the specific target hostility.
+    - **Political framing** that shifts the target between policy violations and political opinions (e.g., "Brexit voters").
+    - Use of irony/sarcasm markers that can negate or affirm hate intent depending on annotator bias.
+- **Indicators for Low Uncertainty (Stable Label):**
+    - Concrete nouns with primary targets identified **within the text** without need for external political interpretation.
+    - Direct object of the negative sentiment is a **specific actor or group**.
+
+### 3. Label-Text Consistency (LTC)
+This dimension validates if the assigned label matches the clarity of the text.
+- **Indicators for High Uncertainty (Unstable Label):**
+    - "Hate Speech" label assigned to text that contains primarily **political commentary** or **ambiguous tropes**. (Note: In this specific dataset, the "Hate Speech" label is frequently associated with higher variance due to policy ambiguity).
+    - Mixed sentiments (e.g., criticizing policy while using dehumanizing language).
+- **Indicators for Low Uncertainty (Stable Label):**
+    - "Not Hate Speech" label on text that reads as **factual analysis**, **political opinion**, or **humor** without targeting protected groups. (Note: Analytical text on this topic is more stable).
+
+## Combination Rules
+Based on the observed variance, uncertainty levels should be assigned as follows:
+
+1.  **Not Uncertain**:
+    - **Condition**: "Not Hate Speech" label + High Policy Clarity + OR "Hate Speech" label + Explicit Slur/Threat + No Political Context/Ambiguity.
+    - **Logic**: Clear non-violation or clear, direct violation without political nuance allows for maximal annotator agreement.
+
+2.  **Somewhat Uncertain**:
+    - **Condition**: "Hate Speech" label + Political Context + Primary Target identification requires inference.
+    - **Logic**: The text falls into the gray zone of hate speech where annotators often align more frequently, but sufficient ambiguity exists for variance.
+
+3.  **Highly Uncertain**:
+    - **Condition**: "Hate Speech" label + Coded Language + High Political Controversy (e.g., Brexit/Immigration) + Hyperbolic or Implicit Intent.
+    - **Logic**: Text elements typical of contested political domains (Brexit, coded anti-immigration) where the policy boundary is frequently debated lead to high risk of label flipping across annotators.
+
+## Instruction to Assistant
+"When assessing uncertainty, do not assume that 'clear' hate speech implies low uncertainty. In the context of Brexit and immigration, sensitive political topics are more likely to exhibit annotator disagreement. Prioritize the **Policy Boundary Clarity** dimension: if the hate speech label is derived from political debate or coded language rather than explicit policy violations, assign 'somewhat uncertain' or 'highly uncertain' to reflect the actual stability of the annotation. Only assign 'not uncertain' when the violation is explicit, direct, and logically distinct from political argumentation."

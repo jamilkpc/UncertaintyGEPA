@@ -1,0 +1,54 @@
+---
+
+# Annotation Uncertainty Codebook
+
+## Construct Definition
+The goal is to rate **Annotator Uncertainty**, not in the base text, but specifically regarding the **Stability of the Coder's Decision** on the ambiguity of the word across repeated labeling draws.
+Uncertainty is inversely proportional to **Annotator Consistency**.
+- **"Not Uncertain"**: The annotator is highly stable. They virtually always assign the same label.
+- **"Somewhat Uncertain"**: The annotator shows moderate inconsistency. The label shifts slightly or oscillates between high plausibility (4/5) and lower (1/5).
+- **"Highly Uncertain"**: The annotator is unstable. There is high variance in the assigned label across potential re-labeling attempts, or the plausibility score swings significantly (e.g., from 5 to 1).
+
+## Dimensions and Indicators
+
+### 1. Contextual Constraint (Strong vs. Weak)
+- **Indicator**: Is the word usage heavily cued by the sentence context, reducing the range of potential meanings?
+- **Stable Signal**: The context acts as a definitive "lens" (e.g., "columns" with "building," "might" with "uncertain"). The word cannot reasonably take another meaning.
+- **Unstable Signal**: The context is vague, metaphorical, or shared by multiple idiomatic meanings (e.g., "light" with "darkness," "hitch" with "stuck car").
+- **Rule**: Strong Constraint = Low Uncertainty. Weak/Conflicting Constraint = Higher Uncertainty.
+
+### 2. Candidate Plausibility Spike
+- **Indicator**: What is the Assigned Label (Plausibility)?
+- **Stable Signal**: "Plausibility 5 of 5" indicates the annotator is highly confident. "Plausibility 1 of 5" indicates a clear rejection.
+- **Unstable Signal**: Assignment of a middle ground (e.g., "2 of 5" or "3 of 5") often signals hesitation. However, high plausibility (5) does not guarantee zero uncertainty (self-confidence vs. consistency).
+- **Rule**: Do not rely solely on Label 5 = Not Uncertain (see Note).
+
+### 3. Word Polysemy Count
+- **Indicator**: How many standard dictionary definitions exist for the word?
+- **Stable Signal**: The word has few meanings OR only one meaning applies in the context.
+- **Unstable Signal**: The word has multiple common meanings (polysemous) that could grammatically fit the sentence. Even if one fits best, annotators often debate this.
+- **Rule**: High Polysemy = Higher Uncertainty.
+
+### 4. Instructional Ambiguity
+- **Indicator**: Does the candidate meaning provided require complex semantic bridging (e.g., defining "non-physical" attributes for a physical crowd)?
+- **Stable Signal**: The meaning is a standard definition (e.g., "contains" = holding, "columns" = pillars).
+- **Unstable Signal**: The meaning is a complex inference or abstract application (e.g., "change" = coins vs. coins of small denominations).
+- **Rule**: High Semantic Complexity = Higher Uncertainty.
+
+## Combination Rules
+
+1.  **Primary Driver**: **Contextual Constraint** dominates Plausibility Label. Even with a Plausibility 5, if Context is Vague (e.g., "change" in a generic sentence), lean toward "Somewhat Uncertain" or "Highly Uncertain" because human annotators vary on ambiguous contexts.
+2.  **The Confidence Trap**: Do not output "Not Uncertain" simply because the assigned label is "Plausibility 5". Many annotators label "confident on the question" but "variable on the item".
+3.  **Risk Assessment**:
+    - **Definitive ("Not Uncertain")**: Word is a technical term + Clear Context (e.g., "light" + "physics").
+    - **Moderate ("Somewhat Uncertain")**: Common word + Strong Context OR Technical term + Slightly Vague Context.
+    - **High ("Highly Uncertain")**: Polysemous Word + Slightly Vague Context OR Common Word + Vague Context where Meaning 1 and Meaning 2 both fit.
+
+## Special Note on Stability vs. Plausibility
+Annotator Stability is distinct from Label Plausibility.
+- A Plausibility 5 label implies the annotator believes the meaning *fits* well.
+- **Uncertainty** asks: *If they did it again, would they still give 5?*
+- If the word allows multiple reasonable interpretations in the text (even if one is chosen), assign **"Highly Uncertain"**.
+- If the context forces the meaning (only one interpretation works), assign **"Not Uncertain"**.
+
+---

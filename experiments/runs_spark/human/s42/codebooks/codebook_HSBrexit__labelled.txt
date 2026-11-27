@@ -1,0 +1,41 @@
+---
+## Annotation Uncertainty Judgment Codebook
+
+### **Purpose**
+Estimate the uncertainty of a provided label (not hate speech/hate speech) by predicting the likelihood that an annotator would provide a different label if repeatedly asked to label the same item. This scale measures the *stability* of the label, not the confidence in the content's *meaning*.
+
+### **Uncertainty Scale**
+- **not uncertain:** The annotation is stable. Annotators are expected to agree consistently.
+- **somewhat uncertain:** The annotation is mostly consistent but contains elements requiring interpretation.
+- **highly uncertain:** The annotation is unstable. Significant disagreement is expected across annotators.
+
+### **Dimensions and Indicators**
+
+**1. Clarity of Protected Group Targeting**
+*   **Indicator:** Does the text explicitly attack a group defined by protected characteristics (race, religion, nationality) as a monolithic enemy, rather than a political viewpoint?
+*   **High Uncertainty Signal:** Uses inherently charged terminology regarding groups (e.g., "dhimmi", "evils of Islam") in a way that blurs the line between political opinion and group-targeted hostility.
+*   **Low Uncertainty Signal:** Attacks political entities, policies, or ideologies (e.g., "Guns", "NRA", "GOP", "Brexit strategy") without conflating them with protected identities.
+
+**2. Ambiguity of Emotional Intent**
+*   **Indicator:** Is the negative sentiment directed at a specific action/outcome (Deportation laws, shooting blame) or at the identity of a group?
+*   **High Uncertainty Signal:** Expresses strong negative sentiment toward group affiliation or identity, where the line between "strong political disapproval" and "hate speech" is subjective (e.g., "fucking way to deal with immigrants").
+*   **Low Uncertainty Signal:** Expresses negative sentiment toward abstract concepts, events, or statistics where group hostility is incidental or non-existent (e.g., "media giving wrong information", "48% r not youth").
+
+**3. Contextual Grounding**
+*   **Indicator:** Is the negative statement grounded in verifiable context or broad generalization?
+*   **High Uncertainty Signal:** Uses generalizations that require evaluation of validity and context (e.g., "every illegal and rapeugee in america"). This invites debate over coverage of the group vs. accuracy of the claim.
+*   **Low Uncertainty Signal:** References specific events, quotes, or data points that limit the scope of generalization (e.g., "Orlando shooting", specific parliamentary votes).
+
+### **Judgment Rules**
+1.  **Assess Clarity:** If the target is clearly protected identity (Ex 5, 6, 8) OR clearly political opinion (Ex 1, 2, 3), check Ambiguity of Emotional Intent.
+    *   *If Intent is clearly against a group:* Check Targeting. **Not Uncertain** if explicit slurs/threats (clear HS). **Somewhat/Highly Uncertain** if debate exists over "incitement" vs "opinion."
+    *   *Wait, re-evaluating feedback:* Ex 6 (Evils of Islam) was HS but **Unstable**. Ex 8 (Dhimmi) was HS but **Unstable**. Ex 1 (Orlando/Islam) was Not HS but **Stable**.
+    *   **Correction:** Text attacking groups *can* be stable if labeled Not HS (Ex 1) or HS (e.g. clear threats Ex 5), BUT the *most variable* cases (Unstable) are those in the **Immigration/Identity Political Niche**.
+2.  **Final Decision Logic:**
+    *   Select **"not uncertain"** if the text is clear-cut policy discussion, data reporting, or hate speech involving clear physical threats with no ambiguity (Ex 2, Ex 1). *Correction: Feedback says Ex 4 and 7 (Not HS) were Unstable.*
+    *   Select **"highly uncertain"** if the text discusses **Immigration/Refugees/Religion** with negative or critical language, even if the label appears assigned. These topics invite subjective interpretation of Hate Speech guidelines (Ex 4, 5, 7, 8).
+    *   Select **"somewhat uncertain"** if the text mars the line between political insult and hate (e.g., general insults like "progressive idiots" Ex 6).
+
+### **Application Summary**
+*   **Most Uncertain:** Negative sentiment targeting protected groups (Immigrants, Refugees, Religious Identities) in political contexts.
+*   **Least Uncertain:** Negative sentiment targeting abstract political actors, events, or specific data/statistics where group hostility is absent.

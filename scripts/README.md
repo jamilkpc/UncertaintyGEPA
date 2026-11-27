@@ -131,6 +131,42 @@ rsync -av user@gpu-host:~/UncertaintyGEPA/paper_materials/myrun/ paper_materials
 ```
 e abra `scripts/run.ipynb`.
 
+## Runs finais nas DGX Sparks (dstack, 3 sementes)
+Cada Spark sobe um vLLM e roda uma fila de jobs (`scripts/spark/queue_runner.py`) com 5 processos.
+- **Sementes:** `--gepa-seed` muda só a busca do GEPA e a amostragem do mestre; folds, dev e teste ficam fixos.
+  O experimento ganha o sufixo `__s<semente>`.
+- **Baselines uma vez:** prompts fixos a temperatura 0 não dependem da semente nem do alvo. Rodam em
+  `baselines__gpt56luna__spark` e `baselines__human__spark` (rótulos humanos no labelled) com
+  `--eval-methods baselines`; os experimentos de cada semente avaliam só o GEPA (`--eval-methods gepa`).
+  O estágio `assemble` junta os dois e refaz summary, pareados e escolha da condição (pelo u e pelo g do dev).
+- **Ablation `--variant generic`:** o mesmo GEPA sem pedir estrutura de codebook (sufixo `__generic`).
+- **Custo:** além de `master_calls.jsonl`, `work/assessor_calls.jsonl` guarda chamadas, tokens e tempo do
+  assessor por fase (gepa, eval_test, eval_dev, floor).
+
+```bash
+python scripts/spark/make_jobs.py                  # jobs.json: 4 shards, em ordem de prioridade
+python scripts/spark/rebalance.py --new 3 --logs D # Sparks novas no meio: redistribui o que nao comecou
+python scripts/spark/stage.py /tmp/gepa-stage      # código + entradas enxutas (o dstack respeita o .gitignore)
+cd /tmp/gepa-stage && for k in 0 1 2 3; do SHARD=$k dstack apply -f gepa-final.dstack.yml -n gepa-final-$k -y -d; done
+```
+Saídas em `/out` (volume da própria Spark). Antes de parar os runs, copie e junte (os jobs de um experimento
+ficam espalhados por várias Sparks, e os `.jsonl` de chamadas existem em todas):
+```bash
+SSH_CONFIG=~/ssh_sparks.conf bash scripts/spark/pull_results.sh 0:<host0> 1:<host1> ...   # um pacote por shard
+python scripts/spark/merge_shards.py paper_materials/spark_shards paper_materials/spark_shards/_merged
+```
+Os runs de 24–27/11/2026 estão organizados em `paper_materials/runs_spark/` (ver o README de lá):
+`baselines/{llm1,human}`, `{sampling,logprob,human}/s{42,43,44}` e `ablation_free_form/s42`. Depois,
+localmente, para cada experimento (o mesmo ambiente dos runs, para o `experiment_config.json` bater):
+```bash
+BACKEND=vllm MASTER_THINKING_BUDGET=8000 MASTER_MAX_TOKENS=12000 SERVER_CONTEXT=16384 python scripts/run_pipeline.py \
+  --backend vllm --no-preflight --experiment runs_spark/sampling/s42 --llm1-tag gpt56luna --gepa-seed 42 \
+  --benchmarks HSBrexit ArMIS ConvAbuse MDAgreement AmbiStory --stages assemble paper \
+  --baselines-from runs_spark/baselines/llm1
+# logprob: + --target logprob; human: --llm1-tag human --baselines-from runs_spark/baselines/human runs_spark/baselines/llm1
+python scripts/export_results.py runs_spark/sampling/s42 ...      # -> experiments/runs_spark/ (sem texto)
+```
+
 ## Layout
 ```
 paper_materials/

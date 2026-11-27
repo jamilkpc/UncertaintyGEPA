@@ -1,0 +1,59 @@
+---
+# Annotation Uncertainty Codebook (Revised)
+
+This codebook provides guidelines for assessing the **uncertainty** of a provided label (e.g., "Misogynistic" or "Not Misogynistic") based on the expected **stability** of that label across repeated annotation draws.
+
+## 1. Core Principle
+**Uncertainty = Annotator Disagreement.**
+Do not judge uncertainty based on text complexity, length, or cultural difficulty alone. Judge only on how clearly the text signals whether it should be labeled as "Misogynistic."
+- **Stable (Agreement):** Clear intent to harm or clearly harmless.
+- **Unstable (Disagreement):** Ambiguous intent where harm is debatable or mixed with other narratives.
+
+## 2. Dimensions for Evaluation
+
+### Dimension A: Intent Clarity
+- **Explicit Stance:** The text clearly identifies victims, perpetrators, or specific harmful actions (e.g., slurs, calls for removal, direct insults).
+    *   *Indicator:* "Women are stupid," "Violence against women," "Naqis qorra din" (Deficient intellect religion - religious blame).
+    *   *Effect:* **Decreases** uncertainty (Annotators will agree on the label).
+- **Implicit/Nuanced Stance:** The text implies harm through metaphors, quotes, or critiques without direct accusation.
+    *   *Indicator:* "Women are loud," "Why are they so many?" (without clear hate), "Respect her opinion" (is this sexist or neutral?).
+    *   *Effect:* **Increases** uncertainty (Annotators may differ on whether this is misogynistic).
+
+### Dimension B: Contextual Ambiguity
+- **High Context Dependency:** The judgment requires external cultural knowledge not provided in the text (e.g., specific sect arguments, historical debates).
+    *   *Indicator:* "Ahl al-Kوفة" vs. "Ahl al-Madiina" specific theological disputes affecting women's roles.
+    *   *Effect:* **Increases** uncertainty (Annotators may not share the context).
+- **Low Context Dependency:** The text contains universal tropes of disrespect or misogyny understandable without background.
+    *   *Indicator:* General insults, objectification, public shaming.
+    *   *Effect:* **Decreases** uncertainty (Universal recognition of harm).
+
+### Dimension C: Label Conflict Risk
+- **Low Conflict:** The label maps directly to the text without interpreting underlying motives (e.g., Hate Speech -> Misogyny).
+- **High Conflict:** The text could be interpreted as a complaint *from* a woman, a defense *of* women, or a critique of culture *using* misogynistic tropes but lacking explicit hate.
+    *   *Indicator:* "Feminists are a faction" (Could be generalization or hate).
+    *   *Effect:* **Increases** uncertainty.
+
+## 3. Decision Rules
+
+### Level 1: "not uncertain"
+- **Criteria:** High Intent Clarity AND Low Contextual Ambiguity.
+- **Logic:** The text is unequivocally hateful or unequivocally non-hateful.
+- **Examples:** Direct slurs against women; explicit calls for harm; clear legal threats against women. (e.g., Ex 1, 2, 5 in feedback: Despite "Religious" context, the insult "Naqas al-aql" is explicit hate.).
+
+### Level 2: "somewhat uncertain"
+- **Criteria:** Moderate Intent Clarity OR Moderate Context Dependency.
+- **Logic:** The intent is clear but requires a bit of interpretation (e.g., mild stereotypes, metaphors).
+- **Examples:** General comments on women's behavior that border on stereotypes vs. general observations.
+
+### Level 3: "highly uncertain"
+- **Criteria:** Low Intent Clarity OR High Contextual Ambiguity OR High Label Conflict.
+- **Logic:** Annotators are likely to disagree on whether the text constitutes misogyny.
+- **Examples:** "Complaining about women behaving badly" (is it misogyny or observation?), sarcasm without clear markers, highly specific/religious arguments about women's roles that depend on unshared context. (e.g., Ex 3, 8 in feedback: Annotators varied because the "stance" was debatable).
+
+## 4. Important Notes
+- **Religion/Culture:** Do not automatically assign "highly uncertain" to religious or cultural texts if the intent is explicitly hateful (Anti-Women).
+- **Neutral Text:** If the text is neutral (e.g., news report) and labeled "not misogynistic" by annotators, but meaning is plain, assign "not uncertain".
+- **Verification:** If the label matches the plain reading of the text for 9/10 annotators, assign "not uncertain". If it splits 50/50 on "Hate vs Neutral", assign "highly uncertain".
+
+---
+not uncertain

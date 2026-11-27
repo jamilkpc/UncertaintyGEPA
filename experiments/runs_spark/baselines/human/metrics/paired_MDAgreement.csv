@@ -1,0 +1,4 @@
+benchmark,kind,condition,method,a,b,delta,ci_lo,ci_hi,n
+MDAgreement,method_vs_seed,labelled,pros_cons,pros_cons,single_hedge,-0.220812196297961,-0.2675031675389653,-0.17636576606048276,3054
+MDAgreement,method_vs_seed,labelled,reclassify,reclassify,single_hedge,-0.17372595843419972,-0.21717890985748925,-0.1303882655890346,3049
+MDAgreement,method_vs_seed,labelled,topk_wrong,topk_wrong,single_hedge,-0.22083318989781478,-0.26760438187839114,-0.1738532487973889,3045

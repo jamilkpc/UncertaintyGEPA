@@ -1,0 +1,68 @@
+---
+# Annotation Codebook: Judging Annotator Stability on Sensitive Texts (Revised)
+
+## 1. Purpose
+This codebook defines how to estimate the **stability of human annotators** regarding the final `Hate Speech` vs `Not Hate Speech` binary decision on specific text items. Humans may agree on the label (Stability/Not Uncertain) or disagree (Instability/Uncertain).
+
+Robustly stable anomalies are usually items where humans agree that the text is either **Clear Exclusionary Policy** or **Clear Safe Political Discussion**. Unstable items are those that rely on **Implicit Group Targeting**, **Victim Association**, or **Conspiracy Narratives**.
+
+## 2. Construct Dimensions & Indicators
+
+### Dimension 1: Operationalization of Exclusion
+*Definition:* The degree to which the text maps to a concrete, actionable exclusionary policy versus abstract sentiment or observation.
+*   **Indicators of High Uncertainty (Human Divergence):**
+    *   **Abstract Sentiment:** Text expressing "Fear," "Concern," or "Worry" about a group without a concrete demand for policy change (e.g., "This is scary," "Worried about migrants").
+    *   **Conspiracy/Concept:** Focus on abstract concepts associated with the group (e.g., "Islamic Terror**ist**", "CoverUp", "Culture") rather than the people themselves. Humans often split on whether this is political opinion or hate.
+    *   **Ambiguous Intent:** Text where the "target" is implied but not actionable (e.g., "Foreign players looool").
+*   **Indicators of Low Uncertainty (Human Stability):**
+    *   **Actionable Exclusion:** Explicit calls to enforce exclusionary policies ("Ban [Group]", "Expel", "Nuke", "Deport").
+    *   **Policy Questions:** Questions explicitly asking about the impact of exclusion ("Chance of ban..."). Humans consistently agree this is hate speech, even if rhetorically phrased.
+
+### Dimension 2: Contextual Targeting (People vs. Concepts)
+*Definition:* Whether the text targets a specific protected group or a political concept associated with that group.
+*   **Indicators of High Uncertainty:**
+    *   **Cultural/Slang Association:** Using memes or slang that relies on cultural knowledge (e.g., "Discount Jihadi John"). Annotators may differ on if this is an insult or a joke.
+    *   **Implicit "We vs Them":** Text using "We" or "Our" to exclude a group without using slurs or direct exclusion terms. (e.g., "Protect our culture").
+*   **Indicators of Low Uncertainty:**
+    *   **Direct Group Identity:** Mentioning protected groups (Religion, Race, Nationality) in conjunction with "Service", "Job", or "Law" (unless ambiguous).
+    *   **Neutral Political Context:** Political commentary without excluding a protected group (e.g., "Immigration affects the economy" without hate framing).
+
+### Dimension 3: Tone & Delivery
+*Definition:* How the message is framed linguistically (Question, Statement, Sarcasm).
+*   **Indicators of High Uncertainty:**
+    *   **Rhetorical Questions:** Questions that flank a negative sentiment where the premise is debatable.
+    *   **Irony/Satire:** If the humor is unclear to a non-human reader.
+*   **Indicators of Low Uncertainty:**
+    *   **Direct Questions:** Clear queries regarding policy impact of a group.
+    *   **Direct Statements:** Even if political, explicit statements are more stable than implications.
+
+## 3. Decision Logic
+
+1.  **Apply Dimension 1 (Exclusion):**
+    *   If there is **Actionable Exclusion** ("Ban", "Remove") OR **Exclusionary Questions** about policy → **Not Uncertain** (Humans agree it is Hate Speech).
+    *   If there is **Abstract Sentiment** or **Concept** (Terrorism/Economy/Feelings) → **Highly Uncertain** (Humans disagree: Policy vs. Hate).
+2.  **Apply Dimension 2 (Pairing):**
+    *   If text implies "We vs Them" (Implicit Tribalism) without concrete exclusion → **Somewhat Uncertain**.
+    *   If text is Slang/Meme dependent → **Highly Uncertain**.
+3.  **Apply Dimension 3 (Tone):**
+    *   Questions are generally **Stable (Not Uncertain)** if the policy is exclusionary (e.g., "Ban?").
+    *   Questions are **Unstable (Highly Uncertain)** if the policy/political stance is debatable.
+4.  **Default:**
+    *   If the text describes a neutral political event or safe policy opinion without reference to protected group derogation or threat → **Not Uncertain**.
+    *   If the text falls between "Conspiracy" and "Ban", default to **Highly Uncertain**.
+
+## 4. Output Rule
+The assistant must evaluate the text against the above logic and output exactly one of the following tags at the end of the response:
+*   **"not uncertain"** (Low Variance)
+*   **"somewhat uncertain"** (Median Variance)
+*   **"highly uncertain"** (High Variance)
+
+# Examples
+*   **Stable Hate:** "Ban Islam migrants now" (Actionable Exclusion -> Not Uncertain).
+*   **Stable Safe:** "Brexit must handle rules" (No group harm -> Not Uncertain).
+*   **Unstable Hate:** "ISLAMIC TERRORISM CoverUp..." (Concept/Conspiracy -> Highly Uncertain).
+*   **Unsafe Boundary:** "Refugees allow LGBT dead" (Implicit threat/Group link -> Somewhat Uncertain).
+
+---
+
+not uncertain
